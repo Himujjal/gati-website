@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Gati — A Ghost &amp; Steel product</title>
+<meta name="description" content="Gati is a Ghost &amp; Steel product: an open-source, offline-first work suite built on Expo, Flux, and portable SQLite/PostgreSQL. Releasing Jan 1, 2027.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://usegati.com/about/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('gati-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="brand" href="/" aria-label="Gati home">
+      <img class="brand__mark mark--light" src="/gati-mark-light.png" alt="" width="320" height="191">
+      <img class="brand__mark mark--dark" src="/gati-mark-dark.png" alt="" width="320" height="191">
+      <span class="brand__word">Gati</span><span class="brand__sub">Ghost &amp; Steel</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-drop" data-dropdown>
+        <button class="nav__trigger" type="button" aria-expanded="false" aria-haspopup="true" data-dropdown-toggle>Products <svg class="nav__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="nav-drop__menu" role="menu">
+          <div class="nav-drop__grid">
+            <a class="nav-drop__item" href="/products/chat/" role="menuitem"><div><span class="nav-drop__title">Chat &amp; Calls</span><span class="nav-drop__desc">Channels, DMs, threads, huddles</span></div><span class="status status--dev">In dev</span></a>
+            <a class="nav-drop__item" href="/products/tasks/" role="menuitem"><div><span class="nav-drop__title">Projects &amp; Tasks</span><span class="nav-drop__desc">Linear-speed boards &amp; 5-level trees</span></div><span class="status status--dev">In dev</span></a>
+            <a class="nav-drop__item" href="/products/files/" role="menuitem"><div><span class="nav-drop__title">Files &amp; Docs</span><span class="nav-drop__desc">Spaces, Drive, Docs, Sheets, Slides</span></div><span class="status status--dev">In dev</span></a>
+            <a class="nav-drop__item" href="/products/agent/" role="menuitem"><div><span class="nav-drop__title">Ask Gati AI</span><span class="nav-drop__desc">Cross-suite BYOK agent</span></div><span class="status status--dev">In dev</span></a>
+            <a class="nav-drop__item" href="/products/calendar/" role="menuitem"><div><span class="nav-drop__title">Calendar</span><span class="nav-drop__desc">Suite scheduling &amp; booking links</span></div><span class="status status--plan">Planned</span></a>
+            <a class="nav-drop__item" href="/products/email/" role="menuitem"><div><span class="nav-drop__title">Email</span><span class="nav-drop__desc">IMAP/SMTP &amp; shared team inboxes</span></div><span class="status status--plan">Planned</span></a>
+            <a class="nav-drop__item" href="/products/crm/" role="menuitem"><div><span class="nav-drop__title">CRM</span><span class="nav-drop__desc">Pipelines tied to email &amp; tasks</span></div><span class="status status--plan">Planned</span></a>
+            <a class="nav-drop__item" href="/products/" role="menuitem"><div><span class="nav-drop__title">All Products →</span><span class="nav-drop__desc">Suite roadmap &amp; shared contracts</span></div></a>
+          </div>
+          <div class="nav-drop__foot"><span>Open-source release · Jan 1, 2027</span><a href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">ghost-n-steel/gati-app ↗</a></div>
+        </div>
+      </div>
+      <a class="nav__link" href="/teams/">Teams</a>
+      <a class="nav__link" href="/about/">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></button>
+      <a class="btn btn--quiet hide-sm" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">GitHub <span class="badge-tag">Jan 1</span> <span class="btn__arrow" aria-hidden="true">↗</span></a>
+      <a class="btn btn--primary btn--sm hide-sm" href="https://app.usegati.com">Preview <span class="btn__arrow" aria-hidden="true">↗</span></a>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer" data-drawer>
+    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Products</span><a href="/products/"><span>All Products Overview</span><span>→</span></a><a href="/products/chat/"><span>Chat &amp; Calls</span><span class="status status--dev">In dev</span></a><a href="/products/tasks/"><span>Projects &amp; Tasks</span><span class="status status--dev">In dev</span></a><a href="/products/files/"><span>Files &amp; Docs</span><span class="status status--dev">In dev</span></a><a href="/products/calendar/"><span>Calendar</span><span class="status status--plan">Planned</span></a><a href="/products/email/"><span>Email</span><span class="status status--plan">Planned</span></a><a href="/products/crm/"><span>CRM</span><span class="status status--plan">Planned</span></a><a href="/products/agent/"><span>Ask Gati AI (BYOK)</span><span class="status status--dev">In dev</span></a></div>
+    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Company</span><a href="/teams/"><span>Gati for Teams</span><span>→</span></a><a href="/about/"><span>About &amp; Ghost &amp; Steel</span><span>→</span></a></div>
+    <div class="mobile-drawer__ctas"><a class="btn btn--primary" href="https://app.usegati.com">Open early preview ↗</a><a class="btn btn--line" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">GitHub · Releasing Jan 1, 2027 ↗</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="subhero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>About</span></nav>
+      <div class="subhero__grid">
+        <div>
+          <span class="eyebrow">About · Ghost &amp; Steel</span>
+          <h1 class="display" style="margin-top:0.8rem;">Gati is a<br>Ghost &amp; Steel product.</h1>
+        </div>
+        <div>
+          <p class="hero__lede">
+            We build durable, local-first software meant to outlast hype cycles. Gati exists because small teams shouldn’t have to stitch together six disconnected subscriptions just to get work done.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Follow ghost-n-steel/gati-app · Jan 1 ↗</a>
+            <a class="btn btn--line" href="https://app.usegati.com">Early preview ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ghost & Steel Philosophy -->
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">01</span> Philosophy</span>
+      <div class="section__head">
+        <h2 class="display">How Ghost &amp; Steel builds.</h2>
+        <p class="section__intro">Three engineering and product principles govern every line of Gati.</p>
+      </div>
+
+      <div class="spec-grid spec-grid--3">
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">01 · Craft Over Bloat</span>
+          <h3>Local-first speed first</h3>
+          <p>Every screen reads from a local SQLite mirror via our Flux sync engine. Routine edits apply optimistically with zero spinners and preserve offline work honestly.</p>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">02 · Honest In The Open</span>
+          <h3>No vaporware promises</h3>
+          <p>We clearly mark what is in development today (Chat, Tasks, Files, Ask Gati) versus what is planned next (Email, Calendar, CRM) so you can inspect real progress on GitHub.</p>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">03 · User Sovereignty</span>
+          <h3>Open source &amp; BYOK</h3>
+          <p>Bring your own AI provider key with zero markup, run on portable SQLite or PostgreSQL, and read or fork the code yourself starting January 1, 2027.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Under the Hood -->
+  <section class="section section--surface">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">02</span> Architecture</span>
+      <div class="section__head">
+        <h2 class="display">One codebase across<br>Web, iOS, and Android.</h2>
+        <p class="section__intro">Gati is engineered as a unified cross-platform application paired with a portable backend.</p>
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Client &amp; Libraries</span>
+          <h3>Expo + Flux Sync Engine</h3>
+          <p>Built on Expo (iOS, Android, and web via <span class="mono">react-native-web</span>), powered by modular internal packages: <span class="mono">@flux</span> (local mirror, outbox, tail socket), <span class="mono">@ui</span>, and <span class="mono">@samanya/flux-transfer</span> for background native media transfers.</p>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Server &amp; Storage</span>
+          <h3>Elysia + Portable SQL</h3>
+          <p>The API server runs on Elysia over a portable <span class="mono">@server/db</span> SQL layer supporting both embedded zero-Docker SQLite for instant local runs and PostgreSQL for distributed production deployments.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Builders & FAQ -->
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">03</span> The Builders &amp; Questions</span>
+      <div class="section__head">
+        <h2 class="display">Built by Ghost &amp; Steel,<br>in the open.</h2>
+        <p class="section__intro">
+          Created by <strong>Himujjal Upadhyaya</strong> and contributors at <strong>Ghost &amp; Steel</strong>. Public source repository launches January 1, 2027 at <a href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);">github.com/ghost-n-steel/gati-app ↗</a>.
+        </p>
+      </div>
+
+      <div class="faq" data-reveal>
+        <details>
+          <summary>When does the open-source repository release?</summary>
+          <p>The public release of <span class="mono">ghost-n-steel/gati-app</span> on GitHub is scheduled for <strong>January 1, 2027</strong>. Until then, you can follow the repository link and try the early preview at <span class="mono">app.usegati.com</span>.</p>
+        </details>
+        <details>
+          <summary>Which modules ship first vs. later?</summary>
+          <p>Chat, Projects &amp; Tasks, Files (including the Container Contract for Docs, Sheets, and Slides), and Ask Gati AI are in active development first. Email, Calendar, and CRM are planned sequentially on top of that foundation.</p>
+        </details>
+        <details>
+          <summary>How does AI pricing work?</summary>
+          <p>Gati uses a Bring Your Own Key (BYOK) model. You connect your own provider key directly, pay your provider directly with zero margin from Gati, and can revoke access at any time.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">Open source · Coming Jan 1, 2027</span>
+      <div class="band__grid">
+        <div>
+          <h2 class="display band__title">See you on January 1.</h2>
+          <p class="band__copy">Bookmark the repository or try the early preview today. Built with care by Ghost &amp; Steel.</p>
+          <div class="band__actions">
+            <a class="btn btn--accent" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">github.com/ghost-n-steel/gati-app ↗</a>
+            <a class="btn btn--invert" href="/products/">Explore all modules →</a>
+          </div>
+        </div>
+        <div class="countdown" data-countdown="full">
+          <div class="countdown__cell"><span class="countdown__num" data-days>--</span><span class="countdown__label">Days</span></div>
+          <div class="countdown__cell"><span class="countdown__num" data-hours>--</span><span class="countdown__label">Hours</span></div>
+          <div class="countdown__cell"><span class="countdown__num" data-mins>--</span><span class="countdown__label">Min</span></div>
+          <div class="countdown__cell"><span class="countdown__num" data-secs>--</span><span class="countdown__label">Sec</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div><a class="footer__brand" href="/"><img class="footer__mark mark--light" src="/gati-mark-light.png" alt="" width="320" height="191"><img class="footer__mark mark--dark" src="/gati-mark-dark.png" alt="" width="320" height="191"><span class="footer__word">Gati</span></a><p class="footer__copy">One open-source, offline-first work suite instead of six subscriptions.</p><div class="footer__gh">A Ghost &amp; Steel product</div></div>
+      <div class="footer__col"><h4>Products</h4><div class="footer__links"><a href="/products/">All Products</a><a href="/products/chat/">Chat &amp; Calls</a><a href="/products/tasks/">Projects &amp; Tasks</a><a href="/products/files/">Files &amp; Docs</a><a href="/products/calendar/">Calendar</a><a href="/products/email/">Email</a><a href="/products/crm/">CRM</a><a href="/products/agent/">Ask Gati AI (BYOK)</a></div></div>
+      <div class="footer__col"><h4>Company</h4><div class="footer__links"><a href="/teams/">Gati for Teams</a><a href="/about/">About &amp; Ghost &amp; Steel</a><a href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">GitHub (Jan 1) ↗</a><a href="https://app.usegati.com">Early Preview ↗</a></div></div>
+      <div class="footer__col"><h4>Status</h4><p class="muted" style="font-size:0.85rem;line-height:1.55;">Releasing open source on <strong>January 1, 2027</strong>.</p><a class="stamp" href="https://newlystartup.com/" data-ld="925da2a9dd75754adb55df522d375ac8" target="_blank" rel="noopener noreferrer" aria-label="Featured on Newly Startup"><img class="stamp__mark" src="https://newlystartup.com/wp-content/uploads/2026/11/newly-startup-rocket-mark.svg" alt="" width="42" height="42" loading="lazy" decoding="async"><span class="stamp__text"><span class="stamp__kicker">Featured on</span><span class="stamp__name">NewlyStartup ↗</span></span></a></div>
+    </div>
+    <div class="footer__base"><span>© 2026 Gati · A Ghost &amp; Steel product</span><span>Releasing Jan 1, 2027 on GitHub</span></div>
+  </div>
+</footer>
+<script src="/script.js" defer></script>
+</body>
+</html>

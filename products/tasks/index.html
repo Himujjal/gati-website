@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-module="tasks">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gati Projects &amp; Tasks — Linear-speed work management | Ghost &amp; Steel</title>
+<meta name="description" content="Gati Projects &amp; Tasks: desktop Kanban board and 5-level nested Tree List over one local-first task model. Releasing open source Jan 1, 2027.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://usegati.com/products/tasks/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('gati-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="brand" href="/" aria-label="Gati home">
+      <img class="brand__mark mark--light" src="/gati-mark-light.png" alt="" width="320" height="191">
+      <img class="brand__mark mark--dark" src="/gati-mark-dark.png" alt="" width="320" height="191">
+      <span class="brand__word">Gati</span><span class="brand__sub">Ghost &amp; Steel</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-drop" data-dropdown>
+        <button class="nav__trigger" type="button" aria-expanded="false" aria-haspopup="true" data-dropdown-toggle>Products <svg class="nav__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="nav-drop__menu" role="menu">
+          <div class="nav-drop__grid">
+            <a class="nav-drop__item" href="/products/chat/" role="menuitem"><div><span class="nav-drop__title">Chat &amp; Calls</span><span class="nav-drop__desc">Channels, DMs, threads, huddles</span></div><span class="status status--dev">In dev</span></a>
+            <a class="nav-drop__item" href="/products/tasks/" role="menuitem"><div><span class="nav-drop__title">Projects &amp; Tasks</span><span class="nav-drop__desc">Linear-speed boards &amp; 5-level trees</span></div><span class="status status--dev">In dev</span></a>
+            <a class="nav-drop__item" href="/products/files/" role="menuitem"><div><span class="nav-drop__title">Files &amp; Docs</span><span class="nav-drop__desc">Spaces, Drive, Docs, Sheets, Slides</span></div><span class="status status--dev">In dev</span></a>
+            <a class="nav-drop__item" href="/products/agent/" role="menuitem"><div><span class="nav-drop__title">Ask Gati AI</span><span class="nav-drop__desc">Cross-suite BYOK agent</span></div><span class="status status--dev">In dev</span></a>
+            <a class="nav-drop__item" href="/products/calendar/" role="menuitem"><div><span class="nav-drop__title">Calendar</span><span class="nav-drop__desc">Suite scheduling &amp; booking links</span></div><span class="status status--plan">Planned</span></a>
+            <a class="nav-drop__item" href="/products/email/" role="menuitem"><div><span class="nav-drop__title">Email</span><span class="nav-drop__desc">IMAP/SMTP &amp; shared team inboxes</span></div><span class="status status--plan">Planned</span></a>
+            <a class="nav-drop__item" href="/products/crm/" role="menuitem"><div><span class="nav-drop__title">CRM</span><span class="nav-drop__desc">Pipelines tied to email &amp; tasks</span></div><span class="status status--plan">Planned</span></a>
+            <a class="nav-drop__item" href="/products/" role="menuitem"><div><span class="nav-drop__title">All Products →</span><span class="nav-drop__desc">Suite roadmap &amp; shared contracts</span></div></a>
+          </div>
+          <div class="nav-drop__foot"><span>Open-source release · Jan 1, 2027</span><a href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">ghost-n-steel/gati-app ↗</a></div>
+        </div>
+      </div>
+      <a class="nav__link" href="/teams/">Teams</a>
+      <a class="nav__link" href="/about/">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></button>
+      <a class="btn btn--quiet hide-sm" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">GitHub <span class="badge-tag">Jan 1</span> <span class="btn__arrow" aria-hidden="true">↗</span></a>
+      <a class="btn btn--primary btn--sm hide-sm" href="https://app.usegati.com">Preview <span class="btn__arrow" aria-hidden="true">↗</span></a>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer" data-drawer>
+    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Products</span><a href="/products/"><span>All Products Overview</span><span>→</span></a><a href="/products/chat/"><span>Chat &amp; Calls</span><span class="status status--dev">In dev</span></a><a href="/products/tasks/"><span>Projects &amp; Tasks</span><span class="status status--dev">In dev</span></a><a href="/products/files/"><span>Files &amp; Docs</span><span class="status status--dev">In dev</span></a><a href="/products/calendar/"><span>Calendar</span><span class="status status--plan">Planned</span></a><a href="/products/email/"><span>Email</span><span class="status status--plan">Planned</span></a><a href="/products/crm/"><span>CRM</span><span class="status status--plan">Planned</span></a><a href="/products/agent/"><span>Ask Gati AI (BYOK)</span><span class="status status--dev">In dev</span></a></div>
+    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Company</span><a href="/teams/"><span>Gati for Teams</span><span>→</span></a><a href="/about/"><span>About &amp; Ghost &amp; Steel</span><span>→</span></a></div>
+    <div class="mobile-drawer__ctas"><a class="btn btn--primary" href="https://app.usegati.com">Open early preview ↗</a><a class="btn btn--line" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">GitHub · Releasing Jan 1, 2027 ↗</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="subhero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products/">Products</a> / <span>Projects &amp; Tasks</span></nav>
+      <div class="subhero__grid">
+        <div>
+          <span class="eyebrow">Module 02 · Linear-inspired <span class="status status--dev">In development</span></span>
+          <h1 class="display" style="margin-top:0.8rem;">Linear density,<br>built for every team.</h1>
+        </div>
+        <div>
+          <p class="hero__lede">
+            One task model rendered as a crisp Kanban Board on desktop and a 5-level nested Tree List across desktop and mobile — with per-project workflows, milestones, and zero spinners.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Follow on GitHub · Jan 1 ↗</a>
+            <a class="btn btn--line" href="https://app.usegati.com">Try early preview ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Board vs Tree List Switcher -->
+      <div class="stage" style="margin-top:2.25rem;" data-tabs>
+        <div class="stage__chrome">
+          <div class="stage__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="stage__url">Projects / Marketing Site</div>
+          <div class="stage__sync"><span class="stage__sync-dot" aria-hidden="true"></span> Sort: Priority → Due → Created</div>
+        </div>
+        <div class="stage__tabs" role="tablist" aria-label="Tasks view switcher">
+          <button class="stage__tab" role="tab" aria-selected="true" aria-controls="v-board" id="vt-board" tabindex="0">Board View (Desktop)</button>
+          <button class="stage__tab" role="tab" aria-selected="false" aria-controls="v-list" id="vt-list" tabindex="-1">5-Level Tree List (Web &amp; Mobile)</button>
+        </div>
+        <div class="stage__panels" style="min-height:auto;">
+          <div class="stage__panel is-active" role="tabpanel" id="v-board" aria-labelledby="vt-board">
+            <div class="board-preview">
+              <div class="lane">
+                <div class="lane__head"><span>Todo</span><span>6</span></div>
+                <div class="task-card">
+                  <div class="task-card__meta"><span>MKT-141</span><span class="mock-chip mock-chip--accent">Todo</span></div>
+                  <div class="task-card__title">Hero rewrite</div>
+                  <div class="task-card__sub">Sub-task of MKT-120</div>
+                  <div class="task-card__foot"><span class="mock-chip">▲ High</span><span class="mock-chip">launch</span></div>
+                </div>
+              </div>
+              <div class="lane">
+                <div class="lane__head"><span>Ongoing</span><span>3</span></div>
+                <div class="task-card">
+                  <div class="task-card__meta"><span>MKT-138</span><span class="mock-chip">Ongoing</span></div>
+                  <div class="task-card__title">Pricing page spec</div>
+                  <div class="task-card__foot"><span class="mock-chip">2/5 subtasks</span><span class="mock-chip">2 assignees</span></div>
+                </div>
+              </div>
+              <div class="lane">
+                <div class="lane__head"><span>In Review</span><span>2</span></div>
+                <div class="task-card">
+                  <div class="task-card__meta"><span>MKT-133</span><span class="mock-chip">Review</span></div>
+                  <div class="task-card__title">Brand audit</div>
+                  <div class="task-card__foot"><span class="mock-chip">⊘ blocked</span></div>
+                </div>
+              </div>
+              <div class="lane">
+                <div class="lane__head"><span>Done (collapsed)</span><span>12 ▸</span></div>
+                <p class="muted" style="font-size:0.78rem;">Done-type columns start collapsed to keep focus on active work.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage__panel" role="tabpanel" id="v-list" aria-labelledby="vt-list" hidden>
+            <div class="tree-list">
+              <div class="tree-row"><span>▾ <span class="mono muted">MKT-120</span> <strong>January 1 Launch Site</strong></span><span class="mock-chip">Milestone: GA</span></div>
+              <div class="tree-row tree-row--d1"><span>▾ <span class="mono muted">MKT-138</span> Pricing page spec</span><span class="mock-chip">Ongoing · 2/5</span></div>
+              <div class="tree-row tree-row--d2"><span>• <span class="mono muted">MKT-141</span> Hero rewrite</span><span class="mock-chip mock-chip--accent">▲ High</span></div>
+              <div class="tree-row tree-row--d1"><span>• <span class="mono muted">MKT-133</span> Brand audit</span><span class="mock-chip">⊘ blocked</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">01</span> Architecture</span>
+      <div class="section__head">
+        <h2 class="display">Generic enough for ops,<br>fast enough for engineers.</h2>
+        <p class="section__intro">A film shoot, a hiring loop, and an engineering sprint shouldn’t fight over one fixed status list.</p>
+      </div>
+
+      <div class="spec-grid spec-grid--3">
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Hierarchy</span><h3>5-Level Nested Tasks</h3><p>Tasks self-nest up to five levels deep through <span class="mono">parentTaskId</span>, with nested progress rollups.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Workflows</span><h3>Per-Project Vocabulary</h3><p>Editable status names mapped to five fixed types (<span class="mono">backlog, unstarted, started, completed, canceled</span>) plus 5 editable priority ranks.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Milestones</span><h3>Explicit Rollups</h3><p>Project-scoped milestones with start-to-due ranges and direct rollup counts; closing a milestone never closes tasks.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Relations</span><h3>Blocking Dependencies</h3><p>Surface <span class="mono">blockedBy</span> chips right on cards and list rows so delays are obvious before deadlines slip.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Private Capture</span><h3>Personal Project</h3><p>Every member owns a private <span class="mono">personal-project</span> unreadable even by workspace admins.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Offline-First</span><h3>Optimistic Local Writes</h3><p>Every tap writes directly to the local SQLite mirror and queues cleanly to Flux — zero loading spinners.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap">
+      <div class="pager">
+        <a class="pager__link" href="/products/chat/"><span class="pager__dir">← Previous</span><span class="pager__name">Chat &amp; Calls</span></a>
+        <a class="pager__link" href="/products/files/" style="text-align:right;"><span class="pager__dir">Next module →</span><span class="pager__name">Files, Docs &amp; Sheets</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div><a class="footer__brand" href="/"><img class="footer__mark mark--light" src="/gati-mark-light.png" alt="" width="320" height="191"><img class="footer__mark mark--dark" src="/gati-mark-dark.png" alt="" width="320" height="191"><span class="footer__word">Gati</span></a><p class="footer__copy">One open-source, offline-first work suite instead of six subscriptions.</p><div class="footer__gh">A Ghost &amp; Steel product</div></div>
+      <div class="footer__col"><h4>Products</h4><div class="footer__links"><a href="/products/">All Products</a><a href="/products/chat/">Chat &amp; Calls</a><a href="/products/tasks/">Projects &amp; Tasks</a><a href="/products/files/">Files &amp; Docs</a><a href="/products/calendar/">Calendar</a><a href="/products/email/">Email</a><a href="/products/crm/">CRM</a><a href="/products/agent/">Ask Gati AI (BYOK)</a></div></div>
+      <div class="footer__col"><h4>Company</h4><div class="footer__links"><a href="/teams/">Gati for Teams</a><a href="/about/">About &amp; Ghost &amp; Steel</a><a href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">GitHub (Jan 1) ↗</a><a href="https://app.usegati.com">Early Preview ↗</a></div></div>
+      <div class="footer__col"><h4>Status</h4><p class="muted" style="font-size:0.85rem;line-height:1.55;">Releasing open source on <strong>January 1, 2027</strong>.</p><a class="stamp" href="https://newlystartup.com/" data-ld="925da2a9dd75754adb55df522d375ac8" target="_blank" rel="noopener noreferrer" aria-label="Featured on Newly Startup"><img class="stamp__mark" src="https://newlystartup.com/wp-content/uploads/2026/11/newly-startup-rocket-mark.svg" alt="" width="42" height="42" loading="lazy" decoding="async"><span class="stamp__text"><span class="stamp__kicker">Featured on</span><span class="stamp__name">NewlyStartup ↗</span></span></a></div>
+    </div>
+    <div class="footer__base"><span>© 2026 Gati · A Ghost &amp; Steel product</span><span>Releasing Jan 1, 2027 on GitHub</span></div>
+  </div>
+</footer>
+<script src="/script.js" defer></script>
+</body>
+</html>

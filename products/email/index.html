@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-module="email">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gati Email — Unified inbox &amp; shared team email | Ghost &amp; Steel</title>
+<meta name="description" content="Gati Email: IMAP/SMTP client, two-way Gmail and Microsoft 365 sync, shared team inboxes with collision detection, and templates. Planned module.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://usegati.com/products/email/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('gati-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="brand" href="/" aria-label="Gati home">
+      <img class="brand__mark mark--light" src="/gati-mark-light.png" alt="" width="320" height="191">
+      <img class="brand__mark mark--dark" src="/gati-mark-dark.png" alt="" width="320" height="191">
+      <span class="brand__word">Gati</span><span class="brand__sub">Ghost &amp; Steel</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-drop" data-dropdown>
+        <button class="nav__trigger" type="button" aria-expanded="false" aria-haspopup="true" data-dropdown-toggle>Products <svg class="nav__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="nav-drop__menu" role="menu">
+          <div class="nav-drop__grid">
+            <a class="nav-drop__item" href="/products/chat/" role="menuitem"><div><span class="nav-drop__title">Chat &amp; Calls</span><span class="nav-drop__desc">Channels, DMs, threads, huddles</span></div><span class="status status--dev">In dev</span></a>
+            <a class="nav-drop__item" href="/products/tasks/" role="menuitem"><div><span class="nav-drop__title">Projects &amp; Tasks</span><span class="nav-drop__desc">Linear-speed boards &amp; 5-level trees</span></div><span class="status status--dev">In dev</span></a>
+            <a class="nav-drop__item" href="/products/files/" role="menuitem"><div><span class="nav-drop__title">Files &amp; Docs</span><span class="nav-drop__desc">Spaces, Drive, Docs, Sheets, Slides</span></div><span class="status status--dev">In dev</span></a>
+            <a class="nav-drop__item" href="/products/agent/" role="menuitem"><div><span class="nav-drop__title">Ask Gati AI</span><span class="nav-drop__desc">Cross-suite BYOK agent</span></div><span class="status status--dev">In dev</span></a>
+            <a class="nav-drop__item" href="/products/calendar/" role="menuitem"><div><span class="nav-drop__title">Calendar</span><span class="nav-drop__desc">Suite scheduling &amp; booking links</span></div><span class="status status--plan">Planned</span></a>
+            <a class="nav-drop__item" href="/products/email/" role="menuitem"><div><span class="nav-drop__title">Email</span><span class="nav-drop__desc">IMAP/SMTP &amp; shared team inboxes</span></div><span class="status status--plan">Planned</span></a>
+            <a class="nav-drop__item" href="/products/crm/" role="menuitem"><div><span class="nav-drop__title">CRM</span><span class="nav-drop__desc">Pipelines tied to email &amp; tasks</span></div><span class="status status--plan">Planned</span></a>
+            <a class="nav-drop__item" href="/products/" role="menuitem"><div><span class="nav-drop__title">All Products →</span><span class="nav-drop__desc">Suite roadmap &amp; shared contracts</span></div></a>
+          </div>
+          <div class="nav-drop__foot"><span>Open-source release · Jan 1, 2027</span><a href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">ghost-n-steel/gati-app ↗</a></div>
+        </div>
+      </div>
+      <a class="nav__link" href="/teams/">Teams</a>
+      <a class="nav__link" href="/about/">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></button>
+      <a class="btn btn--quiet hide-sm" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">GitHub <span class="badge-tag">Jan 1</span> <span class="btn__arrow" aria-hidden="true">↗</span></a>
+      <a class="btn btn--primary btn--sm hide-sm" href="https://app.usegati.com">Preview <span class="btn__arrow" aria-hidden="true">↗</span></a>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobile-drawer" data-drawer>
+    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Products</span><a href="/products/"><span>All Products Overview</span><span>→</span></a><a href="/products/chat/"><span>Chat &amp; Calls</span><span class="status status--dev">In dev</span></a><a href="/products/tasks/"><span>Projects &amp; Tasks</span><span class="status status--dev">In dev</span></a><a href="/products/files/"><span>Files &amp; Docs</span><span class="status status--dev">In dev</span></a><a href="/products/calendar/"><span>Calendar</span><span class="status status--plan">Planned</span></a><a href="/products/email/"><span>Email</span><span class="status status--plan">Planned</span></a><a href="/products/crm/"><span>CRM</span><span class="status status--plan">Planned</span></a><a href="/products/agent/"><span>Ask Gati AI (BYOK)</span><span class="status status--dev">In dev</span></a></div>
+    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Company</span><a href="/teams/"><span>Gati for Teams</span><span>→</span></a><a href="/about/"><span>About &amp; Ghost &amp; Steel</span><span>→</span></a></div>
+    <div class="mobile-drawer__ctas"><a class="btn btn--primary" href="https://app.usegati.com">Open early preview ↗</a><a class="btn btn--line" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">GitHub · Releasing Jan 1, 2027 ↗</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="subhero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products/">Products</a> / <span>Email</span></nav>
+      <div class="subhero__grid">
+        <div>
+          <span class="eyebrow">Module 05 · Unified Inbox <span class="status status--plan">Planned</span></span>
+          <h1 class="display" style="margin-top:0.8rem;">External mail in the<br>same place as internal work.</h1>
+        </div>
+        <div>
+          <p class="hero__lede">
+            A conversation-based IMAP/SMTP email client with shared team inboxes, collision detection, templates, and two-way Gmail/Microsoft 365 sync that feeds directly into Gati CRM.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Follow on GitHub · Jan 1 ↗</a>
+            <a class="btn btn--line" href="/products/crm/">See CRM email integration →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="honesty-note">
+        <span><strong>Honest status:</strong> Email is a <em>Planned</em> core module sequenced right after Chat, Tasks, and Files — establishing the mailbox &amp; thread foundation for CRM.</span>
+        <span class="status status--plan">Planned · No fixed date</span>
+      </div>
+
+      <div class="stage" style="margin-top:1.75rem;" data-reveal>
+        <div class="stage__chrome">
+          <div class="stage__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="stage__url">Email / Shared Inbox: founders@usegati.com</div>
+          <div class="stage__sync"><span class="stage__sync-dot" aria-hidden="true"></span> Collision guard active</div>
+        </div>
+        <div class="stage__panels" style="min-height:auto;">
+          <div class="mock-box">
+            <div class="mock-msg">
+              <div class="mock-msg__head"><span class="mock-msg__author">Jordan Lee · Acme Corp</span><span>14m ago</span></div>
+              <p>Could you share your SOC2 timeline and multi-seat rollout guide before Thursday’s call?</p>
+            </div>
+            <div class="mock-row" style="margin-top:0.55rem;">
+              <span><strong>Collision warning:</strong> Maya is currently composing a reply</span>
+              <span class="mock-chip">Preventing duplicate send</span>
+            </div>
+            <div class="mock-row">
+              <span>Thread matched to <strong>Acme Corp · Annual Expansion</strong></span>
+              <span class="mock-chip">CRM Timeline</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">01</span> Intended Direction</span>
+      <div class="section__head">
+        <h2 class="display">Keep the inbox your team<br>already uses.</h2>
+        <p class="section__intro">From a CRM deal or a project task, you open the exact same email thread — never a copy-pasted screenshot.</p>
+      </div>
+      <div class="spec-grid spec-grid--3">
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Shared Inboxes</span><h3>Collision Detection</h3><p>Team aliases like <span class="mono">sales@</span> or <span class="mono">support@</span> show who is viewing or replying so two teammates never answer twice.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Two-Way Sync</span><h3>Gmail, M365 &amp; IMAP/SMTP</h3><p>Connect existing mailboxes with two-way sync, clean conversation threading, snooze, and send-later.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">CRM Foundation</span><h3>Templates &amp; Sequences</h3><p>Reusable templates, open/click tracking, and reply detection form the foundation CRM sequences build on.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap">
+      <div class="pager">
+        <a class="pager__link" href="/products/calendar/"><span class="pager__dir">← Previous</span><span class="pager__name">Calendar</span></a>
+        <a class="pager__link" href="/products/crm/" style="text-align:right;"><span class="pager__dir">Next module →</span><span class="pager__name">CRM</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div><a class="footer__brand" href="/"><img class="footer__mark mark--light" src="/gati-mark-light.png" alt="" width="320" height="191"><img class="footer__mark mark--dark" src="/gati-mark-dark.png" alt="" width="320" height="191"><span class="footer__word">Gati</span></a><p class="footer__copy">One open-source, offline-first work suite instead of six subscriptions.</p><div class="footer__gh">A Ghost &amp; Steel product</div></div>
+      <div class="footer__col"><h4>Products</h4><div class="footer__links"><a href="/products/">All Products</a><a href="/products/chat/">Chat &amp; Calls</a><a href="/products/tasks/">Projects &amp; Tasks</a><a href="/products/files/">Files &amp; Docs</a><a href="/products/calendar/">Calendar</a><a href="/products/email/">Email</a><a href="/products/crm/">CRM</a><a href="/products/agent/">Ask Gati AI (BYOK)</a></div></div>
+      <div class="footer__col"><h4>Company</h4><div class="footer__links"><a href="/teams/">Gati for Teams</a><a href="/about/">About &amp; Ghost &amp; Steel</a><a href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">GitHub (Jan 1) ↗</a><a href="https://app.usegati.com">Early Preview ↗</a></div></div>
+      <div class="footer__col"><h4>Status</h4><p class="muted" style="font-size:0.85rem;line-height:1.55;">Releasing open source on <strong>January 1, 2027</strong>.</p><a class="stamp" href="https://newlystartup.com/" data-ld="925da2a9dd75754adb55df522d375ac8" target="_blank" rel="noopener noreferrer" aria-label="Featured on Newly Startup"><img class="stamp__mark" src="https://newlystartup.com/wp-content/uploads/2026/11/newly-startup-rocket-mark.svg" alt="" width="42" height="42" loading="lazy" decoding="async"><span class="stamp__text"><span class="stamp__kicker">Featured on</span><span class="stamp__name">NewlyStartup ↗</span></span></a></div>
+    </div>
+    <div class="footer__base"><span>© 2026 Gati · A Ghost &amp; Steel product</span><span>Releasing Jan 1, 2027 on GitHub</span></div>
+  </div>
+</footer>
+<script src="/script.js" defer></script>
+</body>
+</html>

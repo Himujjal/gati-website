@@ -3,379 +3,826 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gati — one work suite instead of six products</title>
-<meta name="description" content="Gati is one open-source work suite: chat, tasks and files in a single place, with one AI agent across all of it. Early, and built in the open.">
+<title>Gati — One work suite instead of six | A Ghost &amp; Steel product</title>
+<meta name="description" content="Gati is an open-source, offline-first work suite by Ghost &amp; Steel: Chat, Tasks, Files, Calendar, Email, CRM, and one BYOK AI agent in one workspace. Releasing January 1, 2027.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f3ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0b0a" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://usegati.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gati — one work suite instead of six products">
-<meta property="og:description" content="Chat, tasks and files in one place, with one AI agent across all of it. Open source, and early.">
+<meta property="og:title" content="Gati — One work suite instead of six">
+<meta property="og:description" content="Chat, Tasks, Files, Calendar, Email, CRM, and one BYOK AI agent on one offline-first database. A Ghost &amp; Steel product releasing open source on January 1, 2027.">
 <meta property="og:image" content="https://usegati.com/gati-mark-light.png">
 <meta property="og:url" content="https://usegati.com/">
-<script>document.documentElement.classList.add('js');</script>
-<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('gati-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 
 <header class="masthead">
   <div class="wrap masthead__inner">
-    <a class="brand" href="#top" aria-label="Gati, back to top">
-      <picture>
-        <source srcset="gati-mark-dark.png" media="(prefers-color-scheme: dark)">
-        <img class="brand__mark" src="gati-mark-light.png" alt="" width="320" height="191">
-      </picture>
+    <a class="brand" href="/" aria-label="Gati home">
+      <img class="brand__mark mark--light" src="/gati-mark-light.png" alt="" width="320" height="191">
+      <img class="brand__mark mark--dark" src="/gati-mark-dark.png" alt="" width="320" height="191">
       <span class="brand__word">Gati</span>
+      <span class="brand__sub">Ghost &amp; Steel</span>
     </a>
 
-    <nav class="nav" aria-label="Sections">
-      <a href="#suite">The suite</a>
-      <a href="#why">Why one</a>
-      <a href="#agent">The agent</a>
-      <a href="#open">Open source</a>
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-drop" data-dropdown>
+        <button class="nav__trigger" type="button" aria-expanded="false" aria-haspopup="true" data-dropdown-toggle>
+          Products
+          <svg class="nav__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+        </button>
+        <div class="nav-drop__menu" role="menu">
+          <div class="nav-drop__grid">
+            <a class="nav-drop__item" href="/products/chat/" role="menuitem">
+              <div><span class="nav-drop__title">Chat &amp; Calls</span><span class="nav-drop__desc">Channels, DMs, threads, huddles</span></div>
+              <span class="status status--dev">In dev</span>
+            </a>
+            <a class="nav-drop__item" href="/products/tasks/" role="menuitem">
+              <div><span class="nav-drop__title">Projects &amp; Tasks</span><span class="nav-drop__desc">Linear-speed boards &amp; 5-level trees</span></div>
+              <span class="status status--dev">In dev</span>
+            </a>
+            <a class="nav-drop__item" href="/products/files/" role="menuitem">
+              <div><span class="nav-drop__title">Files &amp; Docs</span><span class="nav-drop__desc">Spaces, Drive, Docs, Sheets, Slides</span></div>
+              <span class="status status--dev">In dev</span>
+            </a>
+            <a class="nav-drop__item" href="/products/agent/" role="menuitem">
+              <div><span class="nav-drop__title">Ask Gati AI</span><span class="nav-drop__desc">Cross-suite BYOK agent</span></div>
+              <span class="status status--dev">In dev</span>
+            </a>
+            <a class="nav-drop__item" href="/products/calendar/" role="menuitem">
+              <div><span class="nav-drop__title">Calendar</span><span class="nav-drop__desc">Suite scheduling &amp; booking links</span></div>
+              <span class="status status--plan">Planned</span>
+            </a>
+            <a class="nav-drop__item" href="/products/email/" role="menuitem">
+              <div><span class="nav-drop__title">Email</span><span class="nav-drop__desc">IMAP/SMTP &amp; shared team inboxes</span></div>
+              <span class="status status--plan">Planned</span>
+            </a>
+            <a class="nav-drop__item" href="/products/crm/" role="menuitem">
+              <div><span class="nav-drop__title">CRM</span><span class="nav-drop__desc">Pipelines tied to email &amp; tasks</span></div>
+              <span class="status status--plan">Planned</span>
+            </a>
+            <a class="nav-drop__item" href="/products/" role="menuitem">
+              <div><span class="nav-drop__title">All Products →</span><span class="nav-drop__desc">Suite roadmap &amp; shared contracts</span></div>
+            </a>
+          </div>
+          <div class="nav-drop__foot">
+            <span>Open-source release · Jan 1, 2027</span>
+            <a href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">ghost-n-steel/gati-app ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <a class="nav__link" href="/teams/">Teams</a>
+      <a class="nav__link" href="/about/">About</a>
     </nav>
 
-    <a class="btn btn--quiet" href="https://app.usegati.com">Get started<span class="btn__out" aria-hidden="true">↗</span></a>
+    <div class="nav-actions">
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      </button>
+      <a class="btn btn--quiet hide-sm" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">
+        GitHub <span class="badge-tag">Jan 1</span> <span class="btn__arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="btn btn--primary btn--sm hide-sm" href="https://app.usegati.com">
+        Preview <span class="btn__arrow" aria-hidden="true">↗</span>
+      </a>
+      <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobile-drawer" data-drawer>
+    <div class="mobile-drawer__group">
+      <span class="mobile-drawer__label">Products</span>
+      <a href="/products/"><span>All Products Overview</span><span>→</span></a>
+      <a href="/products/chat/"><span>Chat &amp; Calls</span><span class="status status--dev">In dev</span></a>
+      <a href="/products/tasks/"><span>Projects &amp; Tasks</span><span class="status status--dev">In dev</span></a>
+      <a href="/products/files/"><span>Files &amp; Docs</span><span class="status status--dev">In dev</span></a>
+      <a href="/products/calendar/"><span>Calendar</span><span class="status status--plan">Planned</span></a>
+      <a href="/products/email/"><span>Email</span><span class="status status--plan">Planned</span></a>
+      <a href="/products/crm/"><span>CRM</span><span class="status status--plan">Planned</span></a>
+      <a href="/products/agent/"><span>Ask Gati AI (BYOK)</span><span class="status status--dev">In dev</span></a>
+    </div>
+    <div class="mobile-drawer__group">
+      <span class="mobile-drawer__label">Company</span>
+      <a href="/teams/"><span>Gati for Teams</span><span>→</span></a>
+      <a href="/about/"><span>About &amp; Ghost &amp; Steel</span><span>→</span></a>
+    </div>
+    <div class="mobile-drawer__ctas">
+      <a class="btn btn--primary" href="https://app.usegati.com">Open early preview ↗</a>
+      <a class="btn btn--line" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">GitHub · Releasing Jan 1, 2027 ↗</a>
+    </div>
   </div>
 </header>
 
 <main id="main">
-
   <!-- ── Hero ─────────────────────────────────────────────── -->
-  <section class="hero" id="top" aria-labelledby="hero-title">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__ambient" aria-hidden="true"></div>
     <div class="wrap">
+      <a class="pill" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Coming Soon · Open-source release Jan 1, 2027 ↗
+      </a>
 
-      <div class="hero__grid">
-
-        <div class="hero__title">
-          <p class="eyebrow eyebrow--lead">
-            <span class="tag tag--accent">Early</span>
-            Open-source work suite
-          </p>
-          <h1 id="hero-title">One product<br>instead of six.</h1>
-        </div>
+      <div class="hero__head">
+        <h1 class="display hero__title" id="hero-title">One work suite<br>instead of six.</h1>
 
         <div class="hero__aside">
           <p class="hero__lede">
-            Gati is a single suite. Chat, tasks and files are meant to share one place, one
-            identity and one AI agent. It is built in the open, and it is early: the core is in
-            development, the rest is planned.
+            Chat, tasks, files, calendar, email, and CRM on one offline-first database — with one
+            bring-your-own-key AI agent across all of it. Built in the open by <strong>Ghost &amp; Steel</strong>.
           </p>
-
           <div class="hero__actions">
-            <a class="btn btn--primary" href="https://app.usegati.com">Get started<span class="btn__out" aria-hidden="true">↗</span></a>
-            <a class="btn btn--line" href="https://github.com/Himujjal">Read the source<span class="btn__out" aria-hidden="true">↗</span></a>
+            <a class="btn btn--accent" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">
+              Follow on GitHub · Jan 1 <span class="btn__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn--line" href="https://app.usegati.com">
+              Early preview <span class="btn__arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
-
-          <div class="hero__status">
-            <p class="statusline">
-              <span class="status status--dev">In development</span>
-              <span class="statusline__names">Chat · Tasks · Files</span>
-            </p>
-            <p class="statusline">
-              <span class="status status--plan">Planned</span>
-              <span class="statusline__names">Calendar · Email · CRM</span>
-            </p>
+          <div class="hero__meta">
+            <span class="countdown-mini" data-countdown="mini">Loading countdown…</span>
+            <span>Core active: Chat · Tasks · Files</span>
           </div>
         </div>
-
       </div>
 
-      <figure class="canvas">
-        <div class="canvas__frame">
-          <ol class="canvas__cells">
-            <li class="canvas__cell">
-              <span class="canvas__idx">01</span>
-              <span class="canvas__name">Chat</span>
-              <span class="status status--dev">In development</span>
-            </li>
-            <li class="canvas__cell">
-              <span class="canvas__idx">02</span>
-              <span class="canvas__name">Tasks</span>
-              <span class="status status--dev">In development</span>
-            </li>
-            <li class="canvas__cell">
-              <span class="canvas__idx">03</span>
-              <span class="canvas__name">Files</span>
-              <span class="status status--dev">In development</span>
-            </li>
-            <li class="canvas__cell">
-              <span class="canvas__idx">04</span>
-              <span class="canvas__name">Calendar</span>
-              <span class="status status--plan">Planned</span>
-            </li>
-            <li class="canvas__cell">
-              <span class="canvas__idx">05</span>
-              <span class="canvas__name">Email</span>
-              <span class="status status--plan">Planned</span>
-            </li>
-            <li class="canvas__cell">
-              <span class="canvas__idx">06</span>
-              <span class="canvas__name">CRM</span>
-              <span class="status status--plan">Planned</span>
-            </li>
-          </ol>
-          <div class="canvas__agent">
-            <span class="canvas__agent-name">One agent</span>
-            <span class="canvas__agent-note">across all six · bring your own key</span>
+      <!-- Interactive Live Suite Stage -->
+      <div class="stage" data-tabs data-autoplay>
+        <div class="stage__chrome">
+          <div class="stage__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="stage__url">app.usegati.com / workspace</div>
+          <div class="stage__sync"><span class="stage__sync-dot" aria-hidden="true"></span> Flux local mirror · 0ms write</div>
+        </div>
+
+        <div class="stage__tabs" role="tablist" aria-label="Explore Gati suite modules">
+          <button class="stage__tab" role="tab" aria-selected="true" aria-controls="stage-chat" id="tab-chat" tabindex="0">
+            <span class="stage__tab-dot" aria-hidden="true"></span> Chat
+          </button>
+          <button class="stage__tab" role="tab" aria-selected="false" aria-controls="stage-tasks" id="tab-tasks" tabindex="-1">
+            <span class="stage__tab-dot" aria-hidden="true"></span> Tasks
+          </button>
+          <button class="stage__tab" role="tab" aria-selected="false" aria-controls="stage-files" id="tab-files" tabindex="-1">
+            <span class="stage__tab-dot" aria-hidden="true"></span> Files
+          </button>
+          <button class="stage__tab" role="tab" aria-selected="false" aria-controls="stage-calendar" id="tab-calendar" data-planned="true" tabindex="-1">
+            <span class="stage__tab-dot" aria-hidden="true"></span> Calendar
+          </button>
+          <button class="stage__tab" role="tab" aria-selected="false" aria-controls="stage-email" id="tab-email" data-planned="true" tabindex="-1">
+            <span class="stage__tab-dot" aria-hidden="true"></span> Email
+          </button>
+          <button class="stage__tab" role="tab" aria-selected="false" aria-controls="stage-crm" id="tab-crm" data-planned="true" tabindex="-1">
+            <span class="stage__tab-dot" aria-hidden="true"></span> CRM
+          </button>
+          <button class="stage__tab" role="tab" aria-selected="false" aria-controls="stage-agent" id="tab-agent" tabindex="-1">
+            <span class="stage__tab-dot" aria-hidden="true"></span> Ask Gati AI
+          </button>
+        </div>
+
+        <div class="stage__panels">
+          <div class="stage__panel is-active" role="tabpanel" id="stage-chat" aria-labelledby="tab-chat">
+            <div class="mock-split">
+              <div class="mock-box">
+                <div class="mock-msg">
+                  <div class="mock-msg__head"><span class="mock-msg__author">#launch · Ananya</span><span>10:42</span></div>
+                  <p>Pricing spec v3 is finalized in <strong>Files / Launch</strong>. Can someone own the hero rewrite?</p>
+                </div>
+                <div class="mock-msg">
+                  <div class="mock-msg__head"><span class="mock-msg__author">Rohan</span><span>10:44</span></div>
+                  <p>Turned this into <span class="mock-chip mock-chip--accent">MKT-141 · Todo</span> with the spec attached.</p>
+                </div>
+                <div class="mock-row" style="margin-top:0.55rem">
+                  <span>Huddle active · 3 teammates in #launch</span>
+                  <span class="mock-chip">Join call</span>
+                </div>
+              </div>
+              <div class="mock-info">
+                <span class="status status--dev">In development</span>
+                <h3 class="serif">Chat &amp; Native Calls</h3>
+                <p>Channels, DMs, threads, and drop-in huddles where decisions become owned tasks without copy-pasting links.</p>
+                <ul>
+                  <li>Channels, DMs &amp; threaded replies</li>
+                  <li>Drop-in voice/video huddles &amp; screen share</li>
+                  <li>Meeting notes linked straight to Projects</li>
+                </ul>
+                <a class="btn btn--line btn--sm" href="/products/chat/">Explore Chat →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage__panel" role="tabpanel" id="stage-tasks" aria-labelledby="tab-tasks" hidden>
+            <div class="mock-split">
+              <div class="mock-box">
+                <div class="mock-row">
+                  <span><span class="mono muted">MKT-141</span> <strong>Hero rewrite</strong></span>
+                  <span class="mock-chip mock-chip--accent">Todo</span>
+                </div>
+                <div class="mock-row">
+                  <span><span class="mono muted">MKT-138</span> <strong>Pricing page</strong> · <span class="muted">2/5 subtasks</span></span>
+                  <span class="mock-chip">Ongoing</span>
+                </div>
+                <div class="mock-row">
+                  <span><span class="mono muted">MKT-133</span> <strong>Brand audit</strong> · <span class="muted">⊘ blocked</span></span>
+                  <span class="mock-chip">In Review</span>
+                </div>
+              </div>
+              <div class="mock-info">
+                <span class="status status--dev">In development</span>
+                <h3 class="serif">Projects &amp; Tasks</h3>
+                <p>Linear-inspired density for mixed departments: per-project workflows, 5-level nesting, milestones, and instant local writes.</p>
+                <ul>
+                  <li>Desktop Kanban Board + 5-level nested List</li>
+                  <li>Per-project statuses, priorities &amp; milestones</li>
+                  <li>Private personal-project per member</li>
+                </ul>
+                <a class="btn btn--line btn--sm" href="/products/tasks/">Explore Tasks →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage__panel" role="tabpanel" id="stage-files" aria-labelledby="tab-files" hidden>
+            <div class="mock-split">
+              <div class="mock-box">
+                <div class="mock-row"><span><strong>Company Space</strong> · Access ceiling: Workspace</span><span class="mock-chip">14 items</span></div>
+                <div class="mock-row"><span>↳ Launch Brief · <span class="muted">Native Doc</span></span><span class="mock-chip mock-chip--accent">v12</span></div>
+                <div class="mock-row"><span>↳ Q1 Budget Model · <span class="muted">Native Sheet</span></span><span class="mock-chip">Editor</span></div>
+                <div class="mock-row"><span>↳ Brand Pack.zip · <span class="muted">Resumable upload</span></span><span class="mock-chip">412 MB</span></div>
+              </div>
+              <div class="mock-info">
+                <span class="status status--dev">In development</span>
+                <h3 class="serif">Files, Docs, Sheets &amp; Slides</h3>
+                <p>Three nouns — Space, Folder, File. One tree and one permission ceiling shared across uploads and native editors.</p>
+                <ul>
+                  <li>Space access ceiling + restricted subtrees</li>
+                  <li>Resumable multipart uploads up to 2 GiB</li>
+                  <li>30-day / 100-version history &amp; shared Recycle Bin</li>
+                </ul>
+                <a class="btn btn--line btn--sm" href="/products/files/">Explore Files →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage__panel" role="tabpanel" id="stage-calendar" aria-labelledby="tab-calendar" hidden>
+            <div class="mock-split">
+              <div class="mock-box">
+                <div class="mock-row"><span><strong>10:00</strong> Acme Corp Discovery · <span class="muted">CRM Deal</span></span><span class="mock-chip">Synced</span></div>
+                <div class="mock-row"><span><strong>14:00</strong> Sprint Review · <span class="muted">Agenda from MKT</span></span><span class="mock-chip">Team</span></div>
+                <div class="mock-row"><span><strong>Booking</strong> usegati.com/book/30min</span><span class="mock-chip">Round-robin</span></div>
+              </div>
+              <div class="mock-info">
+                <span class="status status--plan">Planned</span>
+                <h3 class="serif">Suite Calendar</h3>
+                <p>Events, availability overlays, and public booking links that sit directly beside task deadlines and CRM meetings.</p>
+                <ul>
+                  <li>Two-way Google &amp; Microsoft Calendar sync</li>
+                  <li>Public booking links &amp; team availability</li>
+                  <li>Auto-pulled agendas from Tasks &amp; Docs</li>
+                </ul>
+                <a class="btn btn--line btn--sm" href="/products/calendar/">Explore Calendar →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage__panel" role="tabpanel" id="stage-email" aria-labelledby="tab-email" hidden>
+            <div class="mock-split">
+              <div class="mock-box">
+                <div class="mock-row"><span><strong>hello@acme.io</strong> · Re: Security questionnaire</span><span class="mock-chip">Shared inbox</span></div>
+                <div class="mock-row"><span><strong>Collision guard:</strong> Maya is drafting a reply…</span><span class="mock-chip">Live</span></div>
+                <div class="mock-row"><span>Linked automatically to <strong>Acme Corp · $24k Deal</strong></span><span class="mock-chip">CRM</span></div>
+              </div>
+              <div class="mock-info">
+                <span class="status status--plan">Planned</span>
+                <h3 class="serif">Unified Email</h3>
+                <p>Clean IMAP/SMTP client and shared team inboxes with collision detection, templates, and direct CRM thread sync.</p>
+                <ul>
+                  <li>Shared team inboxes without duplicate replies</li>
+                  <li>Two-way Gmail &amp; Microsoft 365 sync</li>
+                  <li>Templates, snooze &amp; open/click tracking</li>
+                </ul>
+                <a class="btn btn--line btn--sm" href="/products/email/">Explore Email →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage__panel" role="tabpanel" id="stage-crm" aria-labelledby="tab-crm" hidden>
+            <div class="mock-split">
+              <div class="mock-box">
+                <div class="mock-row"><span><strong>Acme Corp</strong> · Annual Expansion · $24,000</span><span class="mock-chip">Proposal</span></div>
+                <div class="mock-row"><span>↳ Last touch: Discovery call + Email thread (2h ago)</span><span class="mock-chip">Synced</span></div>
+                <div class="mock-row"><span>↳ Next task: Send MSA · Due tomorrow</span><span class="mock-chip">15s log</span></div>
+              </div>
+              <div class="mock-info">
+                <span class="status status--plan">Planned · PRD Drafted</span>
+                <h3 class="serif">Gati CRM</h3>
+                <p>Close-inspired sales workspace for 10–50 person startups. Companies, contacts, multi-pipeline deals, and full timeline.</p>
+                <ul>
+                  <li>Reads real Email, Calendar &amp; Task objects</li>
+                  <li>Log calls &amp; set next steps in 15 seconds</li>
+                  <li>6 pre-built reports &amp; visual workflows</li>
+                </ul>
+                <a class="btn btn--line btn--sm" href="/products/crm/">Explore CRM →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage__panel" role="tabpanel" id="stage-agent" aria-labelledby="tab-agent" hidden>
+            <div class="mock-split">
+              <div class="mock-box">
+                <div class="mock-row"><span><strong>Prompt:</strong> “What is blocking the January 1 launch?”</span><span class="mock-chip mock-chip--accent">BYOK</span></div>
+                <div class="mock-msg" style="margin-top:0.5rem">
+                  <div class="mock-msg__head"><span class="mock-msg__author">Ask Gati</span><span>RBAC enforced</span></div>
+                  <p>1 blocker in <strong>Tasks</strong> (<span class="mono">MKT-133</span>), 2 unresolved threads in <strong>#launch</strong>, and 1 draft awaiting review in <strong>Files</strong>.</p>
+                </div>
+              </div>
+              <div class="mock-info">
+                <span class="status status--dev">In development</span>
+                <h3 class="serif">One Cross-Module AI Agent</h3>
+                <p>Works across every thread, task, file, and record you can access — powered directly by your own API key.</p>
+                <ul>
+                  <li>Bring your own provider &amp; key (zero markup)</li>
+                  <li>Strict workspace RBAC permission respect</li>
+                  <li>Cited answers with deep links across modules</li>
+                </ul>
+                <a class="btn btn--line btn--sm" href="/products/agent/">Explore Ask Gati →</a>
+              </div>
+            </div>
           </div>
         </div>
-        <figcaption class="canvas__cap">
-          <span class="canvas__cap-note">One canvas. Six areas, one account, nothing bridged.</span>
-        </figcaption>
-      </figure>
 
+        <div class="stage__foot">
+          <span>Web · iOS · Android from one Expo + Flux codebase</span>
+          <span>1 workspace · 1 sign-in · 1 30-day recycle bin</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ── The suite ────────────────────────────────────────── -->
+  <!-- ── Spec Ribbon Marquee ──────────────────────────────── -->
+  <div class="marquee" aria-label="Gati core architecture highlights">
+    <div class="marquee__track">
+      <span class="marquee__item"><span class="marquee__sep"></span>Offline-first SQLite mirror</span>
+      <span class="marquee__item"><span class="marquee__sep"></span>One workspace sign-in</span>
+      <span class="marquee__item"><span class="marquee__sep"></span>One 30-day recycle bin</span>
+      <span class="marquee__item"><span class="marquee__sep"></span>Space access ceilings</span>
+      <span class="marquee__item"><span class="marquee__sep"></span>BYOK cross-suite AI</span>
+      <span class="marquee__item"><span class="marquee__sep"></span>Web + iOS + Android</span>
+      <span class="marquee__item"><span class="marquee__sep"></span>Open source Jan 1, 2027</span>
+      <span class="marquee__item"><span class="marquee__sep"></span>A Ghost &amp; Steel product</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>Offline-first SQLite mirror</span>
+      <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>One workspace sign-in</span>
+      <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>One 30-day recycle bin</span>
+      <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>Space access ceilings</span>
+      <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>BYOK cross-suite AI</span>
+      <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>Web + iOS + Android</span>
+      <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>Open source Jan 1, 2027</span>
+      <span class="marquee__item" aria-hidden="true"><span class="marquee__sep"></span>A Ghost &amp; Steel product</span>
+    </div>
+  </div>
+
+  <!-- ── The Suite Bento Grid ─────────────────────────────── -->
   <section class="section" id="suite" aria-labelledby="suite-title">
     <div class="wrap">
-      <p class="eyebrow"><span class="eyebrow__num">01</span> The suite</p>
+      <span class="eyebrow"><span class="eyebrow__num">01</span> The suite</span>
       <div class="section__head">
-        <h2 id="suite-title">Sold as one thing,<br>not six subscriptions.</h2>
+        <h2 class="display" id="suite-title">Sold as one thing,<br>not six subscriptions.</h2>
         <p class="section__intro">
-          The parts are meant to share a database, not an integration. A file in a message is
-          the same file on the task. When someone leaves the team, they leave once.
-          Below is the intended shape of the suite and what exists today.
+          Every module is designed to share one database, not fragile webhooks. Chat, Tasks, and Files
+          establish the core workspace first; Email, Calendar, and CRM build directly on top of them.
         </p>
       </div>
 
-      <ol class="modules">
-        <li class="module" data-reveal>
-          <span class="module__idx">01</span>
-          <div class="module__head">
-            <h3 class="module__name">Chat</h3>
-            <p class="module__role">Team messaging</p>
+      <div class="bento">
+        <a class="card" href="/products/chat/" data-module="chat" data-spotlight data-reveal>
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </span>
+            <span class="status status--dev">In development</span>
           </div>
-          <p class="module__desc">
-            Channels, direct messages and threads. Every task, file and decision starts as a conversation, so this is where the rest of the suite begins.
-          </p>
-          <div class="module__state"><span class="status status--dev">In development</span></div>
-        </li>
+          <h3 class="card__title">Chat &amp; Calls</h3>
+          <p class="card__sub">Slack alternative</p>
+          <p class="card__desc">Channels, direct messages, threads, and native drop-in huddles where conversations turn directly into tracked work.</p>
+          <div class="card__tags">
+            <span class="card__tag">Channels &amp; DMs</span>
+            <span class="card__tag">Huddles</span>
+            <span class="card__tag">Meeting Notes</span>
+          </div>
+          <span class="card__cta">Explore Chat <span>→</span></span>
+        </a>
 
-        <li class="module" data-reveal>
-          <span class="module__idx">02</span>
-          <div class="module__head">
-            <h3 class="module__name">Tasks</h3>
-            <p class="module__role">Projects and coordination</p>
+        <a class="card" href="/products/tasks/" data-module="tasks" data-spotlight data-reveal>
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v10"/></svg>
+            </span>
+            <span class="status status--dev">In development</span>
           </div>
-          <p class="module__desc">
-            Boards, assignees and a clear view of what is late. A task keeps the thread that produced it, so the reasoning is not lost in a link to somewhere else.
-          </p>
-          <div class="module__state"><span class="status status--dev">In development</span></div>
-        </li>
+          <h3 class="card__title">Projects &amp; Tasks</h3>
+          <p class="card__sub">Linear-inspired coordination</p>
+          <p class="card__desc">Board and 5-level nested Tree List over one task model, with per-project workflows, milestones, and instant local writes.</p>
+          <div class="card__tags">
+            <span class="card__tag">5-level nesting</span>
+            <span class="card__tag">Milestones</span>
+            <span class="card__tag">0ms offline</span>
+          </div>
+          <span class="card__cta">Explore Tasks <span>→</span></span>
+        </a>
 
-        <li class="module" data-reveal>
-          <span class="module__idx">03</span>
-          <div class="module__head">
-            <h3 class="module__name">Files</h3>
-            <p class="module__role">Storage, Docs, Sheets, Slides</p>
+        <a class="card" href="/products/files/" data-module="files" data-spotlight data-reveal>
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </span>
+            <span class="status status--dev">In development</span>
           </div>
-          <p class="module__desc">
-            A shared folder tree with documents that open in the browser. Docs, Sheets and Slides are part of the module rather than a separate product with its own login.
-          </p>
-          <div class="module__state"><span class="status status--dev">In development</span></div>
-        </li>
+          <h3 class="card__title">Files, Docs &amp; Sheets</h3>
+          <p class="card__sub">Drive + native editors</p>
+          <p class="card__desc">Spaces, folders, and files governed by one access ceiling — with native Docs, Sheets, Slides, and resumable uploads.</p>
+          <div class="card__tags">
+            <span class="card__tag">Space ceilings</span>
+            <span class="card__tag">2 GiB uploads</span>
+            <span class="card__tag">100 versions</span>
+          </div>
+          <span class="card__cta">Explore Files <span>→</span></span>
+        </a>
 
-        <li class="module" data-reveal>
-          <span class="module__idx">04</span>
-          <div class="module__head">
-            <h3 class="module__name">Calendar</h3>
-            <p class="module__role">Scheduling</p>
+        <a class="card" href="/products/calendar/" data-module="calendar" data-spotlight data-reveal>
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+            </span>
+            <span class="status status--plan">Planned</span>
           </div>
-          <p class="module__desc">
-            Intended to sit next to tasks, so a deadline and a meeting are the same kind of object. The scope is not defined yet.
-          </p>
-          <div class="module__state"><span class="status status--plan">Planned</span></div>
-        </li>
+          <h3 class="card__title">Calendar</h3>
+          <p class="card__sub">Suite scheduling</p>
+          <p class="card__desc">Team availability overlays, public booking links, and two-way calendar sync sitting right next to tasks and CRM meetings.</p>
+          <div class="card__tags">
+            <span class="card__tag">Booking links</span>
+            <span class="card__tag">2-way sync</span>
+            <span class="card__tag">Agendas</span>
+          </div>
+          <span class="card__cta">Explore Calendar <span>→</span></span>
+        </a>
 
-        <li class="module" data-reveal>
-          <span class="module__idx">05</span>
-          <div class="module__head">
-            <h3 class="module__name">Email</h3>
-            <p class="module__role">Inbox</p>
+        <a class="card" href="/products/email/" data-module="email" data-spotlight data-reveal>
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <span class="status status--plan">Planned</span>
           </div>
-          <p class="module__desc">
-            Intended to bring outside conversations into the same place as internal ones. The scope is not defined yet.
-          </p>
-          <div class="module__state"><span class="status status--plan">Planned</span></div>
-        </li>
+          <h3 class="card__title">Email</h3>
+          <p class="card__sub">Unified &amp; shared inboxes</p>
+          <p class="card__desc">Conversation-first IMAP/SMTP client with shared team inboxes, collision detection, and the mailbox layer powering CRM.</p>
+          <div class="card__tags">
+            <span class="card__tag">Collision guard</span>
+            <span class="card__tag">Gmail &amp; M365</span>
+            <span class="card__tag">Templates</span>
+          </div>
+          <span class="card__cta">Explore Email <span>→</span></span>
+        </a>
 
-        <li class="module" data-reveal>
-          <span class="module__idx">06</span>
-          <div class="module__head">
-            <h3 class="module__name">CRM</h3>
-            <p class="module__role">Customers</p>
+        <a class="card" href="/products/crm/" data-module="crm" data-spotlight data-reveal>
+          <div class="card__top">
+            <span class="card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+            </span>
+            <span class="status status--plan">Planned · PRD Drafted</span>
           </div>
-          <p class="module__desc">
-            Intended to keep contacts, deals and history beside the work they produced. The scope is not defined yet.
-          </p>
-          <div class="module__state"><span class="status status--plan">Planned</span></div>
-        </li>
-      </ol>
+          <h3 class="card__title">CRM</h3>
+          <p class="card__sub">Close-inspired sales workspace</p>
+          <p class="card__desc">Companies, contacts, and multi-pipeline deals wired into your real email threads, calendar meetings, and handoff tasks.</p>
+          <div class="card__tags">
+            <span class="card__tag">Multi-pipeline</span>
+            <span class="card__tag">6 reports</span>
+            <span class="card__tag">Workflows</span>
+          </div>
+          <span class="card__cta">Explore CRM <span>→</span></span>
+        </a>
+
+        <a class="card card--wide" href="/products/agent/" data-module="agent" data-spotlight data-reveal>
+          <div>
+            <div class="card__top">
+              <span class="card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>
+              </span>
+              <span class="status status--dev">In development</span>
+            </div>
+            <h3 class="card__title">Ask Gati — One Cross-Module AI Agent (BYOK)</h3>
+            <p class="card__sub">Bring your own key · Zero margin</p>
+          </div>
+          <div>
+            <p class="card__desc">
+              Instead of six siloed AI add-ons, one assistant searches across your messages, tasks, docs,
+              and deals while strictly respecting your workspace permissions — billed directly to your own provider key.
+            </p>
+            <div class="card__tags">
+              <span class="card__tag">Universal Ask Gati</span>
+              <span class="card__tag">RBAC-aware</span>
+              <span class="card__tag">Bring Your Own Key</span>
+            </div>
+            <span class="card__cta">Explore Ask Gati AI <span>→</span></span>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- ── Why one suite ────────────────────────────────────── -->
-  <section class="section" id="why" aria-labelledby="why-title">
+  <!-- ── Why One Suite / Architecture ─────────────────────── -->
+  <section class="section section--surface" id="why" aria-labelledby="why-title">
     <div class="wrap">
-      <p class="eyebrow"><span class="eyebrow__num">02</span> Why one</p>
+      <span class="eyebrow"><span class="eyebrow__num">02</span> Why one database</span>
       <div class="section__head">
-        <h2 id="why-title">Each tool keeps its own<br>copy of the team.</h2>
+        <h2 class="display" id="why-title">Each tool keeps its own<br>copy of the team.</h2>
         <p class="section__intro">
-          Buying four products is not only four bills. It is four accounts, four permission
-          models and four answers to the question of who can see what.
+          Buying six tools isn’t just six invoices. It’s six permission models, six search bars,
+          and six places where an offboarded employee or a deleted file can slip through the cracks.
         </p>
       </div>
 
-      <ol class="reasons">
-        <li class="reason" data-reveal>
-          <span class="reason__num">01</span>
-          <div class="reason__body">
-            <h3 class="reason__title">One sign-in</h3>
-            <p>
-              One account, one bill, one place to remove someone when they leave. Adding a person
-              to the team should not mean provisioning them four times and hoping nothing drifts.
-            </p>
+      <div class="arch-grid">
+        <div class="arch-diagram" data-reveal>
+          <svg class="arch-svg" viewBox="0 0 540 340" role="img" aria-label="Architecture diagram showing six Gati modules converging into Flux local-first sync, one identity, one recycle bin, and one AI agent">
+            <defs>
+              <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff5600" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#ff5600" stop-opacity="0.03"/>
+              </linearGradient>
+            </defs>
+            <!-- Flow lines -->
+            <path class="arch-flow" d="M120 42 C 200 42, 200 170, 265 170"/>
+            <path class="arch-flow" d="M120 96 C 195 96, 195 170, 265 170"/>
+            <path class="arch-flow" d="M120 150 C 190 150, 195 170, 265 170"/>
+            <path class="arch-flow" d="M120 204 C 190 204, 195 170, 265 170"/>
+            <path class="arch-flow" d="M120 258 C 195 258, 195 170, 265 170"/>
+            <path class="arch-flow" d="M120 312 C 200 312, 200 170, 265 170"/>
+
+            <!-- Module nodes -->
+            <g font-family="ui-monospace, Menlo, monospace" font-size="11" fill="currentColor">
+              <rect x="16" y="24" width="104" height="34" rx="6" fill="var(--bg)" stroke="var(--rule-strong)"/>
+              <text x="68" y="45" text-anchor="middle">01 CHAT</text>
+
+              <rect x="16" y="78" width="104" height="34" rx="6" fill="var(--bg)" stroke="var(--rule-strong)"/>
+              <text x="68" y="99" text-anchor="middle">02 TASKS</text>
+
+              <rect x="16" y="132" width="104" height="34" rx="6" fill="var(--bg)" stroke="var(--rule-strong)"/>
+              <text x="68" y="153" text-anchor="middle">03 FILES</text>
+
+              <rect x="16" y="186" width="104" height="34" rx="6" fill="var(--bg)" stroke="var(--rule-strong)"/>
+              <text x="68" y="207" text-anchor="middle">04 CALENDAR</text>
+
+              <rect x="16" y="240" width="104" height="34" rx="6" fill="var(--bg)" stroke="var(--rule-strong)"/>
+              <text x="68" y="261" text-anchor="middle">05 EMAIL</text>
+
+              <rect x="16" y="294" width="104" height="34" rx="6" fill="var(--bg)" stroke="var(--rule-strong)"/>
+              <text x="68" y="315" text-anchor="middle">06 CRM</text>
+            </g>
+
+            <!-- Unified Core Box -->
+            <rect x="265" y="56" width="258" height="228" rx="12" fill="url(#coreGrad)" stroke="var(--accent)" stroke-width="1.4"/>
+            <text x="394" y="88" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="currentColor">One Gati Core</text>
+            <text x="394" y="108" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="var(--ink-2)">LOCAL SQLITE MIRROR · FLUX SYNC</text>
+
+            <g font-family="system-ui, sans-serif" font-size="12" fill="currentColor">
+              <rect x="285" y="126" width="218" height="30" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="394" y="145" text-anchor="middle">One Identity &amp; Role Ceiling</text>
+
+              <rect x="285" y="166" width="218" height="30" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="394" y="185" text-anchor="middle">One 30-Day Workspace Bin</text>
+
+              <rect x="285" y="206" width="218" height="30" rx="6" fill="var(--surface)" stroke="var(--rule)"/>
+              <text x="394" y="225" text-anchor="middle">Shared Labels &amp; Updates Feed</text>
+
+              <rect x="285" y="246" width="218" height="26" rx="6" fill="var(--ink)" />
+              <text x="394" y="263" text-anchor="middle" fill="var(--bg)" font-family="ui-monospace, Menlo, monospace" font-size="10.5">ASK GATI AI (BYOK) ACROSS ALL</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar" data-reveal>
+            <span class="pillar__num">01 · IDENTITY</span>
+            <h3 class="pillar__title">One sign-in, one offboarding click</h3>
+            <p>Remove someone once and access revokes immediately across channels, project boards, shared spaces, and live document sessions.</p>
           </div>
-        </li>
-        <li class="reason" data-reveal>
-          <span class="reason__num">02</span>
-          <div class="reason__body">
-            <h3 class="reason__title">One set of permissions</h3>
-            <p>
-              A private channel and a private folder should be private for the same reason, and
-              enforced by the same rule. Separate products cannot promise that, however well they
-              sync.
-            </p>
+          <div class="pillar" data-reveal>
+            <span class="pillar__num">02 · PERMISSIONS</span>
+            <h3 class="pillar__title">Space ceilings without permission drift</h3>
+            <p>Workspace roles (<span class="mono">owner &gt; admin &gt; member</span>) pair with private personal homes (<span class="mono">My Files</span> &amp; <span class="mono">personal-project</span>) admins cannot read.</p>
           </div>
-        </li>
-        <li class="reason" data-reveal>
-          <span class="reason__num">03</span>
-          <div class="reason__body">
-            <h3 class="reason__title">Data that already connects</h3>
-            <p>
-              A message, a task and a file are rows in one database. There is no export to
-              reconcile, no duplicate object with two ids, no integration that quietly stops
-              working after an update.
-            </p>
+          <div class="pillar" data-reveal>
+            <span class="pillar__num">03 · LOCAL-FIRST SPEED</span>
+            <h3 class="pillar__title">Zero spinners on Web, iOS &amp; Android</h3>
+            <p>Every screen renders from your local SQLite mirror via Flux. Edits apply optimistically offline and sync cleanly when reconnected.</p>
           </div>
-        </li>
-      </ol>
+        </div>
+      </div>
 
       <blockquote class="pull" data-reveal>
-        <p>
-          The point is not fewer tabs. It is that a thing said in chat can become a task with
-          the file already attached — without anyone copying a link.
-        </p>
+        <p>The point is not fewer tabs. It is that a thing said in chat can become a task with the file already attached — without anyone copying a link.</p>
       </blockquote>
     </div>
   </section>
 
-  <!-- ── The agent ────────────────────────────────────────── -->
+  <!-- ── Cross-Module AI Agent Preview ────────────────────── -->
   <section class="section section--tint" id="agent" aria-labelledby="agent-title">
     <div class="wrap">
-      <p class="eyebrow">
-        <span class="eyebrow__num">03</span> The agent
-        <span class="status status--dev">In development</span>
-      </p>
+      <span class="eyebrow"><span class="eyebrow__num">03</span> Cross-module AI <span class="status status--dev">In development</span></span>
       <div class="section__head">
-        <h2 id="agent-title">One agent that can<br>see the whole suite.</h2>
+        <h2 class="display" id="agent-title">One agent that can<br>see the whole suite.</h2>
         <p class="section__intro">
-          Not a chat box bolted onto a product. The agent works inside the suite, so it can
-          reach the thread, the task and the document without you pasting them in. It is being
-          built now; the cross-suite design is settled, the interface is not.
+          Not a generic chat box bolted onto one page. Ask Gati reads threads, tasks, files,
+          and deals together — strictly bounded by what you are allowed to see, on your own key.
         </p>
       </div>
 
-      <ul class="keys">
-        <li class="key" data-reveal>
-          <p class="key__label">Your key</p>
-          <p class="key__text">
-            You connect your own provider account. Gati does not resell model access, so there is
-            no second margin between you and the model.
-          </p>
-        </li>
-        <li class="key" data-reveal>
-          <p class="key__label">Your provider</p>
-          <p class="key__text">
-            Point it at the provider and model you already use and are already billed for. Change
-            it, or remove it, whenever you want.
-          </p>
-        </li>
-        <li class="key" data-reveal>
-          <p class="key__label">Your data</p>
-          <p class="key__text">
-            Requests go from Gati to the provider you chose. Your key stays with your workspace,
-            and revoking it ends access immediately.
-          </p>
-        </li>
-      </ul>
-    </div>
-  </section>
+      <div data-tabs>
+        <div class="tabs__bar" role="tablist" aria-label="Sample Ask Gati queries">
+          <button class="tab-btn" role="tab" aria-selected="true" aria-controls="q-launch" id="qt-launch" tabindex="0">Catch up on #launch</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="q-blockers" id="qt-blockers" tabindex="-1">What’s blocking MKT-141?</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="q-crm" id="qt-crm" tabindex="-1">Prep for Acme Corp call</button>
+        </div>
 
-  <!-- ── Open source ──────────────────────────────────────── -->
-  <section class="section band" id="open" aria-labelledby="open-title">
-    <div class="wrap">
-      <p class="eyebrow"><span class="eyebrow__num">04</span> Open source</p>
-      <div class="band__grid">
-        <h2 id="open-title" class="band__title">Built in the open,<br>because it should outlast us.</h2>
-        <div class="band__body">
-          <p>
-            Gati is open source. The code, the issues and the direction are public, so the suite
-            can be read, checked and forked rather than taken on trust.
-          </p>
-          <p>
-            It also means the promise is checkable. If a module is described as in development,
-            you can go and look at what has actually been written.
-          </p>
-          <a class="btn btn--invert" href="https://github.com/Himujjal">Browse the repository<span class="btn__out" aria-hidden="true">↗</span></a>
+        <div class="mock-box">
+          <div class="tab-panel is-active" role="tabpanel" id="q-launch" aria-labelledby="qt-launch">
+            <div class="mock-row">
+              <span><strong>Summary:</strong> 3 decisions settled in <strong>#launch</strong> since yesterday; 2 open questions remain on <span class="mono">Pricing Spec v3</span>.</span>
+              <span class="mock-chip mock-chip--accent">3 citations</span>
+            </div>
+            <div class="mock-row">
+              <span>↳ Created by Maya: <span class="mono">MKT-141</span> assigned to Rohan · Due Dec 14</span>
+              <a href="/products/tasks/" class="mono" style="font-size:0.75rem">Tasks →</a>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="q-blockers" aria-labelledby="qt-blockers" hidden>
+            <div class="mock-row">
+              <span><strong>Blocker chain:</strong> <span class="mono">MKT-141</span> waits on <span class="mono">MKT-133 (Brand audit)</span>, currently in review.</span>
+              <span class="mock-chip mock-chip--accent">blockedBy</span>
+            </div>
+            <div class="mock-row">
+              <span>↳ Latest feedback posted 40m ago inside <strong>Files / Brand Pack</strong>.</span>
+              <a href="/products/files/" class="mono" style="font-size:0.75rem">Files →</a>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="q-crm" aria-labelledby="qt-crm" hidden>
+            <div class="mock-row">
+              <span><strong>Acme Corp ($24k):</strong> Last email asked about SSO; security doc shared via password-protected link.</span>
+              <span class="mock-chip mock-chip--accent">CRM + Files</span>
+            </div>
+            <div class="mock-row">
+              <span>↳ Suggested next step: Confirm rollout timeline on 10:00 Calendar call.</span>
+              <a href="/products/crm/" class="mono" style="font-size:0.75rem">CRM →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="keys-grid">
+        <div class="key-card" data-reveal>
+          <div class="key-card__label">Your key</div>
+          <p>Connect your own OpenAI, Anthropic, Google, or local provider key. Gati never resells tokens or adds a second margin.</p>
+        </div>
+        <div class="key-card" data-reveal>
+          <div class="key-card__label">Your provider</div>
+          <p>Point Ask Gati at the model and billing relationship you already trust. Switch providers anytime without re-importing data.</p>
+        </div>
+        <div class="key-card" data-reveal>
+          <div class="key-card__label">Your permissions</div>
+          <p>Every answer respects workspace RBAC and private spaces. Revoking a key or a user stops access immediately.</p>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- ── Teams Teaser ─────────────────────────────────────── -->
+  <section class="section" aria-labelledby="teams-title">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">04</span> Built for real teams</span>
+      <div class="section__head">
+        <h2 class="display" id="teams-title">Designed for 10–50 person<br>teams replacing tool sprawl.</h2>
+        <div>
+          <p class="section__intro">
+            Whether you’re an engineering team chasing Linear speed, a founder closing deals without a
+            CRM admin, or an agency managing client spaces — every department works off the same truth.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="/teams/">Explore Gati for Teams →</a>
+            <a class="btn btn--line" href="/about/">Meet Ghost &amp; Steel →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Open Source & Jan 1 Countdown Band ───────────────── -->
+  <section class="band" id="open" aria-labelledby="open-title">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">05</span> Open source · Coming Jan 1, 2027</span>
+      <div class="band__grid">
+        <div>
+          <h2 class="display band__title" id="open-title">Built in the open,<br>releasing January 1.</h2>
+          <p class="band__copy">
+            Gati is a <strong>Ghost &amp; Steel</strong> product built in the open because your team’s work
+            suite should outlast any single vendor. Core Chat, Tasks, Files, and the Flux sync engine ship
+            first; Email, Calendar, and CRM follow cleanly on the same foundation.
+          </p>
+          <div class="band__actions">
+            <a class="btn btn--accent" href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">
+              Star ghost-n-steel/gati-app <span class="btn__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn--invert" href="/about/">Read our story →</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="countdown" data-countdown="full" aria-label="Countdown to January 1, 2027 open-source release">
+            <div class="countdown__cell"><span class="countdown__num" data-days>--</span><span class="countdown__label">Days</span></div>
+            <div class="countdown__cell"><span class="countdown__num" data-hours>--</span><span class="countdown__label">Hours</span></div>
+            <div class="countdown__cell"><span class="countdown__num" data-mins>--</span><span class="countdown__label">Min</span></div>
+            <div class="countdown__cell"><span class="countdown__num" data-secs>--</span><span class="countdown__label">Sec</span></div>
+          </div>
+          <p class="mono" style="margin-top:0.85rem;font-size:0.68rem;color:var(--band-muted);text-align:center;">
+            PUBLIC REPOSITORY RELEASE · GITHUB.COM/GHOST-N-STEEL/GATI-APP
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
-  <div class="wrap footer__inner">
-    <div class="footer__brand">
-      <picture>
-        <source srcset="gati-mark-dark.png" media="(prefers-color-scheme: dark)">
-        <img class="footer__mark" src="gati-mark-light.png" alt="" width="320" height="191">
-      </picture>
-      <span class="footer__word">Gati</span>
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="footer__brand" href="/">
+          <img class="footer__mark mark--light" src="/gati-mark-light.png" alt="" width="320" height="191">
+          <img class="footer__mark mark--dark" src="/gati-mark-dark.png" alt="" width="320" height="191">
+          <span class="footer__word">Gati</span>
+        </a>
+        <p class="footer__copy">
+          One open-source, offline-first work suite instead of six subscriptions. Built in the open with zero external trackers.
+        </p>
+        <div class="footer__gh">A Ghost &amp; Steel product</div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Products</h4>
+        <div class="footer__links">
+          <a href="/products/">All Products</a>
+          <a href="/products/chat/">Chat &amp; Calls</a>
+          <a href="/products/tasks/">Projects &amp; Tasks</a>
+          <a href="/products/files/">Files &amp; Docs</a>
+          <a href="/products/calendar/">Calendar</a>
+          <a href="/products/email/">Email</a>
+          <a href="/products/crm/">CRM</a>
+          <a href="/products/agent/">Ask Gati AI (BYOK)</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Company</h4>
+        <div class="footer__links">
+          <a href="/teams/">Gati for Teams</a>
+          <a href="/about/">About &amp; Ghost &amp; Steel</a>
+          <a href="https://github.com/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">GitHub (Jan 1) ↗</a>
+          <a href="https://app.usegati.com">Early Preview ↗</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Status</h4>
+        <p class="muted" style="font-size:0.85rem;line-height:1.55;">
+          Core suite in active development. Public GitHub release scheduled for <strong>January 1, 2027</strong>.
+        </p>
+        <a class="stamp" href="https://newlystartup.com/" data-ld="925da2a9dd75754adb55df522d375ac8" target="_blank" rel="noopener noreferrer" aria-label="Featured on Newly Startup">
+          <img class="stamp__mark" src="https://newlystartup.com/wp-content/uploads/2026/11/newly-startup-rocket-mark.svg" alt="" width="42" height="42" loading="lazy" decoding="async">
+          <span class="stamp__text">
+            <span class="stamp__kicker">Featured on</span>
+            <span class="stamp__name">NewlyStartup ↗</span>
+          </span>
+        </a>
+      </div>
     </div>
 
-    <p class="footer__note">
-      A work in progress. Modules marked <em>planned</em> have no release date, and this page
-      will change as the suite does.
-    </p>
-
-    <div class="footer__aside">
-      <nav class="footer__nav" aria-label="Elsewhere">
-        <a href="https://app.usegati.com">app.usegati.com<span class="btn__out" aria-hidden="true">↗</span></a>
-        <a href="https://github.com/Himujjal">GitHub<span class="btn__out" aria-hidden="true">↗</span></a>
-      </nav>
-
-      <a class="stamp" href="https://newlystartup.com/" data-ld="925da2a9dd75754adb55df522d375ac8" target="_blank" rel="noopener noreferrer" aria-label="Featured on Newly Startup">
-        <img class="stamp__mark" src="https://newlystartup.com/wp-content/uploads/2026/11/newly-startup-rocket-mark.svg" alt="" width="42" height="42" loading="lazy" decoding="async">
-        <span class="stamp__text">
-          <span class="stamp__kicker">Featured on</span>
-          <span class="stamp__name">NewlyStartup<span class="stamp__out" aria-hidden="true">↗</span></span>
-        </span>
-      </a>
+    <div class="footer__base">
+      <span>© 2026 Gati · A Ghost &amp; Steel product</span>
+      <span>Releasing Jan 1, 2027 on GitHub</span>
     </div>
-  </div>
-  <div class="wrap footer__base">
-    <span>© 2026 Gati</span>
-    <span>A Ghost &amp; Steel product</span>
   </div>
 </footer>
 
-<script src="script.js" defer></script>
+<script src="/script.js" defer></script>
 </body>
 </html>
