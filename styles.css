@@ -721,6 +721,71 @@ h2 {
   color: var(--ink);
   border-bottom-color: var(--accent);
 }
+
+/* The links column ends with a quiet third-party credential. */
+.footer__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.8rem 0.45rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: var(--panel);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.stamp:hover {
+  border-color: var(--ink);
+  background: var(--tint);
+}
+.stamp__mark {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+.stamp__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  line-height: 1;
+}
+.stamp__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.stamp__name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  white-space: nowrap;
+}
+.stamp__out {
+  font-family: var(--font-sans);
+  font-size: 0.74em;
+  color: var(--ink-3);
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+.stamp:hover .stamp__out {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+}
+
 .footer__base {
   display: flex;
   flex-wrap: wrap;
