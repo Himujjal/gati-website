@@ -119,23 +119,7 @@
     }
   }
 
-  /* ---------- 5. Pointer Spotlight Cards ---------- */
-  if (window.matchMedia("(pointer: fine)").matches && !reduceMotion) {
-    document.querySelectorAll("[data-spotlight]").forEach(function (card) {
-      var raf = 0;
-      card.addEventListener("pointermove", function (e) {
-        if (raf) return;
-        raf = window.requestAnimationFrame(function () {
-          raf = 0;
-          var r = card.getBoundingClientRect();
-          card.style.setProperty("--cx", (e.clientX - r.left) + "px");
-          card.style.setProperty("--cy", (e.clientY - r.top) + "px");
-        });
-      }, { passive: true });
-    });
-  }
-
-  /* ---------- 6. Interactive Tab Switchers ---------- */
+  /* ---------- 5. Interactive Tab Switchers ---------- */
   document.querySelectorAll("[data-tabs]").forEach(function (container) {
     var tabs = Array.prototype.slice.call(container.querySelectorAll('[role="tab"]'));
     var panels = Array.prototype.slice.call(container.querySelectorAll('[role="tabpanel"]'));
