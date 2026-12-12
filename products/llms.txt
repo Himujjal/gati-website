@@ -1,0 +1,25 @@
+# Products — The Gati Work Suite | A Ghost & Steel product
+
+> Gati is packaged as one all-in-one work suite rather than separately sold tools. Every module shares one workspace identity, one label vocabulary, one 30-day recycle bin, and one offline-first SQLite mirror.
+
+Canonical: https://usegati.com/products/
+
+## On this page
+
+- Chat (Step 1 · Foundation): channels, DMs and threads that stay next to tasks and files.
+- Projects & Tasks (Step 1 · Foundation): dense desktop Kanban boards, 5-level nested Tree Lists, milestones, blocking, and private personal projects.
+- Files, Docs & Sheets (Step 1 · Foundation): Drive-parity spaces and folders plus the container contract for native Docs, Sheets, and Slides.
+- Email (Step 2 · Connected comms): unified IMAP/SMTP client, two-way Gmail/Microsoft 365 sync, shared team inboxes with collision detection, and sequences.
+- Calendar (Step 3 · Scheduling): suite events, team availability overlays, and public booking links, synced with Tasks and CRM.
+- CRM (Step 4 · Sales layer): multi-pipeline deals, timelines, workflows, and 6 reports layered onto Email and Calendar.
+- Ask Gati — Cross-Module AI Agent (BYOK): universal search, channel catch-up summaries, and context-aware drafting powered by your own API key with strict RBAC enforcement.
+- Shared suite contracts: recommended sequencing (Chat, Tasks & Files first, then Email, Calendar, CRM); shared identity and access (owner > admin > member, plus space access ceilings); private personal homes; one 30-day workspace recycle bin; offline-first rendering from a local SQLite mirror via Flux with optimistic local writes.
+- Open source: Gati is built in the open by Ghost & Steel, with source and pricing links on the page.
+
+## Related
+
+- [Home](https://usegati.com/)
+- [Chat](https://usegati.com/products/chat/) · [Projects & Tasks](https://usegati.com/products/tasks/) · [Files](https://usegati.com/products/files/)
+- [Email](https://usegati.com/products/email/) · [Calendar](https://usegati.com/products/calendar/) · [CRM](https://usegati.com/products/crm/) · [Ask Gati AI](https://usegati.com/products/agent/)
+
+Full site index: https://usegati.com/llms.txt

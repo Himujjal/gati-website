@@ -1,0 +1,29 @@
+# Ask Gati AI — One cross-module BYOK agent | Ghost & Steel
+
+> Ask Gati AI is one cross-module agent across Chat, Tasks, Files, Calendar, Email, and CRM — Calendar, Email, and CRM are sequenced later modules in the suite. Because those modules share one permission model, Ask Gati synthesizes answers across them using your own provider key (BYOK), with zero markup, bounded by the same permissions as the querying user.
+
+Canonical URL: https://usegati.com/products/agent/
+
+## On this page
+
+- Framing: Cross-Suite AI · BYOK — "One agent across every module. Zero markup."
+- Design commitments: zero token markup, strict RBAC adherence, and cited sources.
+- Universal "Ask Gati": natural-language queries across chat history, tasks, files, and records, with deep links and source citations.
+- Structured summaries: turn long chat threads into decisions, action items, and CRM or Project updates.
+- Context-Aware Writing: draft follow-up emails, project briefs, and catch-up summaries grounded in actual workspace artifacts.
+- Bring Your Own Key: connect your provider directly; Gati never adds a markup between you and your model provider.
+- RBAC-Bounded Retrieval: the agent never exposes private spaces (My Files, personal project) or restricted folders to unauthorized users.
+- Instant Revocation: keys remain scoped to your workspace and can be rotated or revoked with immediate effect.
+
+## Related
+
+- [Chat](https://usegati.com/products/chat/)
+- [Projects & Tasks](https://usegati.com/products/tasks/)
+- [Files, Docs, Sheets & Slides](https://usegati.com/products/files/)
+- [Calendar](https://usegati.com/products/calendar/)
+- [Email](https://usegati.com/products/email/)
+- [CRM](https://usegati.com/products/crm/)
+- [Products overview](https://usegati.com/products/)
+- [Home](https://usegati.com/)
+
+Full site index: https://usegati.com/llms.txt

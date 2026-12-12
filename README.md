@@ -15,7 +15,7 @@ No build step, no framework, no external requests — served directly by Caddy's
 - `/products/email/` — Email
 - `/products/crm/` — CRM
 - `/products/agent/` — Ask Gati AI (BYOK)
-- `/teams/` — Department playbooks & governance
+- `/pricing/` — Pricing: Duo, Team, Unlimited, Lifetime
 - `/about/` — About Gati & Ghost & Steel
 
 ## Deploy

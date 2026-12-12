@@ -26,7 +26,7 @@ pages. Plain HTML/CSS/JS served as-is.
 ```
 index.html            Home: suite overview, Live Suite Stage, architecture, countdown
 about/index.html      About Gati & Ghost & Steel
-teams/index.html      Department playbooks & governance
+pricing/index.html    Pricing — Duo, Team, Unlimited, Lifetime
 products/index.html   Portfolio overview & shared suite contracts
 products/chat/index.html      Chat & Native Calls
 products/tasks/index.html     Projects & Tasks (Board + 5-level Tree List)

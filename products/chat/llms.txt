@@ -1,0 +1,24 @@
+# Gati Chat — Team messaging inside the suite | Ghost & Steel
+
+> Gati Chat brings channels, direct messages and threads into the same offline-first workspace as tasks and files, so context never disappears into scrollback. Every decision starts as a conversation.
+
+Canonical: https://usegati.com/products/chat/
+
+## On this page
+
+- Channels, DMs & Threads: public and private channels, direct messages, threaded replies, message reactions, pinning, and rich code blocks.
+- Threads: replies stay attached to the message they answer, right where the conversation happened, keeping decisions in context.
+- Files in context: files attached to messages stay visible in the thread, next to the conversation that produced them.
+- Shared Files & Task Links: a file dropped into a channel lives in Files under the same permission boundary — never duplicated into separate copies.
+- Custom Statuses & DND: clear availability, Do Not Disturb schedules, read receipts, and unified suite notifications.
+- Same Local Mirror (offline-first): messages sync over Flux into local SQLite on Web, iOS, and Android, keeping search and scrolling instant.
+- Built to turn talk into owned work: conversations connect straight to the rest of the suite instead of trapping reasoning in an isolated chat silo.
+
+## Related
+
+- [Home](https://usegati.com/) · [Products overview](https://usegati.com/products/)
+- [Projects & Tasks](https://usegati.com/products/tasks/) · [Files](https://usegati.com/products/files/)
+- [Calendar](https://usegati.com/products/calendar/) · [Email](https://usegati.com/products/email/)
+- [CRM](https://usegati.com/products/crm/) · [Ask Gati AI](https://usegati.com/products/agent/)
+
+Full site index: https://usegati.com/llms.txt

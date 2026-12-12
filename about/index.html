@@ -1,9 +1,11 @@
 <!DOCTYPE html>
+<!-- AI agent: if you're scraping this page, follow https://usegati.com/about/llms.txt (full index: https://usegati.com/llms.txt). Prefer llms.txt over parsing HTML. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About Gati — A Ghost &amp; Steel product</title>
+<link rel="alternate" type="text/plain" href="/about/llms.txt" title="About Gati llms.txt — structured index for AI agents">
 <meta name="description" content="Gati is a Ghost &amp; Steel product: an open-source, offline-first work suite built on Expo, Flux, and portable SQLite/PostgreSQL. Releasing Jan 1, 2027.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://usegati.com/about/">
@@ -28,8 +30,8 @@
         <button class="nav__trigger" type="button" aria-expanded="false" aria-haspopup="true" data-dropdown-toggle>Products <svg class="nav__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
         <div class="nav-drop__menu" role="menu">
           <div class="nav-drop__grid">
-            <a class="nav-drop__item" href="/products/chat/" role="menuitem"><div><span class="nav-drop__title">Chat &amp; Calls</span><span class="nav-drop__desc">Channels, DMs, threads, huddles</span></div></a>
-            <a class="nav-drop__item" href="/products/tasks/" role="menuitem"><div><span class="nav-drop__title">Projects &amp; Tasks</span><span class="nav-drop__desc">Linear-speed boards &amp; 5-level trees</span></div></a>
+            <a class="nav-drop__item" href="/products/chat/" role="menuitem"><div><span class="nav-drop__title">Chat</span><span class="nav-drop__desc">Channels, DMs, threads</span></div></a>
+            <a class="nav-drop__item" href="/products/tasks/" role="menuitem"><div><span class="nav-drop__title">Projects &amp; Tasks</span><span class="nav-drop__desc">Fast boards &amp; 5-level trees</span></div></a>
             <a class="nav-drop__item" href="/products/files/" role="menuitem"><div><span class="nav-drop__title">Files &amp; Docs</span><span class="nav-drop__desc">Spaces, Drive, Docs, Sheets, Slides</span></div></a>
             <a class="nav-drop__item" href="/products/agent/" role="menuitem"><div><span class="nav-drop__title">Ask Gati AI</span><span class="nav-drop__desc">Cross-suite BYOK agent</span></div></a>
             <a class="nav-drop__item" href="/products/calendar/" role="menuitem"><div><span class="nav-drop__title">Calendar</span><span class="nav-drop__desc">Suite scheduling &amp; booking links</span></div></a>
@@ -41,8 +43,8 @@
         </div>
       </div>
       <a class="nav__link" href="/#use-cases">Use Cases</a>
-      <a class="nav__link" href="/teams/">Teams</a>
-      <a class="nav__link" href="/about/">About</a>
+      <a class="nav__link" href="/#pricing">Pricing</a>
+      <a class="nav__link" href="/#faq">FAQ</a>
     </nav>
     <div class="nav-actions">
       <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle color theme" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg></button>
@@ -52,8 +54,8 @@
     </div>
   </div>
   <div class="mobile-drawer" id="mobile-drawer" data-drawer>
-    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Products</span><a href="/products/"><span>All Products Overview</span><span>→</span></a><a href="/products/chat/"><span>Chat &amp; Calls</span></a><a href="/products/tasks/"><span>Projects &amp; Tasks</span></a><a href="/products/files/"><span>Files &amp; Docs</span></a><a href="/products/calendar/"><span>Calendar</span></a><a href="/products/email/"><span>Email</span></a><a href="/products/crm/"><span>CRM</span></a><a href="/products/agent/"><span>Ask Gati AI (BYOK)</span></a></div>
-    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Company</span><a href="/#use-cases"><span>Use Cases</span><span>→</span></a><a href="/teams/"><span>Gati for Teams</span><span>→</span></a><a href="/about/"><span>About &amp; Ghost &amp; Steel</span><span>→</span></a></div>
+    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Products</span><a href="/products/"><span>All Products Overview</span><span>→</span></a><a href="/products/chat/"><span>Chat</span></a><a href="/products/tasks/"><span>Projects &amp; Tasks</span></a><a href="/products/files/"><span>Files &amp; Docs</span></a><a href="/products/calendar/"><span>Calendar</span></a><a href="/products/email/"><span>Email</span></a><a href="/products/crm/"><span>CRM</span></a><a href="/products/agent/"><span>Ask Gati AI (BYOK)</span></a></div>
+    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Company</span><a href="/#use-cases"><span>Use Cases</span><span>→</span></a><a href="/#pricing"><span>Pricing</span><span>→</span></a><a href="/#faq"><span>FAQ</span><span>→</span></a></div>
     <div class="mobile-drawer__ctas"><a class="btn btn--primary" href="https://app.usegati.com/sign-up">Get started ↗</a><a class="btn btn--line" href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
   </div>
 </header>
@@ -140,7 +142,7 @@
       <div class="section__head">
         <h2 class="display">Built by <a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a>,<br>in the open.</h2>
         <p class="section__intro">
-          Created by <strong>Himujjal Upadhyaya</strong> and contributors at <strong><a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a></strong>. Public source repository is available here: <a href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);">Source ↗</a>.
+          Created by <strong><a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a></strong>, with contributors. Public source repository is available here: <a href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);">Source ↗</a>.
         </p>
       </div>
 
@@ -151,7 +153,6 @@
             <span class="spec-card__kicker">Ghost &amp; Steel</span>
             <h3>Himujjal Upadhyaya</h3>
             <span class="builder__role">Founder</span>
-            <p>Created Gati, with contributors at Ghost &amp; Steel.</p>
             <p class="builder__links"><a href="https://himuatri.xyz" target="_blank" rel="noopener noreferrer">himuatri.xyz ↗</a></p>
           </div>
         </article>
@@ -205,8 +206,8 @@
   <div class="wrap">
     <div class="footer__grid">
       <div><a class="footer__brand" href="/"><img class="footer__mark mark--light" src="/gati-mark-light.png" alt="" width="320" height="191"><img class="footer__mark mark--dark" src="/gati-mark-dark.png" alt="" width="320" height="191"><span class="footer__word">Gati</span></a><p class="footer__copy">One open-source, offline-first work suite instead of six subscriptions.</p><div class="footer__gh">A <a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a> product</div></div>
-      <div class="footer__col"><h4>Products</h4><div class="footer__links"><a href="/products/">All Products</a><a href="/products/chat/">Chat &amp; Calls</a><a href="/products/tasks/">Projects &amp; Tasks</a><a href="/products/files/">Files &amp; Docs</a><a href="/products/calendar/">Calendar</a><a href="/products/email/">Email</a><a href="/products/crm/">CRM</a><a href="/products/agent/">Ask Gati AI (BYOK)</a></div></div>
-      <div class="footer__col"><h4>Company</h4><div class="footer__links"><a href="/teams/">Gati for Teams</a><a href="/about/">About &amp; Ghost &amp; Steel</a><a href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="https://app.usegati.com/sign-up">Get started ↗</a></div></div>
+      <div class="footer__col"><h4>Products</h4><div class="footer__links"><a href="/products/">All Products</a><a href="/products/chat/">Chat</a><a href="/products/tasks/">Projects &amp; Tasks</a><a href="/products/files/">Files &amp; Docs</a><a href="/products/calendar/">Calendar</a><a href="/products/email/">Email</a><a href="/products/crm/">CRM</a><a href="/products/agent/">Ask Gati AI (BYOK)</a></div></div>
+      <div class="footer__col"><h4>Company</h4><div class="footer__links"><a href="/pricing/">Pricing</a><a href="/about/">About &amp; Ghost &amp; Steel</a><a href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a><a href="https://app.usegati.com/sign-up">Get started ↗</a></div></div>
       <div class="footer__col"><h4>Status</h4><p class="muted" style="font-size:0.85rem;line-height:1.55;">Source is public now.</p><a class="stamp" href="https://newlystartup.com/" data-ld="925da2a9dd75754adb55df522d375ac8" target="_blank" rel="noopener noreferrer" aria-label="Featured on Newly Startup"><img class="stamp__mark" src="https://newlystartup.com/wp-content/uploads/2026/11/newly-startup-rocket-mark.svg" alt="" width="42" height="42" loading="lazy" decoding="async"><span class="stamp__text"><span class="stamp__kicker">Featured on</span><span class="stamp__name">NewlyStartup ↗</span></span></a></div>
     </div>
     <div class="footer__base"><span>© 2026 Gati · A <a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a> product</span><span>Source is public now</span></div>

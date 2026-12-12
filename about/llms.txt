@@ -1,0 +1,29 @@
+# About Gati — A Ghost & Steel product
+
+> Gati is a Ghost & Steel product. Ghost & Steel builds durable, local-first software meant to outlast hype cycles; Gati exists because small teams should not have to stitch together six disconnected subscriptions just to get work done.
+
+Canonical URL: https://usegati.com/about/
+
+## On this page
+
+- Philosophy — How Ghost & Steel builds, governed by three principles.
+- Craft Over Bloat — Local-first speed first: screens read from a local SQLite mirror via the Flux sync engine, with optimistic routine edits and no spinners.
+- Honest In The Open — No vaporware promises: modules are documented openly and progress can be inspected in the source.
+- User Sovereignty — Open source and BYOK: bring your own AI provider key with zero markup, run on portable SQLite or PostgreSQL, and read or fork the code.
+- Architecture — One codebase across Web, iOS, and Android, paired with a portable backend.
+- Expo + Flux Sync Engine — Expo for iOS, Android, and web via react-native-web; internal packages include @flux, @ui, and @samanya/flux-transfer.
+- Elysia + Portable SQL — The API server runs on Elysia over a portable @server/db SQL layer supporting embedded zero-Docker SQLite and PostgreSQL.
+- The Builders — Built by Ghost & Steel in the open, with contributors: Himujjal Upadhyaya (Founder) and Anuj Adhikari (Founding Product Engineer).
+- FAQ — Source for ghost-n-steel/gati-app is public now at app.usegati.com; Chat, Projects & Tasks, Files, and Ask Gati AI come first, with Email, Calendar, and CRM built sequentially; AI uses BYOK, paid directly to your provider and revocable at any time.
+- Built in the open — Repository and product links, plus a link to explore all modules.
+
+## Related
+
+- [Home](https://usegati.com/): Gati suite overview — one work suite instead of six subscriptions.
+- [Products overview](https://usegati.com/products/): Portfolio directory and shared suite contracts.
+- [Pricing — Gati workspaces](https://usegati.com/pricing/): Duo, Team, Unlimited, and Lifetime per-workspace plans.
+- [Chat](https://usegati.com/products/chat/): Channels, DMs, and threads.
+- [Projects & Tasks](https://usegati.com/products/tasks/): Boards and a 5-level task tree.
+- [Ask Gati AI](https://usegati.com/products/agent/): Cross-suite BYOK agent.
+
+Full site index: https://usegati.com/llms.txt

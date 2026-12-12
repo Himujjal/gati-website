@@ -1,0 +1,24 @@
+# Pricing — Gati workspaces | Ghost & Steel
+
+> Simple pricing for Gati workspaces. Start free with Duo, then move to Team or Unlimited when you need more users, storage, or AI actions. Limits are per workspace.
+
+Canonical URL: https://usegati.com/pricing/
+
+## On this page
+
+- Plans are priced per workspace, with a monthly/annual billing toggle; annual billing is paid once a year.
+- Duo — Free: up to 2 users per workspace, 10 GB storage, AI: BYOK only, Chat, Tasks, Docs, Sheets, Files, and Calendar.
+- Team — $25/month billed monthly, or $20/mo billed yearly ($240): up to 25 users per workspace, 50 GB storage, 3,000 AI actions/mo, all Core modules plus upcoming Loom, Notes & Dictation.
+- Unlimited — $100/month billed monthly, or $80/mo billed yearly ($960): unlimited users per workspace, 250 GB storage, unlimited AI, all Core modules plus upcoming Loom, Notes & Dictation.
+- Lifetime — $2,500 one-time: unlimited users, 250 GB storage, unlimited AI + BYOK, and lifetime access to all Core Workplace modules.
+- Savings calculator — Pick tools and team size to compare a separate-tools stack with Gati's flat price.
+- Gati vs. the stack — One flat price per workspace, Chat/tasks/docs/files/calendar/email/CRM under one login, cross-module AI (BYOK or included actions), offline-first working, a free 2-person plan, one place for people/access/deleted items, a lifetime option, open-source portable SQLite/PostgreSQL, one shared record across modules, and personal spaces that stay personal.
+
+## Related
+
+- [Home](https://usegati.com/): Gati suite overview and pricing summary.
+- [Products overview](https://usegati.com/products/): The modules included across plans.
+- [About Gati — A Ghost & Steel product](https://usegati.com/about/): Philosophy, architecture, builders, and FAQ.
+- [Ask Gati AI](https://usegati.com/products/agent/): Cross-suite BYOK agent and AI actions.
+
+Full site index: https://usegati.com/llms.txt

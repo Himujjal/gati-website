@@ -1,0 +1,29 @@
+# Gati CRM — Your CRM is already in your workspace | Ghost & Steel
+
+> Gati CRM is a sequenced later module in the Gati suite, coming with the suite release on January 1, 2027 — not shipped today. Designed for 10–50 person teams moving past spreadsheets, it layers pipelines onto Chat, Tasks, Files, Email, and Calendar, so opening a deal shows the real email thread, calendar event, files, and next task without another subscription.
+
+Canonical URL: https://usegati.com/products/crm/
+
+## On this page
+
+- Framing: Module 06 · Close-inspired — "Your CRM is already in your workspace." CRM is built on Chat, Tasks & Files, then Email and Calendar.
+- Companies, Contacts & Deals: multi-pipeline deal boards, automatic company matching by domain, lists, and CSV import/export.
+- 15-Second Follow-Ups: log the outcome, advance the stage, and assign the next task in seconds without reloading.
+- Real Email & Calendar: reads the same threads and meetings from Gati Email and Calendar, plus a closed-won onboarding handoff to Tasks.
+- 6 Pre-Built Reports: pipeline coverage, stage velocity, rep activity, and win/loss reason breakdowns straight from live records.
+- Visual Workflow Builder: trigger rail, branching, delays, and exit conditions, without requiring an external automation tool.
+- 6 Default + Custom Roles: Owner, Admin, Sales Manager, AE, SDR, and Viewer — plus up to 20 custom roles and record sharing rules.
+- Status: presented on the page as a sequenced later module (preview tab marked "Soon") coming with the January 1, 2027 suite release.
+
+## Related
+
+- [Chat](https://usegati.com/products/chat/)
+- [Projects & Tasks](https://usegati.com/products/tasks/)
+- [Files, Docs, Sheets & Slides](https://usegati.com/products/files/)
+- [Calendar](https://usegati.com/products/calendar/)
+- [Email](https://usegati.com/products/email/)
+- [Ask Gati AI](https://usegati.com/products/agent/)
+- [Products overview](https://usegati.com/products/)
+- [Home](https://usegati.com/)
+
+Full site index: https://usegati.com/llms.txt

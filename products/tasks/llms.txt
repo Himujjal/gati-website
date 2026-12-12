@@ -1,0 +1,24 @@
+# Gati Projects & Tasks — Fast, dense work management | Ghost & Steel
+
+> Gati Projects & Tasks renders one task model as a crisp Kanban Board on desktop and a 5-level nested Tree List across desktop and mobile — with per-project workflows, milestones, and zero spinners.
+
+Canonical: https://usegati.com/products/tasks/
+
+## On this page
+
+- Board + 5-level Tree List: one task model shown as a desktop Kanban board and a 5-level nested Tree List on desktop and mobile.
+- 5-Level Nested Tasks: tasks self-nest up to five levels deep through parentTaskId, with nested progress rollups.
+- Per-Project Workflows: editable status names mapped to five fixed types (backlog, unstarted, started, completed, canceled), plus 5 editable priority ranks.
+- Milestones: project-scoped milestones with start-to-due ranges and direct rollup counts; closing a milestone never closes tasks.
+- Blocking Dependencies: blockedBy chips surface right on cards and list rows so delays are obvious before deadlines slip.
+- Personal Project: every member owns a private personal-project that is unreadable even by workspace admins.
+- Offline-First: every tap writes directly to the local SQLite mirror and queues cleanly to Flux — zero loading spinners.
+
+## Related
+
+- [Home](https://usegati.com/) · [Products overview](https://usegati.com/products/)
+- [Chat](https://usegati.com/products/chat/) · [Files](https://usegati.com/products/files/)
+- [Calendar](https://usegati.com/products/calendar/) · [Email](https://usegati.com/products/email/)
+- [CRM](https://usegati.com/products/crm/) · [Ask Gati AI](https://usegati.com/products/agent/)
+
+Full site index: https://usegati.com/llms.txt

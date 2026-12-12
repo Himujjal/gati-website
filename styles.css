@@ -400,7 +400,9 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
 
 /* ---------- Masthead & Navigation ---------- */
 /* Masthead has two paint states, driven by CSS variables:
-   - default (past-hero / subpages): near-solid warm BLACK bar, cream text
+   - default (past-hero / subpages): fully OPAQUE bar in the theme's page
+     colour — light theme: light --bg with near-black ink; dark theme: warm
+     black #141210 with cream text
    - over-hero (home hero still under the bar): fully TRANSPARENT — no fill,
      no border, no shadow; the hero/mesh shows straight through. Text ink
      follows the THEME's hero: near-black ink on the light hero, cream ink
@@ -412,8 +414,8 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   position: sticky;
   top: 0;
   z-index: 90;
-  /* Past-hero black bar (default) */
-  --nav-bg: color-mix(in srgb, #141210 92%, transparent);
+  /* Past-hero bar (default): fully opaque warm black (dark theme) */
+  --nav-bg: #141210;
   --nav-fg: #f5f1ec;
   --nav-fg-3: #b3aa9c;
   --nav-line: color-mix(in srgb, #f5f1ec 16%, transparent);
@@ -424,6 +426,24 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   border-bottom: 1px solid var(--nav-line);
   transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease),
               box-shadow 0.25s var(--ease), color 0.25s var(--ease);
+}
+/* Light-theme default (past-hero / subpage) bar: the light page background
+   (--bg), fully opaque — no transparency — with near-black ink. These rules
+   sit BEFORE the over-hero rules below so the transparent over-hero state
+   still wins while the home hero is under the bar. */
+:root[data-theme="light"] .masthead {
+  --nav-bg: var(--bg);
+  --nav-fg: #171410;
+  --nav-fg-3: #6f6a61;
+  --nav-line: color-mix(in srgb, #171410 20%, transparent);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .masthead {
+    --nav-bg: var(--bg);
+    --nav-fg: #171410;
+    --nav-fg-3: #6f6a61;
+    --nav-line: color-mix(in srgb, #171410 20%, transparent);
+  }
 }
 /* Home only: tuck the hero up under the masthead (62px row + 1px border) so
    the transparent bar sits directly on the hero gradient/mesh — seamless,
@@ -443,38 +463,20 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
 /* Shadow only past the hero — .is-scrolled never fights the bar state. */
 .masthead.is-scrolled { box-shadow: var(--shadow-sm); }
 
-/* Masthead brand mark: black bar always needs the cream mark
-   (.mark--dark file). Over the hero the mark follows the theme hero —
-   ink mark on the light hero, cream mark on the dark hero (the base rule
-   already gives cream, so only the light-theme over-hero state flips). */
+/* Masthead brand mark follows the bar theme in BOTH states: ink mark
+   (.mark--light file) on the light bar and light hero, cream mark
+   (.mark--dark file) on the dark bar and dark hero. */
 .masthead .mark--light { display: none; }
 .masthead .mark--dark { display: block; }
-:root[data-theme="light"] body:has(.hero--centered) .masthead:not(.is-past-hero) .mark--light,
-:root[data-theme="light"] .masthead.is-over-hero:not(.is-past-hero) .mark--light { display: block; }
-:root[data-theme="light"] body:has(.hero--centered) .masthead:not(.is-past-hero) .mark--dark,
-:root[data-theme="light"] .masthead.is-over-hero:not(.is-past-hero) .mark--dark { display: none; }
+:root[data-theme="light"] .masthead .mark--light { display: block; }
+:root[data-theme="light"] .masthead .mark--dark { display: none; }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) body:has(.hero--centered) .masthead:not(.is-past-hero) .mark--light,
-  :root:not([data-theme="dark"]) .masthead.is-over-hero:not(.is-past-hero) .mark--light { display: block; }
-  :root:not([data-theme="dark"]) body:has(.hero--centered) .masthead:not(.is-past-hero) .mark--dark,
-  :root:not([data-theme="dark"]) .masthead.is-over-hero:not(.is-past-hero) .mark--dark { display: none; }
+  :root:not([data-theme="dark"]) .masthead .mark--light { display: block; }
+  :root:not([data-theme="dark"]) .masthead .mark--dark { display: none; }
 }
-/* Light-theme over-hero ink: near-black strong text on the cream hero.
-   (Dark-theme over-hero keeps the default cream ink above.) */
-:root[data-theme="light"] body:has(.hero--centered) .masthead:not(.is-past-hero),
-:root[data-theme="light"] .masthead.is-over-hero:not(.is-past-hero) {
-  --nav-fg: #171410;
-  --nav-fg-3: #6f6a61;
-  --nav-line: color-mix(in srgb, #171410 20%, transparent);
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) body:has(.hero--centered) .masthead:not(.is-past-hero),
-  :root:not([data-theme="dark"]) .masthead.is-over-hero:not(.is-past-hero) {
-    --nav-fg: #171410;
-    --nav-fg-3: #6f6a61;
-    --nav-line: color-mix(in srgb, #171410 20%, transparent);
-  }
-}
+/* Light-theme ink (near-black on the light bar/hero) is set by the light
+   default rules above and applies in both bar states; the dark theme keeps
+   the default cream ink over its hero and past it. */
 
 .masthead__inner {
   display: flex;
@@ -492,28 +494,45 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   flex: none;
 }
 .brand__mark { height: 22px; width: auto; }
+/* Brand lockup: mark | "Gati" | "Ghost & Steel" — the word sits beside the
+   mark at every width and in both bar states (color follows --nav-fg), and
+   the subtitle is visibly smaller (11px caps under the 18px word), always
+   shown where it fits. Only below 400px does the subtitle give way so the
+   theme/burger controls never crowd; "Gati" itself never hides. */
 .brand__word {
   font-family: var(--font-sans);
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1;
+  white-space: nowrap;
+  color: var(--nav-fg);
   transition: color 0.25s var(--ease);
 }
 .brand__sub {
-  display: none;
+  display: inline-block;
   font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--nav-fg-3);
-  padding-left: 0.55rem;
+  padding-left: 0.6rem;
   border-left: 1px solid var(--nav-line);
   transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
 }
-@media (min-width: 1080px) {
-  .brand__sub { display: inline-block; }
+@media (max-width: 399px) {
+  .brand__sub { display: none; }
+}
+/* Tight desktop band: the full nav appears at 860px, so the lockup and nav
+   links shrink slightly (subtitle stays visible, just smaller) instead of
+   the row crowding or a nav label wrapping to two lines. */
+@media (min-width: 860px) and (max-width: 1023px) {
+  .brand { gap: 0.45rem; }
+  .brand__sub { font-size: 0.625rem; letter-spacing: 0.1em; padding-left: 0.5rem; }
+  .masthead__inner { gap: 0.75rem; }
+  .nav__link, .nav__trigger { padding-inline: 0.55rem; }
 }
 
 .nav {
@@ -532,6 +551,7 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   align-items: center;
   gap: 0.32rem;
   padding: 0.45rem 0.78rem;
+  white-space: nowrap;
   border-radius: var(--radius-sm);
   border: 0;
   background: transparent;
@@ -819,9 +839,9 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
 }
 .hero > .wrap { position: relative; z-index: 1; }
 
-/* Home hero head: centered and minimal (logo, headline, module list, CTAs).
+/* Home hero head: centered and minimal (logo, headline, CTAs).
    Scoped to .hero--centered so .hero__lede/.hero__actions below keep serving
-   the subpage heroes and the home Teams teaser unchanged. */
+   the subpage heroes and the home Pricing section unchanged. */
 .hero--centered {
   /* Top padding includes the 63px masthead row: on the home page the hero
      tucks under the transparent masthead (negative margin there), so this
@@ -906,30 +926,6 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   color: var(--ink-2);
   font-weight: 600;
 }
-.hero__modules {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0.35rem 0.55rem;
-  margin-top: 1rem;
-  max-width: 44rem;
-  font-size: clamp(0.95rem, 1.6vw, 1.08rem);
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--ink-2);
-}
-.hero__mod { display: inline-flex; align-items: center; gap: 0.34rem; }
-/* Small module icons sit inside the text line box at text size, so they
-   add no height to the modules row. currentColor = the row's ink. */
-.hero__mod-icon {
-  width: 0.88em;
-  height: 0.88em;
-  flex: none;
-  color: inherit;
-}
-/* margin-left tops the flex gap back up to the original text-to-dot spacing */
-.hero__sep { margin-left: 0.18rem; color: var(--ink-3); font-weight: 400; }
 .hero__ctas {
   display: flex;
   flex-wrap: wrap;
@@ -951,16 +947,20 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   transform: translateY(2px);
 }
 /* Stage as the hero centerpiece: close under the buttons, larger corner,
-   and a soft tonal shadow in warm ink — no colored glow. */
-.hero--centered .stage {
+   and a soft tonal shadow in warm ink — no colored glow. On the home page
+   the [data-tabs] wrapper (.appdemo) carries the top margin: the switcher
+   bar sits in normal flow inside it, then the frame follows with its own
+   small gap (the bar's margin-bottom), so CTAs → bar → frame reads as one
+   calm stack with no overlap or clearance compensation. */
+.hero--centered .appdemo {
   margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+.hero--centered .stage {
+  margin-top: 0;
   border-radius: 16px;
   box-shadow: var(--shadow-lg), 0 20px 44px -18px color-mix(in srgb, var(--ink) 20%, transparent);
 }
 @media (max-width: 480px) {
-  .hero__modules { gap: 0.3rem 0.45rem; font-size: 0.92rem; }
-  .hero__mod { gap: 0.32rem; }
-  .hero__sep { margin-left: 0.13rem; }
   .hero__ctas {
     flex-direction: column;
     width: min(100%, 300px);
@@ -991,108 +991,6 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   overflow: hidden;
   position: relative;
 }
-.stage__chrome {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.65rem 1rem;
-  border-bottom: 1px solid var(--rule);
-  background: var(--surface-2);
-}
-.stage__dots { display: flex; gap: 6px; }
-.stage__dots span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--rule-strong);
-}
-.stage__url {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-2);
-  padding: 0.22rem 0.7rem;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-}
-.stage__sync {
-  display: none;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--ink-2);
-}
-@media (min-width: 640px) {
-  .stage__sync { display: inline-flex; }
-}
-.stage__sync-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--success);
-}
-
-.stage__tabs {
-  display: flex;
-  gap: 0.3rem;
-  padding: 0.65rem 0.85rem;
-  border-bottom: 1px solid var(--rule);
-  background: var(--surface);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.stage__tabs::-webkit-scrollbar { display: none; }
-
-.stage__tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.78rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  background: transparent;
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--ink-2);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
-}
-.stage__tab:hover { background: var(--surface-2); color: var(--ink); }
-.stage__tab[aria-selected="true"] {
-  background: var(--primary);
-  color: var(--primary-fg);
-}
-.stage__tab-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--success);
-}
-.stage__tab[aria-selected="true"] .stage__tab-dot {
-  background: currentColor;
-}
-.stage__tab[data-planned="true"] .stage__tab-dot {
-  background: transparent;
-  border: 1.5px solid currentColor;
-  opacity: 0.65;
-}
-
-.stage__panels { padding: clamp(1rem, 2.5vw, 1.65rem); min-height: 290px; }
-
-.stage__panel { display: none; }
-.stage__panel.is-active {
-  display: block;
-  animation: panelFade 0.28s var(--ease) both;
-}
-@keyframes panelFade {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
 .mock-split {
   display: grid;
   gap: 1.25rem;
@@ -1166,18 +1064,1387 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
 .mock-info li::before { content: "→ "; color: var(--ink-2); font-family: var(--font-mono); }
 .mock-info .btn { margin-top: 1rem; }
 
-.stage__foot {
+/* ---------- Home hero app demo: cropped real-app window ----------
+   Faithful replica of staging.aiapps.cool views (Chat / Projects · My tasks /
+   Files / Ask Gati AI). App tokens are scoped here ONLY so the marketing
+   site's own theme is untouched; the demo itself follows the site theme
+   (light tokens by default below, dark app tokens — background #121110,
+   surface #1e1d1b, border #33312e, ink #f0ece6, muted #9c9a95 — under
+   [data-theme="dark"] / dark OS preference).
+   No menu bar and no browser chrome: content pane only; the switcher
+   sits in normal flow directly above the frame (styled with site tokens,
+   below).
+   (.mock-* rules above stay: the homepage lower AI tabs still use them.) */
+/* Theme-aware app tokens: the demo follows the SITE theme. Light values are
+   the default here (mirroring the site's light warm tokens, which the app
+   shares); dark values override under the same conditions the site uses —
+   explicit data-theme="dark", or a dark OS preference without an explicit
+   light choice. Dark set = the app's own dark tokens from staging.
+   Chrome row (dots + URL pill) was removed: the frame starts at the pane.
+   The switcher sits in normal flow above the frame (see .appdemo__switch
+   below), so the frame clips normally (overflow hidden) and pane corners
+   clip cleanly against the frame radius. */
+.stage--appdemo {
+  --app-bg: #f5f1ec;
+  --app-surface: #ffffff;
+  --app-surface-2: #ebe7e1;
+  --app-surface-3: #e2ddd5;
+  --app-border: #d3cec6;
+  --app-fg: #111111;
+  --app-muted: #626260;
+  --app-faint: #767470;
+  --app-warning: #b45309;
+  --app-danger: #dc2626;
+  --app-success: #0f6b33;
+  --app-high: #d97706;
+  --app-ring: #8f8d89;
+  --app-avatar-border: #d3cec6;
+  --app-check-border: #a8a29a;
+  --app-own-bg: #141210;
+  --app-own-fg: #f5f1ec;
+  --app-own-time: #a8a29a;
+  --app-page-bg: #ffffff;
+  --app-page-fg: #1c1917;
+  --app-page-muted: #6b6660;
+  --app-sheet-head: #f5f1ec;
+  --app-selected: rgba(17, 17, 17, 0.08);
+  --app-menu-shadow: 0 10px 28px -8px rgba(17, 17, 17, 0.22);
+  border-color: var(--app-border);
+  background: var(--app-bg);
+  text-align: left;
+  font-family: var(--font-sans);
+  /* The switcher is in normal flow above the frame (not a child of it on
+     the home page, absent on product pages), so the frame starts directly
+     at the pane and clips like any other card. */
+  overflow: hidden;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .stage--appdemo {
+    --app-bg: #121110;
+    --app-surface: #1e1d1b;
+    --app-surface-2: #282724;
+    --app-surface-3: #33312e;
+    --app-border: #33312e;
+    --app-fg: #f0ece6;
+    --app-muted: #9c9a95;
+    --app-faint: #83807b;
+    --app-warning: #fbbf24;
+    --app-danger: #f55a4e;
+    --app-success: #3fbf5a;
+    --app-high: #f5a623;
+    --app-ring: #8f8d89;
+    --app-avatar-border: #3a3835;
+    --app-check-border: #55524e;
+    --app-own-bg: #f5f1ec;
+    --app-own-fg: #141210;
+    --app-own-time: #8a857c;
+    --app-page-bg: #201e1c;
+    --app-page-fg: #ece7df;
+    --app-page-muted: #a8a29a;
+    --app-sheet-head: #1e1d1b;
+    --app-selected: rgba(240, 236, 230, 0.14);
+    --app-menu-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+  }
+}
+:root[data-theme="dark"] .stage--appdemo {
+  --app-bg: #121110;
+  --app-surface: #1e1d1b;
+  --app-surface-2: #282724;
+  --app-surface-3: #33312e;
+  --app-border: #33312e;
+  --app-fg: #f0ece6;
+  --app-muted: #9c9a95;
+  --app-faint: #83807b;
+  --app-warning: #fbbf24;
+  --app-danger: #f55a4e;
+  --app-success: #3fbf5a;
+  --app-high: #f5a623;
+  --app-ring: #8f8d89;
+  --app-avatar-border: #3a3835;
+  --app-check-border: #55524e;
+  --app-own-bg: #f5f1ec;
+  --app-own-fg: #141210;
+  --app-own-time: #8a857c;
+  --app-page-bg: #201e1c;
+  --app-page-fg: #ece7df;
+  --app-page-muted: #a8a29a;
+  --app-sheet-head: #1e1d1b;
+  --app-selected: rgba(240, 236, 230, 0.14);
+  --app-menu-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.55);
+}
+.appdemo__pane {
+  background: var(--app-bg);
+  color: var(--app-fg);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow: hidden;
+}
+.appdemo__pane ul { list-style: none; margin: 0; padding: 0; }
+.appdemo__pane p { margin: 0; }
+.appdemo__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--app-border);
+}
+.appdemo__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  min-width: 0;
+  white-space: nowrap;
+}
+.appdemo__title-icon { width: 16px; height: 16px; color: var(--app-muted); flex: none; }
+.appdemo__count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--app-muted);
+  background: var(--app-surface-2);
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+}
+.appdemo__viewtoggle {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  border: 1px solid var(--app-border);
+  border-radius: 7px;
+  background: var(--app-surface);
+  padding: 2px;
+  font-size: 12px;
+  color: var(--app-muted);
+}
+.appdemo__viewtoggle span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.appdemo__viewtoggle svg { width: 13px; height: 13px; }
+.appdemo__viewtoggle .is-on { background: var(--app-surface-2); color: var(--app-fg); font-weight: 600; }
+.appdemo__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--app-border);
+  overflow: hidden;
+}
+.appdemo__tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+  padding: 0.34rem 0.55rem;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  background: var(--app-surface);
+  color: var(--app-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.appdemo__tool strong { color: var(--app-fg); font-weight: 600; }
+.appdemo__tool svg { width: 13px; height: 13px; flex: none; }
+.appdemo__tool .appdemo__chev { width: 11px; height: 11px; }
+.appdemo__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 0 1 210px;
+  min-width: 0;
+  padding: 0.34rem 0.6rem;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--app-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.appdemo__filter svg { width: 13px; height: 13px; flex: none; }
+.appdemo__tool:first-child { margin-right: 0; }
+.appdemo__toolbar .appdemo__tool:nth-child(3) { margin-left: auto; }
+.appdemo__subbar {
+  display: flex;
+  gap: 1.1rem;
+  padding: 0.4rem 0.9rem 0.45rem;
+  font-size: 11.5px;
+  color: var(--app-muted);
+}
+.appdemo__grouphead {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  background: var(--app-surface);
+  border-top: 1px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.appdemo__grouphead--plain { background: transparent; border-top: 0; }
+.appdemo__gcount { color: var(--app-muted); font-weight: 500; font-size: 12px; }
+.appdemo__gplus { margin-left: auto; color: var(--app-muted); font-weight: 400; }
+.appdemo__row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.9rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--app-border) 62%, transparent);
+  min-width: 0;
+}
+.appdemo__row:last-child { border-bottom: 0; }
+.appdemo__rows { padding-bottom: 0.35rem; }
+.appdemo__row--sub { padding-left: 2.7rem; }
+.appdemo__rowchev { width: 13px; height: 13px; flex: none; color: var(--app-muted); }
+span.appdemo__rowchev { width: 13px; }
+.appdemo__prio { display: inline-flex; align-items: center; justify-content: center; width: 15px; flex: none; color: var(--app-muted); font-size: 12px; }
+.appdemo__prio svg { width: 14px; height: 14px; }
+.appdemo__prio--urgent { color: var(--app-danger); }
+.appdemo__prio--high { color: var(--app-high); }
+.appdemo__prio--med { color: var(--app-muted); }
+.appdemo__prio--working { color: var(--app-high); }
+.appdemo__status {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid var(--app-ring);
+  flex: none;
+}
+.appdemo__status--ongoing { border-color: var(--app-warning); }
+.appdemo__status--ongoing::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--app-warning);
+}
+.appdemo__key {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: color-mix(in srgb, var(--app-muted) 82%, transparent);
+  flex: none;
+}
+.appdemo__name {
+  flex: 1 1 auto;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--app-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.appdemo__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: none;
+  margin-left: auto;
+  padding: 0.16rem 0.5rem;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  background: var(--app-surface);
+  color: var(--app-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.appdemo__pill svg { width: 11px; height: 11px; }
+.appdemo__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: none;
+  margin-left: auto;
+  color: var(--app-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.appdemo__pill + .appdemo__meta, .appdemo__mpill + .appdemo__meta { margin-left: 0; }
+.appdemo__meta svg { width: 13px; height: 13px; }
+.appdemo__mpill {
+  flex: none;
+  margin-left: auto;
+  min-width: 19px;
+  text-align: center;
+  padding: 0.1rem 0.3rem;
+  border: 1px solid var(--app-border);
+  border-radius: 5px;
+  background: var(--app-surface-2);
+  color: var(--app-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+.appdemo__avatar {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--app-avatar-border);
+  background: var(--app-surface-2);
+  color: var(--app-fg);
+  display: grid;
+  place-items: center;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .appdemo__tool--hide { display: none; }
+  .appdemo__filter { flex: 1 1 auto; }
+  .appdemo__row { padding: 0.42rem 0.65rem; gap: 0.4rem; }
+  .appdemo__row--sub { padding-left: 2.1rem; }
+  .appdemo__grouphead { padding-inline: 0.65rem; }
+  .appdemo__head, .appdemo__toolbar, .appdemo__subbar { padding-inline: 0.65rem; }
+}
+@media (max-width: 460px) {
+  .appdemo__pill { display: none; }
+  .appdemo__name { font-size: 13px; }
+}
+
+/* Home hero app demo — pane switcher + Chat / Files / AI panes.
+   The shared [data-tabs] hook in script.js drives switching (click, arrow keys,
+   optional data-autoplay). All four panes share one fixed viewport height and
+   scroll/clip internally like an app window; scoped app tokens only. */
+.appdemo :focus-visible { outline-color: var(--app-fg); }
+/* In-flow switcher: a marketing-site segmented pill sitting in normal
+   flow, centered directly above the demo frame with a small gap below it
+   (margin-bottom). Site theme tokens only — deliberately NOT the app
+   window's interior styling — so it reads as a control belonging to the
+   page, above the demo. On the home page the bar and the frame share one
+   [data-tabs] wrapper (bar first, then frame), so script.js switching and
+   keyboard behavior are unchanged; only the placement changed. Single-row
+   by design: when the frame is too narrow the pill caps at the frame width
+   and scrolls horizontally instead of wrapping into a second row. */
+.appdemo__switch {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto 0.85rem;
+  padding: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg), 0 14px 34px -14px color-mix(in srgb, var(--ink) 28%, transparent);
+  color: var(--ink-2);
+}
+.appdemo__switch::-webkit-scrollbar { display: none; }
+.appdemo__switch > * { flex: none; }
+.appdemo__tabs { display: flex; flex-wrap: nowrap; gap: 0.3rem; flex: none; }
+.appdemo__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.appdemo__tab svg { width: 13px; height: 13px; flex: none; }
+.appdemo__tab:hover { background: var(--surface-2); color: var(--ink); }
+/* Active vs Soon pills: identical font-size, weight, padding and icon size
+   (12.5px / 500 / 13px) — only color, fill and the dashed border differ.
+   The selected segment is filled in the site ink so the bar reads
+   as one segmented control in both themes. */
+.appdemo__tab[aria-selected="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.appdemo__switch .appdemo__tab:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+/* Provision: Calendar / Email / Customers — inert ghost pills (spans, not tabs;
+   never focusable/clickable). When the app views exist, swap each span for a real
+   .appdemo__tab button (role=tab) and reveal its stub panel — see TODOs in index.html. */
+.appdemo__soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.65rem;
+  border: 1px dashed color-mix(in srgb, var(--rule-strong) 75%, transparent);
+  border-radius: 999px;
+  color: var(--ink-3);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
+.appdemo__soon svg { width: 13px; height: 13px; flex: none; }
+.appdemo__soon em {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.08rem 0.38rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+/* Shared pane viewport (overrides the single-pane .appdemo__pane sizing above):
+   one consistent demo height; header/composer stay put, bodies scroll inside. */
+.stage--appdemo .appdemo__pane {
+  display: none;
+  flex-direction: column;
+  height: 520px;
+  /* Each pane matches the frame radius; the frame's overflow hidden clips
+     the corners cleanly either way. */
+  border-radius: inherit;
+}
+.stage--appdemo .appdemo__pane.is-active { display: flex; }
+/* Soon-module panel (Calendar / Email / CRM product pages): an honest
+   placeholder for modules with no app view yet — icon, name, one line, and
+   a pointer to the live panes. No fake controls or data. App tokens only,
+   so it follows the site theme like every other pane. */
+.appdemo__soonpanel {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.55rem;
+  padding: 2rem 1.25rem;
+}
+.appdemo__soonicon {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  background: var(--app-surface);
+  color: var(--app-muted);
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.35rem;
+}
+.appdemo__soonicon svg { width: 24px; height: 24px; }
+.appdemo__soontitle { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.appdemo__soonpill {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--app-muted);
+  padding: 0.22rem 0.65rem;
+  border: 1px dashed color-mix(in srgb, var(--app-border) 72%, transparent);
+  border-radius: 999px;
+}
+.appdemo__sooncopy { max-width: 40ch; color: var(--app-muted); font-size: 13.5px; line-height: 1.5; }
+.appdemo__soonhint { max-width: 44ch; color: var(--app-faint); font-size: 12px; line-height: 1.5; }
+.appdemo__soonhint a { color: var(--app-fg); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--app-border); }
+.appdemo__soonhint a:hover { text-decoration-color: var(--app-fg); }
+/* "Soon" tag inside a real tab (the featured module's tab on its own page) —
+   mirrors .appdemo__soon em above so tab and ghost pill stay identical. */
+.appdemo__tab em {
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.08rem 0.38rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+/* The featured module's real tab when selected (filled ink segment): its
+   Soon tag flips to a translucent page-bg chip so it stays legible. */
+.appdemo__tab[aria-selected="true"] em {
+  background: color-mix(in srgb, var(--bg) 18%, transparent);
+  color: var(--bg);
+}
+.appdemo__pane--projects .appdemo__head,
+.appdemo__pane--projects .appdemo__toolbar,
+.appdemo__pane--projects .appdemo__subbar { flex: none; }
+.appdemo__pane--projects .appdemo__groups {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.appdemo__pane--projects .appdemo__groups::-webkit-scrollbar,
+.appdemo__msgs::-webkit-scrollbar,
+.appdemo__filelist::-webkit-scrollbar,
+.appdemo__aimain::-webkit-scrollbar { display: none; }
+
+/* Chat · #general (staging-02: white right bubbles on black, date pill, pinned bar) */
+.appdemo__chathead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex: none;
+  padding: 0.62rem 0.9rem;
+  border-bottom: 1px solid var(--app-border);
+}
+.appdemo__chan {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.appdemo__chan span { color: var(--app-muted); font-size: 12px; font-weight: 400; }
+.appdemo__headtools { display: inline-flex; flex: none; gap: 0.85rem; color: var(--app-muted); }
+.appdemo__headtools svg { width: 15px; height: 15px; }
+.appdemo__pinned {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+  padding: 0.42rem 0.9rem;
+  background: var(--app-surface);
+  border-bottom: 1px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+  color: var(--app-muted);
+  font-size: 12px;
+}
+.appdemo__pinned > svg { width: 12px; height: 12px; flex: none; }
+.appdemo__pinned strong { color: var(--app-fg); font-weight: 600; }
+.appdemo__pintext { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.appdemo__pinned .appdemo__pinchev { margin-left: auto; }
+.appdemo__msgs {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+/* Bottom-anchored like the app: fills the viewport when the conversation is
+   short, grows + scrolls normally when it is taller (min-height trick). */
+.appdemo__msgsinner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  min-height: 100%;
+  padding: 0.6rem 0.9rem 0.7rem;
+}
+.appdemo__datepill {
+  align-self: center;
+  margin-bottom: 0.25rem;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  background: var(--app-surface-2);
+  color: var(--app-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.appdemo__msg { display: flex; max-width: 82%; min-width: 0; }
+.appdemo__msg--own { align-self: flex-end; }
+.appdemo__msg--own p {
+  max-width: 100%;
+  padding: 0.45rem 0.7rem;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--app-own-bg);
+  color: var(--app-own-fg);
+  font-size: 13.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.appdemo__mtime {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-left: 0.45rem;
+  color: var(--app-own-time);
+  font-size: 10.5px;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.appdemo__mtime svg { width: 13px; height: 13px; flex: none; }
+.appdemo__msg--other { align-self: flex-start; gap: 0.5rem; }
+.appdemo__msg--other .appdemo__avatar { margin-top: 1.1rem; }
+.appdemo__msg--other > div { min-width: 0; }
+.appdemo__mname { margin-bottom: 0.15rem; font-size: 11.5px; font-weight: 600; color: var(--app-fg); }
+.appdemo__mname span { margin-left: 0.35rem; color: var(--app-muted); font-size: 10.5px; font-weight: 400; }
+.appdemo__bubble {
+  padding: 0.45rem 0.7rem;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--app-surface-2);
+  color: var(--app-fg);
+  font-size: 13.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.appdemo__composer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+  margin: 0.2rem 0.75rem 0.7rem;
+  padding: 0.5rem 0.6rem 0.5rem 1rem;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  background: var(--app-surface);
+}
+.appdemo__comp-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--app-muted);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.appdemo__comp-ic { display: inline-flex; flex: none; color: var(--app-muted); }
+.appdemo__comp-ic svg { width: 16px; height: 16px; }
+.appdemo__mic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--app-own-bg);
+  color: var(--app-own-fg);
+  cursor: pointer;
+}
+.appdemo__mic svg { width: 15px; height: 15px; }
+.appdemo__send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--app-surface-2);
+  color: var(--app-muted);
+}
+.appdemo__send svg { width: 14px; height: 14px; }
+
+/* Files · Recent (staging-07: dense rows — name, size, date, Download) */
+.appdemo__fileshead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex: none;
+  padding: 0.62rem 0.9rem;
+  border-bottom: 1px solid var(--app-border);
+}
+.appdemo__title--sm { font-size: 14px; }
+.appdemo__filelist {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.appdemo__filerow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.5rem 0.9rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--app-border) 62%, transparent);
+}
+.appdemo__check {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--app-check-border);
+  border-radius: 50%;
+}
+.appdemo__ftype {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  background: var(--app-surface);
+  color: var(--app-muted);
+}
+.appdemo__ftype svg { width: 14px; height: 14px; }
+.appdemo__fname {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--app-fg);
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.appdemo__fsize {
+  flex: none;
+  width: 54px;
+  text-align: right;
+  color: var(--app-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.appdemo__fdate {
+  flex: none;
+  width: 48px;
+  text-align: right;
+  color: var(--app-muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.appdemo__fstar { display: inline-flex; flex: none; color: var(--app-muted); }
+.appdemo__fstar svg { width: 14px; height: 14px; }
+.appdemo__fdl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+  color: var(--app-fg);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.appdemo__fdl svg { width: 14px; height: 14px; flex: none; }
+.appdemo__fdots { display: inline-flex; flex: none; color: var(--app-muted); }
+.appdemo__fdots svg { width: 16px; height: 16px; }
+
+/* Ask Gati AI · empty state (staging-08: card + suggestion chips + composer) */
+.appdemo__aihead {
+  flex: none;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--app-border);
+}
+.appdemo__aititle { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.appdemo__aisub { color: var(--app-muted); font-size: 12.5px; }
+.appdemo__aimain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: 1rem;
+}
+.appdemo__aicard {
+  width: 100%;
+  max-width: 430px;
+  padding: 1.15rem 1.4rem;
+  border: 1px solid var(--app-border);
+  border-radius: 16px;
+  background: var(--app-surface);
+  text-align: center;
+}
+.appdemo__aiicon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0.6rem;
+  border-radius: 50%;
+  background: var(--app-surface-2);
+  color: var(--app-muted);
+}
+.appdemo__aiicon svg { width: 19px; height: 19px; }
+.appdemo__aichead { font-size: 14.5px; font-weight: 600; }
+.appdemo__aisub2 { margin-top: 0.25rem; color: var(--app-muted); font-size: 12.5px; line-height: 1.45; }
+.appdemo__ainew {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.7rem;
+  padding: 0.38rem 0.8rem;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-bg);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.appdemo__ainew svg { width: 13px; height: 13px; }
+.appdemo__aichips {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem 1rem;
-  padding: 0.65rem 1rem;
-  border-top: 1px solid var(--rule);
-  background: var(--surface-2);
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  color: var(--ink-2);
+  justify-content: center;
+  gap: 0.45rem;
+  max-width: 580px;
+}
+.appdemo__aichips span {
+  padding: 0.42rem 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 9px;
+  background: var(--app-surface);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+/* Provision stub panels (hidden; no app UI invented yet — see TODOs in index.html).
+   When built, add each pane's rules beside --chat/--files/--ai above. */
+.appdemo__pane--stub { background: var(--app-bg); }
+
+@media (max-width: 640px) {
+  .stage--appdemo .appdemo__pane { height: 472px; }
+  /* In-flow switcher: one horizontally scrollable row (tabs + Soon pills)
+     inside the capped pill; left-aligned while scrolling so nothing is
+     clipped off-screen left and the pill never widens the page. */
+  .appdemo__switch { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; justify-content: flex-start; }
+  .appdemo__switch::-webkit-scrollbar { display: none; }
+  .appdemo__switch > * { flex: none; }
+  .appdemo__tabs { flex-wrap: nowrap; }
+  .appdemo__chathead, .appdemo__pinned, .appdemo__fileshead, .appdemo__aihead { padding-inline: 0.65rem; }
+  .appdemo__msgsinner { padding-inline: 0.65rem; }
+  .appdemo__filerow { padding-inline: 0.65rem; gap: 0.5rem; }
+  /* AI body: top-anchored + scrollable on small screens (centered clipping would hide the card top) */
+  .appdemo__aimain { justify-content: flex-start; }
+}
+@media (max-width: 560px) {
+  .appdemo__aichips span { white-space: normal; text-align: center; }
+}
+@media (max-width: 460px) {
+  .appdemo__fdate, .appdemo__fdots { display: none; }
+  .appdemo__fsize { width: auto; }
+  .appdemo__fdl { font-weight: 500; }
+  .appdemo__msg, .appdemo__msg--other { max-width: 92%; }
+  .appdemo__chan span { display: none; }
+  .appdemo__aimain { padding: 0.75rem; }
+  .appdemo__aicard { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage--appdemo .appdemo__pane.is-active { animation: none; }
+}
+
+/* Home hero app demo — interactive layer (theme-aware via --app-* tokens above).
+   Real buttons/inputs/menus for Projects, Chat, Files editors, AI; toast.
+   Scope: .stage--appdemo only. No-JS fallback keeps static lists visible. */
+.stage--appdemo { position: relative; }
+.stage--appdemo .appdemo__sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.appdemo button { font: inherit; }
+/* Re-assert tab/tool sizing: the button reset above is more specific than
+   the single-class rules, and tabs must match the SOON pills exactly
+   (12.5px / weight 500 / 13px icons — only color and dashed border differ).
+   Scoped to .appdemo (the home [data-tabs] wrapper / product stage) rather
+   than .stage--appdemo alone, because the home switcher bar now sits above
+   the frame, outside it, while tools stay inside the frame. */
+.appdemo .appdemo__tab, .appdemo .appdemo__tool { font-size: 12.5px; font-weight: 500; }
+.stage--appdemo [hidden] { display: none !important; }
+
+/* Toolbar menus (Filter / Group / Sort / Scope) */
+.appdemo__toolbar { position: relative; overflow: visible; flex-wrap: nowrap; }
+.appdemo__menuwrap { position: relative; flex: none; }
+.appdemo__menuwrap--end { margin-left: auto; }
+.appdemo__toolbar > .appdemo__menuwrap--end { margin-left: auto; }
+.appdemo__toolbar .appdemo__filter { margin-left: 0; }
+.appdemo__menu {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 40;
+  min-width: 176px; padding: 0.35rem;
+  border: 1px solid var(--app-border); border-radius: 10px;
+  background: var(--app-surface); box-shadow: var(--app-menu-shadow);
+  display: flex; flex-direction: column; gap: 0.1rem;
+}
+.appdemo__menu--right { left: auto; right: 0; }
+.appdemo__menu button {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+  padding: 0.38rem 0.55rem; border: 0; border-radius: 6px; background: transparent;
+  color: var(--app-fg); font-size: 12.5px; text-align: left; cursor: pointer; white-space: nowrap;
+}
+.appdemo__menu button:hover { background: var(--app-surface-2); }
+.appdemo__menu button[aria-checked="true"] { font-weight: 600; }
+.appdemo__menu button[aria-checked="true"]::after { content: "✓"; color: var(--app-muted); font-size: 11px; }
+.appdemo__menu-label {
+  padding: 0.3rem 0.55rem 0.15rem; font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--app-muted);
+}
+button.appdemo__tool { cursor: pointer; }
+button.appdemo__tool[aria-expanded="true"] { border-color: var(--app-faint); color: var(--app-fg); }
+button.appdemo__tool[aria-pressed="true"] { background: var(--app-surface-2); color: var(--app-fg); border-color: var(--app-faint); }
+.appdemo__selcount {
+  min-width: 18px; text-align: center; padding: 0.02rem 0.32rem; border-radius: 999px;
+  background: var(--app-fg); color: var(--app-bg); font-size: 10.5px; font-weight: 700;
+}
+.appdemo__filter input {
+  flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: var(--app-fg);
+  font: inherit; font-size: 12.5px; outline: none;
+}
+.appdemo__filter input::placeholder { color: var(--app-muted); }
+.appdemo__filter input::-webkit-search-cancel-button { display: none; }
+
+/* View toggle as real buttons */
+.appdemo__viewtoggle button {
+  display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.28rem 0.6rem;
+  border: 0; border-radius: 5px; background: transparent; color: var(--app-muted);
+  font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+.appdemo__viewtoggle button svg { width: 13px; height: 13px; }
+.appdemo__viewtoggle button.is-on, .appdemo__viewtoggle button[aria-pressed="true"] {
+  background: var(--app-surface-2); color: var(--app-fg); font-weight: 600;
+}
+
+/* Subbar actions */
+.appdemo__subbar button {
+  border: 0; background: transparent; color: var(--app-muted); font-size: 11.5px;
+  cursor: pointer; padding: 0.1rem 0;
+}
+.appdemo__subbar button:hover { color: var(--app-fg); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Group heads / rows (interactive) */
+.appdemo__groupchev {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 18px; height: 18px; border: 0; border-radius: 4px; background: transparent;
+  color: var(--app-muted); cursor: pointer; padding: 0;
+}
+.appdemo__groupchev svg { width: 12px; height: 12px; transition: transform 0.16s var(--ease); }
+.appdemo__groupchev[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.appdemo__checkcell {
+  display: none; flex: none; width: 15px; height: 15px; border-radius: 50%;
+  border: 1.5px solid var(--app-check-border); position: relative;
+}
+.stage--appdemo.is-selecting .appdemo__checkcell { display: inline-block; }
+.appdemo__row.is-selected .appdemo__checkcell { background: var(--app-fg); border-color: var(--app-fg); }
+.appdemo__row.is-selected .appdemo__checkcell::after {
+  content: "✓"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 9px; line-height: 1; color: var(--app-bg); font-weight: 700;
+}
+.appdemo__row.is-selected { background: var(--app-selected); }
+.appdemo__rowchev-btn {
+  display: inline-flex; flex: none; width: 15px; height: 15px; align-items: center; justify-content: center;
+  border: 0; background: transparent; color: var(--app-muted); cursor: pointer; padding: 0;
+}
+.appdemo__rowchev-btn svg { width: 12px; height: 12px; transition: transform 0.16s var(--ease); }
+.appdemo__rowchev-btn[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.appdemo__rowchev-spacer { width: 15px; flex: none; }
+button.appdemo__status {
+  padding: 0; background: transparent; cursor: pointer;
+}
+button.appdemo__status:hover { border-color: var(--app-fg); }
+.appdemo__status--todo { border-color: var(--app-ring); }
+.appdemo__status--review { border-color: var(--app-faint); border-style: dashed; }
+.appdemo__status--working { border-color: var(--app-high); }
+.appdemo__status--working::after {
+  content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--app-high);
+}
+.appdemo__status--done { background: var(--app-success); border-color: var(--app-success); }
+.appdemo__status--done::after {
+  content: "✓"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 9px; font-weight: 700; color: #fff; line-height: 1;
+}
+.appdemo__row .appdemo__name--done { color: var(--app-muted); }
+.appdemo__empty {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem;
+  padding: 1.4rem 0.9rem; color: var(--app-fg); font-size: 13.5px; font-weight: 500; text-align: left;
+}
+.appdemo__empty span { color: var(--app-muted); font-size: 12.5px; font-weight: 400; }
+.appdemo__empty button {
+  margin-top: 0.3rem; padding: 0.38rem 0.75rem; border: 1px solid var(--app-border); border-radius: 7px;
+  background: var(--app-surface); color: var(--app-fg); font-size: 12.5px; cursor: pointer;
+}
+.appdemo__empty button:hover { background: var(--app-surface-2); }
+
+/* Board view */
+.appdemo__board {
+  flex: 1 1 auto; min-height: 0; overflow-x: auto; overflow-y: hidden;
+  display: flex; gap: 0.65rem; padding: 0.65rem 0.9rem 0.8rem; scrollbar-width: none;
+  background: var(--app-bg);
+}
+.appdemo__board::-webkit-scrollbar { display: none; }
+.appdemo__lane {
+  flex: 0 0 208px; display: flex; flex-direction: column; min-height: 0;
+  border: 1px solid var(--app-border); border-radius: 10px; overflow: hidden;
+  background: color-mix(in srgb, var(--app-surface) 55%, var(--app-bg));
+}
+.appdemo__lanehead {
+  display: flex; align-items: center; gap: 0.4rem; flex: none;
+  padding: 0.5rem 0.65rem; font-size: 12.5px; font-weight: 600; color: var(--app-fg);
+  border-bottom: 1px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+}
+.appdemo__lanehead .appdemo__gcount { margin-left: 0; }
+.appdemo__lanebody { overflow-y: auto; padding: 0.5rem; display: grid; gap: 0.5rem; scrollbar-width: none; }
+.appdemo__lanebody::-webkit-scrollbar { display: none; }
+.appdemo__laneempty { color: var(--app-muted); font-size: 12px; padding: 0.2rem 0.15rem; }
+.appdemo__card {
+  border: 1px solid var(--app-border); border-radius: 8px; background: var(--app-surface);
+  padding: 0.55rem 0.65rem; display: grid; gap: 0.35rem;
+}
+.appdemo__cardtop { display: flex; align-items: center; gap: 0.45rem; }
+.appdemo__cardtop .appdemo__avatar { margin-left: auto; }
+.appdemo__cardtitle { font-size: 13px; font-weight: 600; color: var(--app-fg); line-height: 1.3; }
+.appdemo__cardsub { color: var(--app-muted); font-size: 11.5px; }
+.appdemo__cardfoot { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; color: var(--app-muted); font-size: 11.5px; }
+.appdemo__cardfoot svg { width: 12px; height: 12px; }
+.appdemo__cardfoot .appdemo__meta { margin-left: 0; }
+
+/* Pinned bar buttons */
+.appdemo__pinchev, .appdemo__pinclose {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 22px; height: 22px; border: 0; border-radius: 5px; background: transparent;
+  color: var(--app-muted); cursor: pointer;
+}
+.appdemo__pinchev:hover, .appdemo__pinclose:hover { background: var(--app-surface-2); color: var(--app-fg); }
+.appdemo__pinchev svg { width: 12px; height: 12px; transition: transform 0.16s var(--ease); }
+.appdemo__pinchev[aria-expanded="false"] svg { transform: rotate(180deg); }
+.appdemo__pinclose svg { width: 12px; height: 12px; }
+.appdemo__pinned.is-collapsed .appdemo__pintext {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Composers (Chat + AI) */
+.appdemo__comp-input {
+  flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: var(--app-fg);
+  font: inherit; font-size: 13px; outline: none; padding: 0.2rem 0;
+}
+.appdemo__comp-input::placeholder { color: var(--app-muted); }
+button.appdemo__comp-ic { border: 0; background: transparent; cursor: pointer; border-radius: 50%; padding: 0.15rem; }
+button.appdemo__comp-ic:hover { color: var(--app-fg); }
+button.appdemo__comp-ic:focus-visible, .appdemo__mic:focus-visible, .appdemo__send:focus-visible, .appdemo__sendbtn:focus-visible {
+  outline: 2px solid var(--app-fg); outline-offset: 2px;
+}
+.appdemo__sendbtn {
+  display: grid; place-items: center; flex: none; width: 32px; height: 32px;
+  border: 0; border-radius: 50%; background: var(--app-own-bg); color: var(--app-own-fg); cursor: pointer;
+}
+.appdemo__sendbtn svg { width: 14px; height: 14px; }
+.appdemo__send:disabled { opacity: 0.55; cursor: default; }
+.appdemo__send:not(:disabled) { background: var(--app-own-bg); color: var(--app-own-fg); }
+button.appdemo__send { border: 0; cursor: pointer; }
+
+/* Files rows as buttons */
+.appdemo__filesmain { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.appdemo__openbtn {
+  display: inline-flex; align-items: center; gap: 0.6rem; flex: 1 1 auto; min-width: 0;
+  border: 0; background: transparent; color: inherit; cursor: pointer; text-align: left; padding: 0;
+}
+.appdemo__openbtn:hover .appdemo__fname { text-decoration: underline; text-underline-offset: 3px; }
+.appdemo__checkbtn { display: inline-flex; flex: none; border: 0; background: transparent; cursor: pointer; padding: 0.15rem; border-radius: 50%; }
+.appdemo__checkbtn .appdemo__check { display: block; }
+.appdemo__checkbtn[aria-pressed="true"] .appdemo__check { background: var(--app-fg); border-color: var(--app-fg); position: relative; }
+.appdemo__checkbtn[aria-pressed="true"] .appdemo__check::after {
+  content: "✓"; position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 9px; font-weight: 700; color: var(--app-bg); line-height: 1;
+}
+.appdemo__filerow.is-checked { background: var(--app-selected); }
+button.appdemo__fstar { border: 0; background: transparent; cursor: pointer; color: var(--app-muted); padding: 0.15rem; border-radius: 5px; display: inline-flex; }
+button.appdemo__fstar:hover { color: var(--app-fg); }
+button.appdemo__fstar[aria-pressed="true"] { color: var(--app-warning); }
+button.appdemo__fstar[aria-pressed="true"] svg { fill: currentColor; }
+button.appdemo__fdl {
+  border: 0; background: transparent; cursor: pointer; color: var(--app-fg);
+  display: inline-flex; align-items: center; gap: 0.35rem; flex: none;
+  font-size: 13px; font-weight: 600; white-space: nowrap; padding: 0.2rem 0.25rem; border-radius: 6px;
+}
+button.appdemo__fdl:hover { background: var(--app-surface-2); }
+button.appdemo__fdl svg { width: 14px; height: 14px; flex: none; }
+button.appdemo__fdl .appdemo__chevd { width: 11px; height: 11px; }
+button.appdemo__fdots { border: 0; background: transparent; cursor: pointer; color: var(--app-muted); padding: 0.2rem; border-radius: 5px; display: inline-flex; }
+button.appdemo__fdots:hover { color: var(--app-fg); background: var(--app-surface-2); }
+
+/* Editors (Doc / Sheet / Preview) inside the Files pane */
+.appdemo__editor { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; background: var(--app-bg); }
+.appdemo__edhead {
+  display: flex; align-items: center; gap: 0.55rem; flex: none;
+  padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--app-border); min-width: 0;
+}
+.appdemo__back {
+  display: inline-flex; align-items: center; gap: 0.15rem; flex: none;
+  border: 0; background: transparent; color: var(--app-muted); font-size: 12.5px; cursor: pointer; padding: 0.2rem 0.3rem 0.2rem 0; border-radius: 6px;
+}
+.appdemo__back:hover { color: var(--app-fg); }
+.appdemo__back svg { width: 14px; height: 14px; }
+.appdemo__edname {
+  flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: var(--app-fg);
+  font-size: 13.5px; font-weight: 600; outline: none; text-overflow: ellipsis;
+}
+.appdemo__edname-static { flex: 1 1 auto; min-width: 0; color: var(--app-fg); font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.appdemo__saved { flex: none; color: var(--app-muted); font-size: 11.5px; display: inline-flex; align-items: center; gap: 0.3rem; }
+.appdemo__saved::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--app-success); }
+.appdemo__edtools {
+  display: flex; align-items: center; gap: 0.15rem; flex: none; flex-wrap: nowrap;
+  overflow-x: auto; scrollbar-width: none; padding: 0.4rem 0.9rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+  background: var(--app-surface);
+}
+.appdemo__edtools::-webkit-scrollbar { display: none; }
+.appdemo__edtools button {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  min-width: 28px; height: 28px; padding: 0 0.3rem; border: 0; border-radius: 6px;
+  background: transparent; color: var(--app-muted); cursor: pointer;
+}
+.appdemo__edtools button:hover { background: var(--app-surface-2); color: var(--app-fg); }
+.appdemo__edtools button[aria-pressed="true"] { background: var(--app-surface-2); color: var(--app-fg); }
+.appdemo__edtools svg { width: 14px; height: 14px; }
+.appdemo__edsep { width: 1px; height: 16px; background: var(--app-border); margin: 0 0.35rem; flex: none; }
+.appdemo__glyph { font-size: 12.5px; line-height: 1; color: inherit; }
+.appdemo__glyph--b { font-weight: 700; }
+.appdemo__glyph--i { font-style: italic; font-family: Georgia, serif; }
+.appdemo__glyph--u { text-decoration: underline; text-underline-offset: 2px; }
+.appdemo__fontsize select {
+  border: 1px solid var(--app-border); border-radius: 6px; background: var(--app-bg);
+  color: var(--app-fg); font-size: 12px; padding: 0.22rem 0.3rem; outline: none;
+}
+.appdemo__sheetnote { color: var(--app-muted); font-size: 11.5px; white-space: nowrap; margin-left: 0.3rem; }
+.appdemo__pagewrap { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 0.85rem; scrollbar-width: none; background: var(--app-bg); }
+.appdemo__pagewrap::-webkit-scrollbar { display: none; }
+.appdemo__page {
+  max-width: 520px; margin: 0 auto; min-height: 100%;
+  background: var(--app-page-bg); color: var(--app-page-fg);
+  border: 1px solid var(--app-border); border-radius: 4px;
+  box-shadow: 0 2px 14px -6px color-mix(in srgb, var(--app-fg) 28%, transparent);
+  padding: clamp(1rem, 3.5vw, 2rem); font-size: 14px; line-height: 1.55; outline: none;
+}
+.appdemo__page h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.6rem; }
+.appdemo__page h4 { font-size: 1rem; font-weight: 600; margin: 1rem 0 0.4rem; }
+.appdemo__page p { margin-bottom: 0.7rem; color: var(--app-page-fg); }
+.appdemo__page label { display: inline-flex; gap: 0.4rem; align-items: baseline; }
+.appdemo__page input[type="checkbox"] { accent-color: var(--app-fg); }
+.appdemo__formulabar {
+  display: flex; align-items: center; gap: 0.5rem; flex: none;
+  padding: 0.45rem 0.9rem; border-bottom: 1px solid var(--app-border); background: var(--app-surface);
+}
+.appdemo__cellref {
+  min-width: 44px; text-align: center; padding: 0.22rem 0.4rem; border-radius: 5px;
+  border: 1px solid var(--app-border); background: var(--app-bg); color: var(--app-fg);
+  font-family: var(--font-mono); font-size: 12px; font-weight: 600;
+}
+.appdemo__fx { color: var(--app-muted); font-style: italic; font-family: Georgia, serif; font-size: 13px; }
+.appdemo__formula {
+  flex: 1 1 auto; min-width: 0; border: 0; background: transparent; color: var(--app-fg);
+  font-family: var(--font-mono); font-size: 12.5px; outline: none;
+}
+.appdemo__sheetwrap { flex: 1 1 auto; min-height: 0; overflow: auto; scrollbar-width: none; background: var(--app-bg); }
+.appdemo__sheetwrap::-webkit-scrollbar { display: none; }
+.appdemo__sheet { border-collapse: collapse; min-width: 520px; width: 100%; font-size: 12.5px; color: var(--app-fg); }
+.appdemo__sheet th {
+  background: var(--app-sheet-head); color: var(--app-muted); font-weight: 600; font-size: 11.5px;
+  border: 1px solid var(--app-border); padding: 0.3rem 0.5rem; text-align: center; min-width: 30px;
+}
+.appdemo__sheet thead th { position: sticky; top: 0; }
+.appdemo__sheet td {
+  border: 1px solid var(--app-border); background: var(--app-surface);
+  padding: 0.42rem 0.55rem; min-width: 118px; outline: none; white-space: nowrap;
+}
+.appdemo__sheet td.is-total { font-weight: 700; }
+.appdemo__sheet td.is-active-cell { box-shadow: inset 0 0 0 2px var(--app-fg); background: var(--app-selected); }
+.appdemo__preview {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.45rem; padding: 1.2rem; text-align: center;
+}
+.appdemo__previewicon {
+  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px;
+  border: 1px solid var(--app-border); background: var(--app-surface); color: var(--app-muted);
+}
+.appdemo__previewicon svg { width: 26px; height: 26px; }
+.appdemo__previewname { font-size: 14px; font-weight: 600; color: var(--app-fg); overflow-wrap: anywhere; }
+.appdemo__previewmeta { color: var(--app-muted); font-size: 12.5px; }
+.appdemo__previewnote { color: var(--app-muted); font-size: 12.5px; max-width: 36ch; }
+.appdemo__previewdl {
+  display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.35rem;
+  padding: 0.45rem 0.9rem; border-radius: 8px; border: 1px solid var(--app-border);
+  background: var(--app-surface); color: var(--app-fg); font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.appdemo__previewdl:hover { background: var(--app-surface-2); }
+.appdemo__previewdl svg { width: 14px; height: 14px; }
+
+/* AI thread + chips as buttons */
+.appdemo__aimain { justify-content: flex-start; }
+.appdemo__aimain > [data-ai-intro] { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; width: 100%; }
+.appdemo__aichips button {
+  padding: 0.42rem 0.75rem; border: 1px solid var(--app-border); border-radius: 9px;
+  background: var(--app-surface); color: var(--app-fg); font-size: 12.5px; font-weight: 500;
+  cursor: pointer; white-space: nowrap; font-family: inherit;
+}
+.appdemo__aichips button:hover { background: var(--app-surface-2); }
+button.appdemo__ainew { cursor: pointer; font-family: inherit; }
+.appdemo__aithread { display: flex; flex-direction: column; gap: 0.55rem; width: 100%; max-width: 640px; margin-inline: auto; }
+.appdemo__aimsg { max-width: 88%; padding: 0.5rem 0.75rem; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.appdemo__aimsg--user {
+  align-self: flex-end; background: var(--app-own-bg); color: var(--app-own-fg);
+  border-radius: 16px 16px 6px 16px;
+}
+.appdemo__aimsg--bot {
+  align-self: flex-start; background: var(--app-surface); color: var(--app-fg);
+  border: 1px solid var(--app-border); border-radius: 16px 16px 16px 6px;
+}
+.appdemo__aimsg strong { font-weight: 600; }
+
+/* Ask Gati AI — real conversation (default view, not a placeholder card):
+   thread fills the pane and scrolls internally, composer pinned below. */
+.appdemo__aihead { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+.appdemo__ainew--head { margin-top: 0; flex: none; }
+.appdemo__aimain { align-items: stretch; padding: 0.7rem 0.9rem; }
+.appdemo__aimsg--bot { max-width: 94%; }
+.appdemo__ainame { font-size: 11.5px; font-weight: 600; color: var(--app-muted); margin-bottom: 0.3rem; }
+.appdemo__aimsg p { margin: 0 0 0.35rem; }
+.appdemo__aimsg p:last-child { margin-bottom: 0; }
+.appdemo__aihead2 { font-weight: 600; font-size: 12.5px; margin: 0.6rem 0 0.15rem; }
+.appdemo__aimsg ul, .appdemo__aimsg ol { margin: 0 0 0.4rem; padding-left: 1.05rem; }
+.appdemo__aimsg ul { list-style: disc; }
+.appdemo__aimsg ol { list-style: decimal; }
+.appdemo__aimsg li { margin: 0.14rem 0; }
+.appdemo__aimsg li::marker { color: var(--app-muted); }
+.appdemo__aikey {
+  font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+  color: var(--app-muted); white-space: nowrap;
+}
+/* Approval action card (proposed by Gati AI, decided by the visitor) */
+.appdemo__approve {
+  align-self: flex-start; width: 100%; max-width: 94%;
+  border: 1px solid var(--app-border); border-radius: 12px;
+  background: var(--app-surface); padding: 0.65rem 0.8rem;
+  display: grid; gap: 0.35rem;
+}
+.appdemo__approve-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+.appdemo__approve-label {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--app-muted);
+}
+.appdemo__approve-label svg { width: 13px; height: 13px; flex: none; }
+.appdemo__approve-pill {
+  flex: none; font-size: 10.5px; font-weight: 600; padding: 0.12rem 0.5rem; border-radius: 999px;
+  background: var(--app-surface-2); color: var(--app-muted); white-space: nowrap;
+}
+.appdemo__approve.is-approved { border-color: color-mix(in srgb, var(--app-success) 55%, var(--app-border)); }
+.appdemo__approve.is-approved .appdemo__approve-pill { color: var(--app-success); }
+.appdemo__approve.is-declined { opacity: 0.75; }
+.appdemo__approve-title { font-size: 13.5px; font-weight: 600; color: var(--app-fg); line-height: 1.3; }
+.appdemo__approve-detail { font-size: 12.5px; color: var(--app-muted); line-height: 1.45; }
+.appdemo__approve-actions { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-top: 0.15rem; }
+.appdemo__approve-yes {
+  padding: 0.42rem 0.95rem; border: 0; border-radius: 8px; cursor: pointer;
+  background: var(--app-own-bg); color: var(--app-own-fg); font-size: 12.5px; font-weight: 600; font-family: inherit;
+}
+.appdemo__approve-yes:hover { opacity: 0.88; }
+.appdemo__approve-no {
+  padding: 0.42rem 0.85rem; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--app-border); background: transparent; color: var(--app-fg);
+  font-size: 12.5px; font-weight: 500; font-family: inherit;
+}
+.appdemo__approve-no:hover { background: var(--app-surface-2); }
+.appdemo__approve-done {
+  display: flex; align-items: flex-start; gap: 0.4rem; margin-top: 0.15rem;
+  font-size: 12.5px; line-height: 1.45; color: var(--app-fg);
+}
+.appdemo__approve-done svg { width: 14px; height: 14px; flex: none; margin-top: 0.12rem; color: var(--app-success); }
+.appdemo__approve-done--muted { color: var(--app-muted); }
+.appdemo__approve-done--muted svg { color: var(--app-muted); }
+/* Suggested prompts strip (fixed between thread and composer) */
+.appdemo__aisuggests {
+  display: flex; gap: 0.4rem; flex: none; overflow-x: auto; scrollbar-width: none;
+  padding: 0.4rem 0.9rem 0.1rem;
+}
+.appdemo__aisuggests::-webkit-scrollbar { display: none; }
+.appdemo__aisuggests button {
+  flex: none; padding: 0.36rem 0.7rem; border: 1px solid var(--app-border); border-radius: 999px;
+  background: var(--app-surface); color: var(--app-fg); font-size: 12px; font-weight: 500;
+  cursor: pointer; white-space: nowrap; font-family: inherit;
+}
+.appdemo__aisuggests button:hover { background: var(--app-surface-2); }
+@media (max-width: 560px) {
+  .appdemo__ainew--head span { display: none; }
+  .appdemo__aimain { padding: 0.6rem 0.65rem; }
+  .appdemo__aisuggests { padding-inline: 0.65rem; }
+}
+
+/* An open toolbar menu must paint above later toolbar rows (wrapped
+   toolbars put following rows after the menu's wrapper in the DOM). */
+.appdemo__menuwrap:has(> .appdemo__menu:not([hidden])) { z-index: 50; }
+
+/* Responsive scaling: desktop 520px pane steps down at tablet widths, the
+   Projects toolbar wraps (instead of collapsing the search field or clipping
+   dropdowns), editor toolbars wrap, and touch targets grow on small screens.
+   The in-flow switcher pill stays single-row: it caps at the frame width
+   and scrolls horizontally whenever the segments don't fit. */
+@media (max-width: 1024px) {
+  .stage--appdemo .appdemo__pane { height: 488px; }
+  .appdemo__switch { gap: 0.3rem; }
+  .appdemo__tab, .appdemo__soon { padding: 0.34rem 0.55rem; gap: 0.32rem; }
+  .appdemo__soon em { padding: 0.06rem 0.32rem; }
+}
+@media (max-width: 900px) {
+  .stage--appdemo .appdemo__pane { height: 472px; }
+  .appdemo__toolbar { flex-wrap: wrap; row-gap: 0.4rem; overflow: visible; }
+  .appdemo__toolbar .appdemo__filter { flex: 1 1 170px; }
+  .appdemo__toolbar > .appdemo__menuwrap--end { margin-left: 0; }
+}
+@media (max-width: 768px) {
+  .stage--appdemo .appdemo__pane { height: 456px; }
+  .appdemo__edtools { flex-wrap: wrap; row-gap: 0.3rem; overflow: visible; }
+  /* Touch targets (bar segments stay >=36px tall, tabs + Soon alike) */
+  .appdemo__tab, .appdemo__soon { padding: 0.45rem 0.7rem; min-height: 36px; }
+  .appdemo__tool { padding: 0.48rem 0.65rem; }
+  .appdemo__viewtoggle button { padding: 0.45rem 0.7rem; }
+  .appdemo__subbar button { padding: 0.35rem 0.2rem; }
+  button.appdemo__comp-ic { padding: 0.4rem; }
+  .appdemo__mic, .appdemo__sendbtn, .appdemo__send { width: 38px; height: 38px; }
+  .appdemo__checkbtn, button.appdemo__fstar, button.appdemo__fdots { padding: 0.45rem; }
+  button.appdemo__fdl { padding: 0.45rem 0.5rem; }
+  .appdemo__groupchev, .appdemo__rowchev-btn { width: 24px; height: 24px; }
+  .appdemo__pinchev, .appdemo__pinclose { width: 30px; height: 30px; }
+  .appdemo__approve-yes, .appdemo__approve-no { padding: 0.55rem 1rem; }
+}
+@media (max-width: 640px) {
+  .stage--appdemo .appdemo__pane { height: 448px; }
+  /* Toolbar wraps (overrides the earlier scroll treatment) so dropdown
+     menus are never clipped by a scroll container. */
+  .appdemo__toolbar { flex-wrap: wrap; row-gap: 0.4rem; overflow: visible; }
+  .appdemo__toolbar .appdemo__filter { flex: 1 1 170px; }
+  /* Menus open rightwards from their button on narrow screens so they
+     never spill past the pane's left edge. */
+  .appdemo__menu--right { left: 0; right: auto; }
+}
+@media (max-width: 480px) {
+  .stage--appdemo .appdemo__pane { height: 436px; }
+}
+@media (pointer: coarse) and (min-width: 769px) {
+  .appdemo__tab, .appdemo__soon { padding-block: 0.45rem; min-height: 36px; }
+  .appdemo__tool { padding-block: 0.45rem; }
+}
+
+/* Toast (inside the demo frame) */
+.appdemo__toast {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 60;
+  max-width: calc(100% - 2rem); padding: 0.5rem 0.9rem; border-radius: 999px;
+  border: 1px solid var(--app-border); background: var(--app-fg); color: var(--app-bg);
+  font-size: 12.5px; font-weight: 500; box-shadow: var(--app-menu-shadow);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  animation: appdemoToastIn 0.18s var(--ease) both;
+}
+@keyframes appdemoToastIn { from { opacity: 0; transform: translateX(-50%) translateY(6px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .appdemo__toast { animation: none; }
+  .appdemo__groupchev svg, .appdemo__rowchev-btn svg, .appdemo__pinchev svg { transition: none; }
+}
+
+/* Mobile: toolbar wraps instead of hiding/scrolling controls — a scroll
+   container would clip the dropdown menus, so overflow stays visible. */
+@media (max-width: 640px) {
+  .appdemo__toolbar { overflow: visible; }
+  .appdemo__tool--hide { display: inline-flex; }
+  .appdemo__filter { flex: 1 1 170px; }
+  .appdemo__menu { min-width: 162px; }
+  .appdemo__board { padding-inline: 0.65rem; }
+  .appdemo__lane { flex-basis: 176px; }
+  .appdemo__sheet { min-width: 460px; }
+  .appdemo__aichips button { white-space: normal; text-align: center; }
+}
+@media (max-width: 460px) {
+  .appdemo__fdl { font-size: 12.5px; }
+  .appdemo__checkbtn { display: inline-flex; }
+  .appdemo__sheetnote { display: none; }
 }
 
 /* ---------- AI Integrations Strip ---------- */
@@ -1477,6 +2744,10 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   border-color: var(--primary);
 }
 
+@keyframes panelFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 .tab-panel { display: none; }
 .tab-panel.is-active {
   display: block;
@@ -1518,6 +2789,155 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   font-size: 0.95rem;
   line-height: 1.6;
   color: var(--ink-2);
+}
+
+/* ---------- Section 04 · Cross-module AI panel ----------
+   One bordered panel on the tinted section: the areas Ask Gati can
+   search sit in the head, the sample questions and their sourced
+   answers sit in the body, so "six areas feeding one answer" reads
+   at a glance. Existing tokens only — surface on the tint, rule
+   borders, no new colour, gradient or shadow hue. */
+.agent-panel {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.agent-panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface-2);
+}
+.agent-panel__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.agent-panel__sub {
+  margin-top: 0.3rem;
+  max-width: 44ch;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+/* Suite areas as quiet chips — links to each product page, kept on
+   their own line under the heading on narrow screens. */
+.agent__areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  max-width: 27rem;
+}
+.section .agent-panel .agent__areas a {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.16s var(--ease), color 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+.section .agent-panel .agent__areas a:hover {
+  border-color: var(--rule-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.agent-panel__body { padding: 1.15rem 1.25rem 1.25rem; }
+.agent-panel__tabs-label {
+  margin-bottom: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+/* Sample questions read as questions (pills), scoped to this panel
+   so the shared .tab-btn used elsewhere is untouched. */
+.agent-panel .tab-btn {
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+}
+.agent-answer {
+  max-width: 72ch;
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+.agent-answer strong { font-weight: 600; }
+.agent__citations-label {
+  margin-top: 1.15rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.agent__citations { margin-top: 0.45rem; border-top: 1px solid var(--rule); }
+.agent__citation {
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.agent__citation-tag {
+  justify-self: start;
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.agent__citation-text strong { color: var(--ink); font-weight: 600; }
+.agent__citation-link {
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.agent-panel__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.agent-panel__foot p { max-width: 62ch; }
+@media (max-width: 640px) {
+  .agent-panel__head { padding: 1rem; }
+  .agent-panel__body { padding: 1rem; }
+  /* Tag + Open link share the first row; the source text wraps
+     underneath instead of squeezing into a narrow middle column. */
+  .agent__citation { grid-template-columns: minmax(0, 1fr) auto; }
+  .agent__citation-tag { grid-column: 1; grid-row: 1; }
+  .agent__citation-link { grid-column: 2; grid-row: 1; }
+  .agent__citation-text { grid-column: 1 / -1; grid-row: 2; }
 }
 
 /* ---------- Dark Release Band & Countdown ---------- */
@@ -1653,6 +3073,161 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   line-height: 1.58;
 }
 
+/* Use Cases (homepage #use-cases) — bullet lists in place of card paragraphs.
+   En-dash markers in the muted ink, text hanging aligned after the marker.
+   Cards pin their Explore link to the foot so rows stay even. */
+#use-cases .spec-card {
+  display: flex;
+  flex-direction: column;
+}
+.spec-card__list {
+  margin-top: 0.55rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  line-height: 1.58;
+}
+.spec-card__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+.spec-card__list li::before {
+  content: "–";
+  flex: none;
+  color: var(--ink-3);
+}
+#use-cases .spec-card > p:last-child {
+  margin-top: auto;
+  padding-top: 0.9rem;
+}
+
+/* Pricing — plan cards (reusing .spec-card) */
+.plan-card { display: flex; flex-direction: column; }
+.plan-price {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.5rem;
+}
+.plan-price__amount {
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+}
+.plan-price__per { font-size: 0.85rem; color: var(--ink); }
+.plan-list strong { font-weight: 600; }
+.plan-strip {
+  color: var(--ink);
+  align-items: center;
+  gap: 0.9rem 1.5rem;
+  padding: 1.05rem 1.25rem;
+}
+.plan-strip strong { font-weight: 600; }
+.plan-strip__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem 0.6rem;
+  flex: 1 1 26rem;
+  min-width: 0;
+}
+.plan-strip__label {
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.plan-strip__price {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.plan-strip__per {
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.plan-strip__specs { color: var(--ink); min-width: 0; }
+.plan-strip .btn { flex: none; }
+.plan-list {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.plan-list li { display: flex; align-items: flex-start; gap: 0.55rem; }
+.plan-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  margin-top: 0.18em;
+  color: var(--ink);
+}
+.plan-strip .plan-icon { margin: 0; align-self: center; }
+.plan-actions { margin-top: auto; padding-top: 1.35rem; }
+.plan-toggle { display: flex; gap: 0.45rem; margin-bottom: 1.25rem; }
+.plan-toggle__btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+}
+
+/* Pricing — savings calculator (reusing .tab-btn pressed state) */
+.calculator { display: grid; gap: 1.5rem; }
+@media (min-width: 900px) {
+  .calculator { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+}
+.calc-group:first-child .calc-options { margin-top: 0; }
+.calc-group + .calc-group { margin-top: 1.35rem; }
+.calc-tool { display: inline-flex; align-items: center; gap: 0.5rem; }
+.calc-tool__logo { width: 1rem; height: 1rem; flex: none; }
+.calc-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.calc-options { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.65rem; }
+.calc-tool[aria-pressed="true"],
+.calc-size[aria-pressed="true"],
+.calc-period[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+}
+.calc-note { margin-top: 0.65rem; font-size: 0.85rem; color: var(--ink-2); line-height: 1.55; }
+.calc-results {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  padding: 1.1rem 1.25rem;
+  display: grid;
+  gap: 1rem;
+}
+.calc-result__value {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.calc-result__per { font-size: 0.85rem; color: var(--ink-2); }
+
 /* About — builder entry (photo + name + links, reusing .spec-card) */
 .builder {
   display: flex;
@@ -1775,6 +3350,18 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   background: var(--surface-2);
 }
 .compare-table tr:last-child td { border-bottom: 0; }
+
+/* Gati vs. separate tools — narrow, centered verdict columns */
+.vs-table th:nth-child(2),
+.vs-table th:nth-child(3),
+.vs-table td:nth-child(2),
+.vs-table td:nth-child(3) {
+  width: 16%;
+  text-align: center;
+}
+.vs-mark { font-size: 1.05rem; font-weight: 600; line-height: 1; }
+.vs-mark--yes { color: var(--ink); }
+.vs-mark--no { color: var(--ink-3); }
 
 /* Accordions */
 .faq { display: grid; gap: 0.6rem; max-width: 72ch; }
@@ -1957,14 +3544,12 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
 .hero .pill,
 .hero__mark,
 .hero__title,
-.hero__modules,
 .hero__ctas,
 .stage {
   animation: rise 0.38s var(--ease) both;
 }
 .hero__mark    { animation-delay: 0.04s; }
 .hero__title   { animation-delay: 0.08s; }
-.hero__modules { animation-delay: 0.12s; }
 .hero__ctas    { animation-delay: 0.16s; }
 .stage         { animation-delay: 0.2s; }
 

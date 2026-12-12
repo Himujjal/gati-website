@@ -1,0 +1,27 @@
+# Gati Email — Unified inbox & shared team email | Ghost & Steel
+
+> Gati Email is a sequenced later module in the Gati suite, coming with the suite release on January 1, 2027 — not shipped today. It is a conversation-based IMAP/SMTP email client with shared team inboxes, collision detection, templates, and two-way Gmail/Microsoft 365 sync that feeds directly into Gati CRM, putting external mail in the same place as internal work.
+
+Canonical URL: https://usegati.com/products/email/
+
+## On this page
+
+- Framing: Module 05 · Unified Inbox — "External mail in the same place as internal work." Email builds on Chat, Tasks, and Files, establishing the mailbox & thread foundation for CRM.
+- Intended direction: keep the inbox the team already uses; from a CRM deal or a project task, open the exact same email thread rather than a copy.
+- Collision Detection: shared team inboxes for team aliases such as sales@ or support@ show who is viewing or replying, so two teammates never answer twice.
+- Gmail, M365 & IMAP/SMTP: connect existing mailboxes with two-way sync, clean conversation threading, snooze, and send-later.
+- Templates & Sequences: reusable templates, open/click tracking, and reply detection form the foundation CRM sequences build on.
+- Status: presented on the page as a sequenced later module (preview tab marked "Soon") coming with the January 1, 2027 suite release.
+
+## Related
+
+- [Chat](https://usegati.com/products/chat/)
+- [Projects & Tasks](https://usegati.com/products/tasks/)
+- [Files, Docs, Sheets & Slides](https://usegati.com/products/files/)
+- [Calendar](https://usegati.com/products/calendar/)
+- [CRM](https://usegati.com/products/crm/)
+- [Ask Gati AI](https://usegati.com/products/agent/)
+- [Products overview](https://usegati.com/products/)
+- [Home](https://usegati.com/)
+
+Full site index: https://usegati.com/llms.txt

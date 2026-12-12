@@ -1,0 +1,27 @@
+# Gati Calendar — Suite scheduling & booking links | Ghost & Steel
+
+> Gati Calendar is a sequenced later module in the Gati suite, coming with the suite release on January 1, 2027 — not shipped today. It is suite-level scheduling that brings availability, booking links, and two-way Google/Microsoft Calendar sync directly beside tasks and CRM records, as the suite-wide source of events and availability rather than a parallel calendar inside Tasks or CRM.
+
+Canonical URL: https://usegati.com/products/calendar/
+
+## On this page
+
+- Framing: Module 04 · Suite scheduling — "Meetings beside the work they move." Calendar builds on Chat, Tasks, Files, and Email, establishing events & availability for CRM.
+- Intended direction: built to connect schedules with tasks and customers, rather than maintaining a separate calendar inside CRM or Tasks.
+- Public Booking Links: share personal or round-robin team booking pages without needing a separate scheduling subscription.
+- Two-Way External Sync: keep existing Google and Microsoft calendars in two-way sync, so teams can adopt Gati without dropping outside invites.
+- Auto Agendas & CRM: pull agendas from Tasks and Docs, and turn synced external meetings into CRM meeting records.
+- Status: presented on the page as an intended, sequenced later module (preview tab marked "Soon") coming with the January 1, 2027 suite release.
+
+## Related
+
+- [Chat](https://usegati.com/products/chat/)
+- [Projects & Tasks](https://usegati.com/products/tasks/)
+- [Files, Docs, Sheets & Slides](https://usegati.com/products/files/)
+- [Email](https://usegati.com/products/email/)
+- [CRM](https://usegati.com/products/crm/)
+- [Ask Gati AI](https://usegati.com/products/agent/)
+- [Products overview](https://usegati.com/products/)
+- [Home](https://usegati.com/)
+
+Full site index: https://usegati.com/llms.txt

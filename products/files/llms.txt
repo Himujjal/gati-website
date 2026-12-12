@@ -1,0 +1,23 @@
+# Gati Files, Docs, Sheets & Slides — Drive & Container Contract | Ghost & Steel
+
+> Gati Files organizes everything around three nouns — Space, Folder, File: one tree, one permission system, one trash, and one search governing uploaded media and native Docs, Sheets, and Slides under a single access ceiling.
+
+Canonical: https://usegati.com/products/files/
+
+## On this page
+
+- Space Boundary (access ceiling): a space owns its membership (viewer | commenter | editor); an item inside can be restricted narrower, never shared wider.
+- Container Contract (Docs, Sheets & Slides in one tree): Files owns entry ID, parent folder, grants, links, and trash; the editor owns content and evicts live sessions on revocation. Native editors live inside Files instead of inventing their own share dialog or trash can.
+- Workspace Ownership: shared workspace spaces survive employee departures with zero orphaned files, while My Files remains private.
+- Resumable Multipart Uploads: a device-local upload queue with resumable multipart chunks up to 2 GiB per file.
+- Versions & Link Expiry: keep up to 100 versions or 30 days of history, plus external viewer/commenter links with optional passwords and expiry dates.
+- One 30-Day Bin: deleted docs, uploads, and folders land in the same workspace recycle bin as Projects and CRM.
+
+## Related
+
+- [Home](https://usegati.com/) · [Products overview](https://usegati.com/products/)
+- [Chat](https://usegati.com/products/chat/) · [Projects & Tasks](https://usegati.com/products/tasks/)
+- [Calendar](https://usegati.com/products/calendar/) · [Email](https://usegati.com/products/email/)
+- [CRM](https://usegati.com/products/crm/) · [Ask Gati AI](https://usegati.com/products/agent/)
+
+Full site index: https://usegati.com/llms.txt
