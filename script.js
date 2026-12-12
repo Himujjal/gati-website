@@ -19,13 +19,37 @@
     themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
   }
   syncThemeBtn();
+  var userPickedTheme = false;
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
+      userPickedTheme = true;
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("gati-theme", next); } catch (e) {}
       syncThemeBtn();
     });
+  }
+  /* Follow OS light/dark changes live — but only until the visitor picks a
+     theme. The inline bootstrap already seeded data-theme from the OS when
+     no gati-theme is saved; a saved preference (or a toggle click this
+     session, in case storage is unavailable) always wins and is never
+     overridden here. Manual choices still persist via the toggle above. */
+  function savedTheme() {
+    try {
+      var saved = localStorage.getItem("gati-theme");
+      return saved === "light" || saved === "dark" ? saved : null;
+    } catch (e) { return null; }
+  }
+  var colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  function onColorSchemeChange(event) {
+    if (userPickedTheme || savedTheme()) return;
+    root.setAttribute("data-theme", event.matches ? "dark" : "light");
+    syncThemeBtn();
+  }
+  if (typeof colorSchemeQuery.addEventListener === "function") {
+    colorSchemeQuery.addEventListener("change", onColorSchemeChange);
+  } else if (typeof colorSchemeQuery.addListener === "function") {
+    colorSchemeQuery.addListener(onColorSchemeChange); /* Older Safari */
   }
 
   /* ---------- 2. Dropdown & Mobile Navigation ---------- */

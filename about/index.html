@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://usegati.com/about/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('gati-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('gati-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -124,12 +124,12 @@
         <article class="spec-card" data-reveal>
           <span class="spec-card__kicker">Client &amp; Libraries</span>
           <h3>Expo + Flux Sync Engine</h3>
-          <p>Built on Expo (iOS, Android, and web via <span class="mono">react-native-web</span>), powered by modular internal packages: <span class="mono">@flux</span> (local mirror, outbox, tail socket), <span class="mono">@ui</span>, and <span class="mono">@samanya/flux-transfer</span> for background native media transfers.</p>
+          <p class="m-hide">Built on Expo (iOS, Android, and web via <span class="mono">react-native-web</span>), powered by modular internal packages: <span class="mono">@flux</span> (local mirror, outbox, tail socket), <span class="mono">@ui</span>, and <span class="mono">@samanya/flux-transfer</span> for background native media transfers.</p>
         </article>
         <article class="spec-card" data-reveal>
           <span class="spec-card__kicker">Server &amp; Storage</span>
           <h3>Elysia + Portable SQL</h3>
-          <p>The API server runs on Elysia over a portable <span class="mono">@server/db</span> SQL layer supporting both embedded zero-Docker SQLite for instant local runs and PostgreSQL for distributed production deployments.</p>
+          <p class="m-hide">The API server runs on Elysia over a portable <span class="mono">@server/db</span> SQL layer supporting both embedded zero-Docker SQLite for instant local runs and PostgreSQL for distributed production deployments.</p>
         </article>
       </div>
     </div>

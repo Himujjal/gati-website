@@ -10,7 +10,7 @@
   --surface-3:      #e2ddd5;
   --ink:            #111111;
   --ink-2:          #626260;
-  --ink-3:          #767470;
+  --ink-3:          #6b6863;
   --rule:           #d3cec6;
   --rule-strong:    #b8b2a8;
 
@@ -62,7 +62,7 @@
     --surface-3:      #33312e;
     --ink:            #f0ece6;
     --ink-2:          #9c9a95;
-    --ink-3:          #83807b;
+    --ink-3:          #8a877f;
     --rule:           #33312e;
     --rule-strong:    #4a4742;
 
@@ -101,7 +101,7 @@
   --surface-3:      #33312e;
   --ink:            #f0ece6;
   --ink-2:          #9c9a95;
-  --ink-3:          #83807b;
+  --ink-3:          #8a877f;
   --rule:           #33312e;
   --rule-strong:    #4a4742;
 
@@ -434,14 +434,14 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
 :root[data-theme="light"] .masthead {
   --nav-bg: var(--bg);
   --nav-fg: #171410;
-  --nav-fg-3: #6f6a61;
+  --nav-fg-3: #66615a;
   --nav-line: color-mix(in srgb, #171410 20%, transparent);
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .masthead {
     --nav-bg: var(--bg);
     --nav-fg: #171410;
-    --nav-fg-3: #6f6a61;
+    --nav-fg-3: #66615a;
     --nav-line: color-mix(in srgb, #171410 20%, transparent);
   }
 }
@@ -1092,14 +1092,14 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   --app-border: #d3cec6;
   --app-fg: #111111;
   --app-muted: #626260;
-  --app-faint: #767470;
+  --app-faint: #6b6863;
   --app-warning: #b45309;
   --app-danger: #dc2626;
   --app-success: #0f6b33;
-  --app-high: #d97706;
-  --app-ring: #8f8d89;
+  --app-high: #c26e05;
+  --app-ring: #85827c;
   --app-avatar-border: #d3cec6;
-  --app-check-border: #a8a29a;
+  --app-check-border: #85827c;
   --app-own-bg: #141210;
   --app-own-fg: #f5f1ec;
   --app-own-time: #a8a29a;
@@ -1127,14 +1127,14 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
     --app-border: #33312e;
     --app-fg: #f0ece6;
     --app-muted: #9c9a95;
-    --app-faint: #83807b;
+    --app-faint: #8a877f;
     --app-warning: #fbbf24;
     --app-danger: #f55a4e;
     --app-success: #3fbf5a;
     --app-high: #f5a623;
     --app-ring: #8f8d89;
     --app-avatar-border: #3a3835;
-    --app-check-border: #55524e;
+    --app-check-border: #7a766e;
     --app-own-bg: #f5f1ec;
     --app-own-fg: #141210;
     --app-own-time: #8a857c;
@@ -1154,14 +1154,14 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   --app-border: #33312e;
   --app-fg: #f0ece6;
   --app-muted: #9c9a95;
-  --app-faint: #83807b;
+  --app-faint: #8a877f;
   --app-warning: #fbbf24;
   --app-danger: #f55a4e;
   --app-success: #3fbf5a;
   --app-high: #f5a623;
   --app-ring: #8f8d89;
   --app-avatar-border: #3a3835;
-  --app-check-border: #55524e;
+  --app-check-border: #7a766e;
   --app-own-bg: #f5f1ec;
   --app-own-fg: #141210;
   --app-own-time: #8a857c;
@@ -1330,7 +1330,7 @@ span.appdemo__rowchev { width: 13px; }
 .appdemo__key {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: color-mix(in srgb, var(--app-muted) 82%, transparent);
+  color: var(--app-muted);
   flex: none;
 }
 .appdemo__name {
@@ -2470,7 +2470,7 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--ink-2) 72%, var(--bg));
+  color: var(--ink-2);
   margin-bottom: 0.65rem;
 }
 .integrations__list {
@@ -2482,7 +2482,7 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: color-mix(in srgb, var(--ink) 58%, var(--bg));
+  color: color-mix(in srgb, var(--ink) 68%, var(--bg));
 }
 @media (min-width: 700px) {
   .integrations__list { font-size: 1.06rem; }
@@ -2500,7 +2500,7 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
 .integrations__list .integrations__client {
   font-weight: 500;
   font-style: italic;
-  color: color-mix(in srgb, var(--ink) 42%, var(--bg));
+  color: color-mix(in srgb, var(--ink) 62%, var(--bg));
 }
 
 /* ---------- Sections ---------- */
@@ -3533,6 +3533,49 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-2);
+}
+
+/* ---------- Mobile text density (≤640px) ----------
+   Phones get the short version of every page: headings, product and plan
+   names, prices, CTAs and the primary blurbs (hero ledes, first feature
+   cards) stay; section intros, band/footnote copy and feature descriptions
+   past the third card hide until tablet widths. The .m-hide utility marks
+   the few long paragraphs no shared selector can reach (About architecture).
+   Everything here lives inside this one query — desktop is untouched. */
+@media (max-width: 640px) {
+  .m-hide,
+  .section__intro,
+  .breadcrumbs,
+  .band__copy,
+  .honesty-note:not(.plan-strip),
+  .calc-note,
+  .footer__copy,
+  .footer__col p.muted,
+  .arch-diagram,
+  .agent-panel__sub,
+  .agent__citations-label,
+  .agent__citations,
+  .agent-panel__foot p,
+  .agent__closing { display: none; }
+
+  /* Long grids keep their first items' copy; later cards keep kicker +
+     title (and their CTA link) only. The #use-cases exception restores the
+     Explore-link paragraph, which the generic card rule would also match. */
+  .spec-grid > .spec-card:nth-child(n+4) > p,
+  .keys-grid > .key-card:nth-child(n+2) p,
+  .bento > .card:nth-child(n+4) .card__desc,
+  .spec-card__list li:nth-child(n+2),
+  .compare-table tbody tr:nth-child(n+4) { display: none; }
+  #use-cases .spec-card > p { display: block; }
+
+  /* Tighter stacking rhythm once the intros are gone. */
+  .section { padding-block: 2.5rem; }
+  .band { padding-block: 2.5rem; }
+  .subhero { padding-block: 1.75rem 2rem; }
+  .footer { padding-block: 2.25rem 1.5rem; }
+  .section__head { margin-bottom: 1.4rem; }
+  .compare-table { font-size: 0.85rem; }
+  .compare-table th, .compare-table td { padding: 0.65rem 0.75rem; }
 }
 
 /* ---------- Motion & Reveal ---------- */

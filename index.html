@@ -18,7 +18,7 @@
 <meta property="og:description" content="Chat, Tasks, Files, Calendar, Email, Customers, and one BYOK AI agent on one offline-first database. A Ghost &amp; Steel product releasing open source on January 1, 2027.">
 <meta property="og:image" content="https://usegati.com/gati-mark-light.png">
 <meta property="og:url" content="https://usegati.com/">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('gati-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('gati-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
