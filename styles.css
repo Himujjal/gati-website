@@ -36,7 +36,7 @@
   --btn-bg:         #111111;
   --btn-bg-hover:   #262523;
   --btn-fg:         #ffffff;
-  --glass:          rgba(245, 241, 236, 0.9);
+  --glass:          rgba(245, 241, 236, 0.7);
   --shadow-sm:      0 1px 2px rgba(17, 17, 17, 0.04);
   --shadow-lg:      0 6px 20px rgba(17, 17, 17, 0.06);
 
@@ -88,7 +88,7 @@
     --btn-bg:         #f0ece6;
     --btn-bg-hover:   #dfdad2;
     --btn-fg:         #111111;
-    --glass:          rgba(18, 17, 16, 0.9);
+    --glass:          rgba(18, 17, 16, 0.75);
     --shadow-sm:      0 1px 2px rgba(0, 0, 0, 0.2);
     --shadow-lg:      0 8px 24px rgba(0, 0, 0, 0.35);
   }
@@ -127,7 +127,7 @@
   --btn-bg:         #f0ece6;
   --btn-bg-hover:   #dfdad2;
   --btn-fg:         #111111;
-  --glass:          rgba(18, 17, 16, 0.9);
+  --glass:          rgba(18, 17, 16, 0.75);
   --shadow-sm:      0 1px 2px rgba(0, 0, 0, 0.2);
   --shadow-lg:      0 8px 24px rgba(0, 0, 0, 0.35);
   color-scheme: dark;
@@ -293,40 +293,6 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   flex: none;
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.25;
-  white-space: nowrap;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  border: 1px solid var(--rule);
-}
-.status::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex: none;
-}
-.status--dev {
-  color: var(--success);
-  background: var(--success-soft);
-  border-color: var(--success-border);
-}
-.status--dev::before { background: var(--success); }
-
-.status--plan {
-  color: var(--ink-2);
-  background: var(--surface-2);
-  border-color: var(--rule);
-}
-.status--plan::before { background: var(--ink-3); }
-
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
@@ -433,17 +399,82 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
 }
 
 /* ---------- Masthead & Navigation ---------- */
+/* Masthead has two paint states, driven by CSS variables:
+   - default (past-hero / subpages): near-solid warm BLACK bar, cream text
+   - over-hero (home hero still under the bar): fully TRANSPARENT — no fill,
+     no border, no shadow; the hero/mesh shows straight through. Text ink
+     follows the THEME's hero: near-black ink on the light hero, cream ink
+     on the dark hero (script.js toggles .is-past-hero once the hero bottom
+     passes the bar; :has() applies the over-hero state pre-JS on the home
+     page so there is no paint flash. .is-over-hero / body.has-hero are the
+     no-:has() fallback hooks, toggled by the same scroll logic.) */
 .masthead {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: var(--glass);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--rule);
-  transition: box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+  /* Past-hero black bar (default) */
+  --nav-bg: color-mix(in srgb, #141210 92%, transparent);
+  --nav-fg: #f5f1ec;
+  --nav-fg-3: #b3aa9c;
+  --nav-line: color-mix(in srgb, #f5f1ec 16%, transparent);
+  background: var(--nav-bg);
+  color: var(--nav-fg);
+  backdrop-filter: blur(18px) saturate(1.05);
+  -webkit-backdrop-filter: blur(18px) saturate(1.05);
+  border-bottom: 1px solid var(--nav-line);
+  transition: background-color 0.25s var(--ease), border-color 0.25s var(--ease),
+              box-shadow 0.25s var(--ease), color 0.25s var(--ease);
 }
+/* Home only: tuck the hero up under the masthead (62px row + 1px border) so
+   the transparent bar sits directly on the hero gradient/mesh — seamless,
+   no seam where page bg would meet hero top. Hero top padding grows by the
+   same 63px (see .hero--centered), so hero content stays put. Applies in
+   both bar states, so crossing the boundary never shifts layout. */
+body:has(.hero--centered) .masthead,
+body.has-hero .masthead { margin-bottom: -63px; }
+/* Transparent over the hero (both themes): no fill, no border, no shadow */
+body:has(.hero--centered) .masthead:not(.is-past-hero),
+.masthead.is-over-hero:not(.is-past-hero) {
+  --nav-bg: transparent;
+  border-bottom-color: transparent;
+}
+body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
+.masthead.is-over-hero.is-scrolled:not(.is-past-hero) { box-shadow: none; }
+/* Shadow only past the hero — .is-scrolled never fights the bar state. */
 .masthead.is-scrolled { box-shadow: var(--shadow-sm); }
+
+/* Masthead brand mark: black bar always needs the cream mark
+   (.mark--dark file). Over the hero the mark follows the theme hero —
+   ink mark on the light hero, cream mark on the dark hero (the base rule
+   already gives cream, so only the light-theme over-hero state flips). */
+.masthead .mark--light { display: none; }
+.masthead .mark--dark { display: block; }
+:root[data-theme="light"] body:has(.hero--centered) .masthead:not(.is-past-hero) .mark--light,
+:root[data-theme="light"] .masthead.is-over-hero:not(.is-past-hero) .mark--light { display: block; }
+:root[data-theme="light"] body:has(.hero--centered) .masthead:not(.is-past-hero) .mark--dark,
+:root[data-theme="light"] .masthead.is-over-hero:not(.is-past-hero) .mark--dark { display: none; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) body:has(.hero--centered) .masthead:not(.is-past-hero) .mark--light,
+  :root:not([data-theme="dark"]) .masthead.is-over-hero:not(.is-past-hero) .mark--light { display: block; }
+  :root:not([data-theme="dark"]) body:has(.hero--centered) .masthead:not(.is-past-hero) .mark--dark,
+  :root:not([data-theme="dark"]) .masthead.is-over-hero:not(.is-past-hero) .mark--dark { display: none; }
+}
+/* Light-theme over-hero ink: near-black strong text on the cream hero.
+   (Dark-theme over-hero keeps the default cream ink above.) */
+:root[data-theme="light"] body:has(.hero--centered) .masthead:not(.is-past-hero),
+:root[data-theme="light"] .masthead.is-over-hero:not(.is-past-hero) {
+  --nav-fg: #171410;
+  --nav-fg-3: #6f6a61;
+  --nav-line: color-mix(in srgb, #171410 20%, transparent);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) body:has(.hero--centered) .masthead:not(.is-past-hero),
+  :root:not([data-theme="dark"]) .masthead.is-over-hero:not(.is-past-hero) {
+    --nav-fg: #171410;
+    --nav-fg-3: #6f6a61;
+    --nav-line: color-mix(in srgb, #171410 20%, transparent);
+  }
+}
 
 .masthead__inner {
   display: flex;
@@ -467,6 +498,7 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1;
+  transition: color 0.25s var(--ease);
 }
 .brand__sub {
   display: none;
@@ -475,9 +507,10 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--ink-2);
+  color: var(--nav-fg-3);
   padding-left: 0.55rem;
-  border-left: 1px solid var(--rule);
+  border-left: 1px solid var(--nav-line);
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
 }
 @media (min-width: 1080px) {
   .brand__sub { display: inline-block; }
@@ -502,17 +535,27 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   border-radius: var(--radius-sm);
   border: 0;
   background: transparent;
-  color: var(--ink-2);
+  color: var(--nav-fg);
   text-decoration: none;
   cursor: pointer;
-  transition: color 0.16s var(--ease), background-color 0.16s var(--ease);
+  transition: color 0.16s var(--ease);
 }
+/* Hover: underline only — no background box ever appears in the bar. */
 .nav__link:hover,
 .nav__trigger:hover,
-.nav__link[aria-current="page"],
 .nav__trigger[aria-expanded="true"] {
-  color: var(--ink);
-  background: var(--surface-2);
+  color: var(--nav-fg);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* Active page: weight + underline (not a colour wash) */
+.nav__link[aria-current="page"] {
+  color: var(--nav-fg);
+  background: transparent;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .nav__chev {
@@ -528,6 +571,9 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
 
 .nav-drop__menu {
   position: absolute;
+  /* Visual separation only — the invisible ::before bridge below spans
+     this gap (plus 2px of tolerance) so the pointer never crosses dead
+     space when moving from the trigger down into the panel. */
   top: calc(100% + 10px);
   left: 50%;
   transform: translateX(-50%) translateY(6px);
@@ -542,18 +588,44 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   pointer-events: none;
   transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), visibility 0.18s;
 }
-.nav-drop.is-open .nav-drop__menu {
+/* Invisible hover bridge: covers the 10px visual gap above the panel
+   (top:-12px / height:12px = 10px gap + 2px tolerance) across the full
+   panel width, so diagonal pointer travel trigger → panel stays inside
+   .nav-drop the whole way. Inert while the panel is closed
+   (pointer-events:none, like the panel itself); live only while open. */
+.nav-drop__menu::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  pointer-events: none;
+}
+.nav-drop.is-open .nav-drop__menu,
+:root:not(.dropdown-ready) .nav-drop:focus-within .nav-drop__menu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateX(-50%) translateY(0);
 }
+.nav-drop.is-open .nav-drop__menu::before,
+:root:not(.dropdown-ready) .nav-drop:focus-within .nav-drop__menu::before {
+  pointer-events: auto;
+}
 @media (hover: hover) {
-  .nav-drop:hover .nav-drop__menu {
+  /* CSS-only hover opening is the no-JS fallback. Once script.js takes
+     over (it adds .dropdown-ready to <html>), JS is the single source of
+     truth — pointerenter/leave with a close-intent delay — so hover,
+     click-to-close, Escape, and aria-expanded can never disagree. */
+  :root:not(.dropdown-ready) .nav-drop:hover .nav-drop__menu {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transform: translateX(-50%) translateY(0);
+  }
+  :root:not(.dropdown-ready) .nav-drop:hover .nav-drop__menu::before {
+    pointer-events: auto;
   }
 }
 
@@ -615,19 +687,57 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   .nav-actions .hide-sm { display: inline-flex; }
 }
 
+/* Nav actions are plain text/icons — no boxes, pills, or fills anywhere
+   in the bar. Hover is an ink shift / underline only. */
 .theme-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 34px;
   height: 34px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--rule);
-  background: var(--surface);
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  color: var(--nav-fg);
   cursor: pointer;
-  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+  transition: color 0.18s var(--ease), opacity 0.18s var(--ease);
 }
-.theme-btn:hover { border-color: var(--rule-strong); background: var(--surface-2); }
+.theme-btn:hover { background: transparent; opacity: 0.72; }
+
+.masthead .btn--quiet {
+  border: 0;
+  border-radius: 0;
+  color: var(--nav-fg);
+  background: transparent;
+}
+.masthead .btn--quiet:hover {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* "Jan 1" next to GitHub: plain muted text, no pill chrome */
+.masthead .badge-tag {
+  font-size: 0.82em;
+  font-weight: 500;
+  padding: 0;
+  margin-left: 0.15em;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--nav-fg-3);
+}
+.masthead .btn--primary {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--nav-fg);
+  font-weight: 600;
+}
+.masthead .btn--primary:hover {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .theme-btn svg { width: 16px; height: 16px; }
 .theme-btn .icon-sun { display: none; }
 .theme-btn .icon-moon { display: block; }
@@ -645,11 +755,14 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   justify-content: center;
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--rule);
-  background: var(--surface);
+  border-radius: 0;
+  border: 0;
+  background: transparent;
+  color: var(--nav-fg);
   cursor: pointer;
+  transition: color 0.18s var(--ease), opacity 0.18s var(--ease);
 }
+.burger:hover { opacity: 0.72; }
 @media (min-width: 860px) {
   .burger { display: none; }
 }
@@ -657,6 +770,8 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
 .mobile-drawer {
   display: none;
   border-top: 1px solid var(--rule);
+  /* Themed panel text, independent of bar state (surface flips with theme) */
+  color: var(--ink);
   background: var(--surface);
   padding: 1rem var(--gutter) 1.5rem;
 }
@@ -693,25 +808,165 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   padding-block: clamp(2.5rem, 6vw, 4.75rem) clamp(2.5rem, 5vw, 4rem);
   border-bottom: 1px solid var(--rule);
   overflow: hidden;
-}
-.hero__ambient {
-  display: none;
+  /* Tonal warm wash from the existing cream/ink tokens — flips with the
+     theme variables, no hue of its own. */
+  background: linear-gradient(
+    180deg,
+    var(--surface-2) 0%,
+    var(--bg) 58%,
+    color-mix(in srgb, var(--bg) 88%, var(--surface-2)) 100%
+  );
 }
 .hero > .wrap { position: relative; z-index: 1; }
 
-.hero__head {
-  display: grid;
-  gap: 1.75rem;
+/* Home hero head: centered and minimal (logo, headline, module list, CTAs).
+   Scoped to .hero--centered so .hero__lede/.hero__actions below keep serving
+   the subpage heroes and the home Teams teaser unchanged. */
+.hero--centered {
+  /* Top padding includes the 63px masthead row: on the home page the hero
+     tucks under the transparent masthead (negative margin there), so this
+     keeps hero content exactly where it sat below the bar. */
+  padding-block: calc(63px + clamp(2.75rem, 6vw, 4.75rem)) clamp(2.25rem, 4vw, 3.25rem);
+  /* Deeper tonal base than .hero so the mesh pools carry against it (and
+     the hero still reads if WebGL2 is unavailable). Existing tokens only:
+     surface-3 at the masthead easing to bg at the stage. */
+  background: linear-gradient(
+    180deg,
+    var(--surface-3) 0%,
+    var(--surface-2) 38%,
+    var(--bg) 78%,
+    color-mix(in srgb, var(--bg) 92%, var(--surface-3)) 100%
+  );
 }
-@media (min-width: 920px) {
-  .hero__head {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-    gap: 2.5rem 3.5rem;
-    align-items: end;
+/* Animated MeshGradient canvas (/hero-mesh.js, WebGL2): a soft ambient
+   flow travels across the whole hero at all times, and the pointer
+   locally disrupts it (shader-side, rAF-paced; static under
+   prefers-reduced-motion). Transparent until the first frame draws
+   (.is-live); if WebGL2 is unavailable it stays hidden and the CSS
+   gradient + dot layer below carry the hero on their own. */
+.hero__mesh {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+}
+.hero__mesh.is-live { opacity: 1; }
+/* Tonal halo + faint dot grid behind the stage (Tuff-style staging, rendered
+   only in warm neutrals from existing tokens). Fades in toward the lower
+   hero so it pools around the stage without touching the headline area.
+   Layers above the mesh canvas; .wrap (also z-index 1, later in the DOM)
+   stays above this. */
+.hero--centered::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 48% at 50% 82%, color-mix(in srgb, var(--surface) 60%, transparent) 0%, transparent 68%),
+    radial-gradient(circle, color-mix(in srgb, var(--ink) 11%, transparent) 1px, transparent 1.4px);
+  background-size: auto, 22px 22px;
+  background-position: center, center;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 42%, black 74%, black 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, transparent 42%, black 74%, black 100%);
+}
+.hero__center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.hero__release {
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+}
+.hero__mark { margin-top: clamp(1.25rem, 3vw, 1.75rem); }
+.hero__mark-img {
+  height: clamp(46px, 6vw, 64px);
+  width: auto;
+  margin-inline: auto;
+}
+.hero--centered .hero__title {
+  margin-top: clamp(1.25rem, 3vw, 1.75rem);
+  font-size: clamp(2.55rem, 6.2vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  max-width: 26ch;
+}
+/* Two-tone headline: first line full-strength ink, second line muted —
+   held in our warm ink tokens in both themes. */
+.hero__title-line { display: block; }
+.hero__title-line--muted {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.hero__modules {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.35rem 0.55rem;
+  margin-top: 1rem;
+  max-width: 44rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
+}
+.hero__mod { display: inline-flex; align-items: center; gap: 0.34rem; }
+/* Small module icons sit inside the text line box at text size, so they
+   add no height to the modules row. currentColor = the row's ink. */
+.hero__mod-icon {
+  width: 0.88em;
+  height: 0.88em;
+  flex: none;
+  color: inherit;
+}
+/* margin-left tops the flex gap back up to the original text-to-dot spacing */
+.hero__sep { margin-left: 0.18rem; color: var(--ink-3); font-weight: 400; }
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-top: clamp(1.4rem, 2.5vw, 1.75rem);
+}
+/* Fully pill-shaped hero buttons (scoped here — global .btn radius unchanged). */
+.hero__ctas .btn {
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+.hero--centered .btn--line {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+}
+/* Download's down-arrow nudges downward on hover (not the ↗ diagonal). */
+.hero--centered .btn--line:hover .btn__arrow {
+  transform: translateY(2px);
+}
+/* Stage as the hero centerpiece: close under the buttons, larger corner,
+   and a soft tonal shadow in warm ink — no colored glow. */
+.hero--centered .stage {
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg), 0 20px 44px -18px color-mix(in srgb, var(--ink) 20%, transparent);
+}
+@media (max-width: 480px) {
+  .hero__modules { gap: 0.3rem 0.45rem; font-size: 0.92rem; }
+  .hero__mod { gap: 0.32rem; }
+  .hero__sep { margin-left: 0.13rem; }
+  .hero__ctas {
+    flex-direction: column;
+    width: min(100%, 300px);
   }
+  .hero__ctas .btn { width: 100%; }
 }
-
-.hero__title { margin-top: 1.1rem; }
 
 .hero__lede {
   font-size: clamp(1rem, 1.25vw, 1.12rem);
@@ -725,18 +980,6 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   align-items: center;
   gap: 0.65rem;
   margin-top: 1.35rem;
-}
-.hero__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem 1.25rem;
-  margin-top: 1.25rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  color: var(--ink-2);
 }
 
 /* ---------- Hero Interactive Suite Stage ---------- */
@@ -937,36 +1180,60 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   color: var(--ink-2);
 }
 
-/* ---------- Marquee Spec Ribbon ---------- */
-.marquee {
+/* ---------- AI Integrations Strip ---------- */
+/* Quiet bridge between hero and suite: hairlines top/bottom (the -1px top
+   margin overlaps the hero's own bottom border so the seam stays a single
+   hairline), muted text wordmarks only — future customer logos land here. */
+.integrations {
+  background: var(--bg);
   border-bottom: 1px solid var(--rule);
-  background: var(--surface);
-  overflow: hidden;
-  padding-block: 0.78rem;
+  border-top: 1px solid var(--rule);
+  margin-top: -1px;
+  padding-block: clamp(1.9rem, 3.5vw, 2.35rem);
 }
-.marquee__track {
+.integrations__inner {
   display: flex;
-  width: max-content;
-  gap: 2.25rem;
-  animation: marquee 34s linear infinite;
-}
-.marquee:hover .marquee__track { animation-play-state: paused; }
-.marquee__item {
-  display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.65rem;
+  text-align: center;
+}
+.integrations__eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-2);
+  color: color-mix(in srgb, var(--ink-2) 72%, var(--bg));
+  margin-bottom: 0.65rem;
+}
+.integrations__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.35rem 0.8rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: color-mix(in srgb, var(--ink) 58%, var(--bg));
+}
+@media (min-width: 700px) {
+  .integrations__list { font-size: 1.06rem; }
+}
+.integrations__list li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.8rem;
   white-space: nowrap;
 }
-.marquee__sep { width: 4px; height: 4px; border-radius: 50%; background: var(--rule-strong); }
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+.integrations__sep {
+  font-weight: 400;
+  color: color-mix(in srgb, var(--ink) 35%, var(--bg));
+}
+.integrations__list .integrations__client {
+  font-weight: 500;
+  font-style: italic;
+  color: color-mix(in srgb, var(--ink) 42%, var(--bg));
 }
 
 /* ---------- Sections ---------- */
@@ -1024,9 +1291,24 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   overflow: hidden;
   transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
 }
-.card:hover {
+/* Subtle lift on hover/focus (specificity beats the [data-reveal] transform
+   so the reveal passes through transform:none without blocking the lift).
+   Same treatment on section 02 .pillar and section 03 .key-card (hover-only,
+   non-interactive cards). */
+.bento a.card,
+.pillars .pillar[data-reveal],
+.keys-grid .key-card[data-reveal] {
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease),
+              transform 0.2s var(--ease), box-shadow 0.2s var(--ease), opacity 0.38s var(--ease);
+}
+.bento a.card:hover,
+.bento a.card:focus-visible,
+.pillars .pillar[data-reveal]:hover,
+.keys-grid .key-card[data-reveal]:hover {
   border-color: var(--rule-strong);
   background: var(--surface);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -14px color-mix(in srgb, var(--ink) 26%, transparent);
 }
 
 .card__top {
@@ -1227,6 +1509,17 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
 }
 .key-card p { margin-top: 0.75rem; font-size: 0.93rem; color: var(--ink-2); }
 
+/* Quiet closing line at the end of section 03 */
+.agent__closing {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  margin-inline: auto;
+  max-width: 46ch;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
 /* ---------- Dark Release Band & Countdown ---------- */
 .band {
   background: var(--band-bg);
@@ -1236,65 +1529,36 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
 }
 .band__grid {
   display: grid;
+  grid-template-columns: minmax(0, 42rem);
   gap: 2rem;
   margin-top: 1.25rem;
-}
-@media (min-width: 900px) {
-  .band__grid {
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 3rem;
-    align-items: center;
-  }
 }
 .band .eyebrow { color: var(--band-muted); }
 .band__title { color: var(--band-fg); }
 .band__copy { color: var(--band-muted); margin-top: 1rem; max-width: 50ch; font-size: 1rem; line-height: 1.65; }
+.band__copy a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--band-muted);
+}
+.band__copy a:hover { color: var(--band-fg); }
 .band__actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.5rem; }
 
-.countdown {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.65rem;
+/* Ghost & Steel inline links (footer credits, subhero headings/eyebrows) */
+.footer__gh a { color: inherit; text-decoration: none; }
+.footer__gh a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer__base a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rule-strong);
 }
-.countdown__cell {
-  padding: 1rem 0.65rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--band-rule);
-  background: var(--band-surface);
-  text-align: center;
-}
-.countdown__num {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: clamp(1.5rem, 3.2vw, 2.35rem);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.05;
-  color: var(--band-fg);
-}
-.countdown__label {
-  display: block;
-  margin-top: 0.35rem;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--band-muted);
-}
-
-.countdown-mini {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  padding: 0.3rem 0.65rem;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
-  border: 1px solid var(--rule);
+.subhero h1 a, .subhero .eyebrow a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--rule-strong);
 }
 
 /* ---------- Subpage Layouts & Specs ---------- */
@@ -1387,6 +1651,35 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
   font-size: 0.92rem;
   color: var(--ink-2);
   line-height: 1.58;
+}
+
+/* About — builder entry (photo + name + links, reusing .spec-card) */
+.builder {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+.builder__photo {
+  width: 88px;
+  height: 88px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-sm);
+}
+.builder__links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 1rem; }
+.builders { margin-bottom: 1.5rem; }
+.builder__role {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+@media (max-width: 560px) {
+  .builder { gap: 1rem; }
+  .builder__photo { width: 64px; height: 64px; }
 }
 
 /* Kanban & Tree List Preview */
@@ -1662,14 +1955,18 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
 }
 .hero .eyebrow,
 .hero .pill,
+.hero__mark,
 .hero__title,
-.hero__aside,
+.hero__modules,
+.hero__ctas,
 .stage {
   animation: rise 0.38s var(--ease) both;
 }
-.hero__title { animation-delay: 0.04s; }
-.hero__aside { animation-delay: 0.08s; }
-.stage       { animation-delay: 0.12s; }
+.hero__mark    { animation-delay: 0.04s; }
+.hero__title   { animation-delay: 0.08s; }
+.hero__modules { animation-delay: 0.12s; }
+.hero__ctas    { animation-delay: 0.16s; }
+.stage         { animation-delay: 0.2s; }
 
 .js [data-reveal] {
   opacity: 0;
@@ -1690,5 +1987,6 @@ h3.serif   { font-family: var(--font-sans); font-weight: 600; letter-spacing: -0
     transition-duration: 0.001ms !important;
   }
   .js [data-reveal] { opacity: 1; transform: none; }
-  .marquee__track { flex-wrap: wrap; width: 100%; animation: none; }
+  .bento a.card:hover, .bento a.card:focus-visible,
+  .pillars .pillar[data-reveal]:hover, .keys-grid .key-card[data-reveal]:hover { transform: none; }
 }

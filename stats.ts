@@ -134,7 +134,7 @@ const VULN_PROBE_PREFIXES = [
 const SITE_ASSETS = new Set([
   "/styles.css",
   "/script.js",
-  "/favicon.svg",
+  "/favicon-32x32.png",
   "/favicon.ico",
   "/gati-mark-light.png",
   "/gati-mark-dark.png",

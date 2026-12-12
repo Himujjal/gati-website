@@ -31,18 +31,94 @@
   /* ---------- 2. Dropdown & Mobile Navigation ---------- */
   var drop = document.querySelector("[data-dropdown]");
   var dropBtn = drop ? drop.querySelector("[data-dropdown-toggle]") : null;
+  /* Close-intent delay: leaving the trigger/panel schedules a close
+     200ms later instead of slamming shut; re-entering (pointer or focus)
+     before the timer fires cancels it. The panel also has an invisible
+     CSS hover bridge across its visual gap (styles.css ::before), so
+     most crossings never leave at all — the delay only has to absorb
+     brief diagonal excursions. Hover/focus tracking means the menu
+     stays open while either the pointer OR keyboard focus is inside. */
+  var DROP_CLOSE_DELAY = 200;
+  var dropCloseTimer = null;
+  var dropHoverInside = false;
+  var dropFocusInside = false;
+  var suppressFocusOpen = false;
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  function cancelDropClose() {
+    if (dropCloseTimer) {
+      clearTimeout(dropCloseTimer);
+      dropCloseTimer = null;
+    }
+  }
   function setDrop(open) {
     if (!drop || !dropBtn) return;
+    cancelDropClose();
     drop.classList.toggle("is-open", open);
     dropBtn.setAttribute("aria-expanded", String(open));
   }
+  function scheduleDropClose() {
+    cancelDropClose();
+    if (dropHoverInside || dropFocusInside) return;
+    dropCloseTimer = setTimeout(function () {
+      dropCloseTimer = null;
+      if (!dropHoverInside && !dropFocusInside) setDrop(false);
+    }, DROP_CLOSE_DELAY);
+  }
   if (drop && dropBtn) {
+    /* JS now owns the dropdown: CSS drops its hover-only opening
+       (no-JS fallback) in favour of the handlers below. */
+    root.classList.add("dropdown-ready");
     dropBtn.addEventListener("click", function (e) {
       e.stopPropagation();
       setDrop(!drop.classList.contains("is-open"));
     });
     document.addEventListener("click", function (e) {
       if (!drop.contains(e.target)) setDrop(false);
+    });
+    /* Pointer: fine pointers only — on touch, tap-to-toggle (click)
+       plus focus handling below drive the menu instead. */
+    drop.addEventListener("pointerenter", function () {
+      if (!finePointer) return;
+      dropHoverInside = true;
+      setDrop(true);
+    });
+    drop.addEventListener("pointerleave", function () {
+      if (!finePointer) return;
+      dropHoverInside = false;
+      scheduleDropClose();
+    });
+    /* A pointer press focuses the button before the follow-up click
+       toggles it; suppress that focusin-open so tap/click lands as a
+       single toggle, not open-then-close. Cleared next tick, after
+       the focus change the press caused has already fired. */
+    dropBtn.addEventListener("pointerdown", function () {
+      suppressFocusOpen = true;
+      setTimeout(function () { suppressFocusOpen = false; }, 0);
+    });
+    /* Keyboard/focus: focusin anywhere inside opens; focusout only
+       counts when focus actually leaves the whole dropdown. */
+    drop.addEventListener("focusin", function () {
+      dropFocusInside = true;
+      if (suppressFocusOpen) return;
+      setDrop(true);
+    });
+    drop.addEventListener("focusout", function (e) {
+      if (e.relatedTarget && drop.contains(e.relatedTarget)) return;
+      dropFocusInside = false;
+      scheduleDropClose();
+    });
+    /* Escape inside the dropdown: close and return focus to the
+       trigger. The refocus is suppressed so it doesn't reopen the
+       menu it just closed; Tab from there continues past it. */
+    drop.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (!drop.classList.contains("is-open")) return;
+      e.stopPropagation();
+      setDrop(false);
+      dropFocusInside = true;
+      suppressFocusOpen = true;
+      dropBtn.focus();
+      suppressFocusOpen = false;
     });
   }
 
@@ -78,13 +154,28 @@
 
   /* ---------- 3. Scroll Progress & Sticky Header ---------- */
   var masthead = document.querySelector(".masthead");
+  /* Home hero drives the masthead paint state: light translucent bar while
+     the hero is under it, black bar past it. Subpages have no home hero and
+     sit in the past-hero (black) state. Class hooks pair with CSS :has()
+     light-state rules (newer browsers paint correctly even pre-JS). */
+  var heroEl = document.querySelector(".hero--centered");
+  if (heroEl) document.body.classList.add("has-hero"); /* masthead tucks over hero (CSS) */
   var scrollScheduled = false;
   function updateScroll() {
     scrollScheduled = false;
     var y = window.scrollY || window.pageYOffset || 0;
     var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     root.style.setProperty("--scroll", (Math.min(1, Math.max(0, y / max))).toFixed(4));
-    if (masthead) masthead.classList.toggle("is-scrolled", y > 8);
+    if (masthead) {
+      masthead.classList.toggle("is-scrolled", y > 8);
+      var pastHero = true;
+      if (heroEl) {
+        var mh = masthead.offsetHeight || 63;
+        pastHero = heroEl.getBoundingClientRect().bottom <= mh + 1;
+      }
+      masthead.classList.toggle("is-past-hero", pastHero);
+      masthead.classList.toggle("is-over-hero", !pastHero);
+    }
   }
   window.addEventListener("scroll", function () {
     if (!scrollScheduled) {
@@ -174,39 +265,4 @@
     }
   });
 
-  /* ---------- 7. Live Release Countdown (Jan 1, 2027 UTC) ---------- */
-  var countdowns = document.querySelectorAll("[data-countdown]");
-  if (countdowns.length) {
-    var target = Date.UTC(2027, 0, 1, 0, 0, 0);
-    function pad(n) { return n < 10 ? "0" + n : String(n); }
-    function tick() {
-      var diff = Math.max(0, target - Date.now());
-      var d = Math.floor(diff / 86400000);
-      var h = Math.floor((diff % 86400000) / 3600000);
-      var m = Math.floor((diff % 3600000) / 60000);
-      var s = Math.floor((diff % 60000) / 1000);
-
-      countdowns.forEach(function (el) {
-        var compact = el.getAttribute("data-countdown") === "mini";
-        if (diff === 0) {
-          el.textContent = "Released on GitHub";
-          return;
-        }
-        if (compact) {
-          el.textContent = d + "d " + pad(h) + "h " + pad(m) + "m " + pad(s) + "s to Jan 1";
-          return;
-        }
-        var dEl = el.querySelector("[data-days]");
-        var hEl = el.querySelector("[data-hours]");
-        var mEl = el.querySelector("[data-mins]");
-        var sEl = el.querySelector("[data-secs]");
-        if (dEl) dEl.textContent = pad(d);
-        if (hEl) hEl.textContent = pad(h);
-        if (mEl) mEl.textContent = pad(m);
-        if (sEl) sEl.textContent = pad(s);
-      });
-    }
-    tick();
-    setInterval(tick, 1000);
-  }
 })();

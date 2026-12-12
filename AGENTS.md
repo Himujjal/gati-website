@@ -1,0 +1,121 @@
+# Gati website — agent guide
+
+## What this is
+
+The static marketing site for [usegati.com](https://usegati.com) — **Gati**, a
+**Ghost & Steel** product: an open-source, offline-first work suite (Chat,
+Tasks, Files, Calendar, Email, CRM, one BYOK AI agent) releasing **January 1,
+2027** ([ghost-n-steel/gati-app](https://github.com/ghost-n-steel/gati-app)).
+
+This repo is only the marketing site. The product itself (`app.usegati.com`,
+`api.usegati.com`) lives in the gati-app repo and is not deployed from here.
+
+## Hosting
+
+- **Host:** `gati-01` (SSH alias). Caddy `file_server` bind-mounts
+  `~/gati-deploy/website` at `/srv/website` — synced files go live immediately,
+  no CI and no container rebuild.
+- **Hosts:** `usegati.com` (this site), `app.usegati.com` (product),
+  `api.usegati.com` (API).
+
+## Codebase
+
+No build step, no framework, no `package.json`, no dependencies in the shipped
+pages. Plain HTML/CSS/JS served as-is.
+
+```
+index.html            Home: suite overview, Live Suite Stage, architecture, countdown
+about/index.html      About Gati & Ghost & Steel
+teams/index.html      Department playbooks & governance
+products/index.html   Portfolio overview & shared suite contracts
+products/chat/index.html      Chat & Native Calls
+products/tasks/index.html     Projects & Tasks (Board + 5-level Tree List)
+products/files/index.html     Files, Spaces, Docs/Sheets/Slides contract
+products/calendar/index.html  Calendar
+products/email/index.html     Email
+products/crm/index.html       CRM
+products/agent/index.html     Ask Gati AI (BYOK)
+styles.css            Single shared stylesheet for every page (design tokens on :root)
+script.js             Single shared script, loaded with defer (see hooks below)
+favicon.ico           Site icon (16/32/48px, copied from ../assets)
+favicon-32x32.png     Site icon, PNG 32px (copied from ../assets)
+gati-mark-light.png   Brand mark (light theme)  ┐ toggled by [data-theme]
+gati-mark-dark.png    Brand mark (dark theme)   ┘ (.mark--light / .mark--dark)
+deploy.sh             Dev-only: deploy to gati-01 + git backup (not published)
+run.sh                Dev-only: local server with live reload (not published)
+stats.ts              Dev-only: terminal traffic dashboard for usegati.com (not published)
+AGENTS.md             This file (not published)
+README.md             Human-facing summary (not published)
+```
+
+## Page conventions — read before editing
+
+- **Paths are absolute and root-relative** (`/styles.css`, `/script.js`,
+  `/products/chat/`, …) and every section is a folder with an `index.html`
+  served at a trailing-slash URL. The site must be served from the repo root;
+  opening files via `file://` breaks asset and nav links.
+- **No templating or includes.** The masthead (desktop nav dropdown + mobile
+  drawer), footer, and head block are hand-duplicated in all 11 HTML pages.
+  A nav/footer/head change means editing every page consistently.
+- **Theme bootstrap stays first in `<head>`:** a tiny inline script adds
+  class `js` and applies the saved `gati-theme` from `localStorage` before the
+  stylesheet loads, so there is no flash of the wrong theme. `data-theme` on
+  `<html>` + the toggle button (`[data-theme-toggle]`) in `script.js` drive
+  light/dark; the light/dark brand marks swap with it.
+- **`script.js` hooks (progressive enhancement, works without JS where
+  sensible):** `[data-dropdown]`, `[data-burger]`/`[data-drawer]`, scroll
+  progress + sticky masthead, `[data-reveal]` (IntersectionObserver, respects
+  `prefers-reduced-motion`), `[data-tabs]` tab switchers with optional
+  autoplay (`data-autoplay`), and `[data-countdown]` (`mini`/`full`) counting
+  down to Jan 1, 2027 UTC (`Date.UTC(2027, 0, 1)` in `script.js`).
+- **Keep it dependency-free:** no external requests, fonts, trackers, or
+  frameworks in shipped pages (the footer's NewlyStartup badge is the one
+  existing exception). Match the warm neutral monochrome tokens in
+  `styles.css` rather than introducing new colors/fonts.
+
+## Run locally
+
+```sh
+./run.sh              # http://127.0.0.1:3000, browser opens, live reload
+PORT=4000 ./run.sh    # different port
+```
+
+`run.sh` is one `bunx live-server` command (see its header comment for why —
+Bun has no folder-serving command, and `bun --hot` HMR only covers bundled
+HTML imports, which fail on this site's absolute asset paths). live-server
+injects a reload client: CSS changes hot-inject, HTML/JS changes reload the
+page. The first run downloads live-server into Bun's cache (needs network
+once); it adds nothing to this repo. Stop with Ctrl-C.
+
+Fallback if `bunx live-server` is unavailable: any static server rooted at
+this directory works, minus reload — e.g. `bunx serve .` (no live reload).
+
+## Deploy
+
+```sh
+./deploy.sh --dry-run            # preview rsync and git backup
+./deploy.sh                      # rsync to gati-01, verify HTTP 200, commit & push main
+./deploy.sh -m "Update copy"     # custom backup commit message
+./deploy.sh --no-push            # deploy without committing/pushing
+```
+
+`deploy.sh` rsyncs this directory to `gati-01:~/gati-deploy/website` (live
+immediately via the Caddy bind mount), verifies `https://usegati.com` returns
+200, then commits any changes and pushes to `origin/main` as a backup.
+Overrides: `GATI_DEPLOY_HOST`, `REMOTE_DIR`, `SITE_URL`, `GIT_REMOTE`,
+`GIT_BRANCH` (see `deploy.sh --help`).
+
+Internal files are **excluded from rsync and must never be published**:
+`.git*`, `README.md`, `AGENTS.md`, `deploy.sh`, `run.sh`, `stats.ts`,
+`*.log`, `*.bak`, `*.tmp`. If you add a new internal/dev file, add it to the
+exclude list in `deploy.sh` too.
+
+## Internal tool: stats
+
+```sh
+bun stats.ts           # traffic dashboard for usegati.com (SSH to gati-01)
+bun stats.ts --help    # options: --days, --from/--to, --json, --host, …
+```
+
+Queries the server's analytics store and Caddy access log over a single SSH
+call and separates real browsers from bots/scanners. Zero dependencies.
