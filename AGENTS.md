@@ -59,6 +59,7 @@ AGENTS.md             This file (not published)
 production-report.md  Production + SEO readiness report for stakeholders (not published)
 seo-keyword-guide.md  Keyword map, traps, 90-day plan, AI-search rules (not published)
 SEO-REGISTRATION.md  Search-engine registration checklist + verification tokens (not published)
+LAUNCH-RUNBOOK.md     Reusable launch process: accounts, DNS/mail, production, SEO (not published)
 README.md             Human-facing summary (not published)
 ```
 
