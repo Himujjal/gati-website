@@ -41,12 +41,43 @@ favicon.ico           Site icon (16/32/48px, copied from ../assets)
 favicon-32x32.png     Site icon, PNG 32px (copied from ../assets)
 gati-mark-light.png   Brand mark (light theme)  ┐ toggled by [data-theme]
 gati-mark-dark.png    Brand mark (dark theme)   ┘ (.mark--light / .mark--dark)
+llms.txt              Root AI-agent manifest: Markdown index of every page
+<dir>/llms.txt        Per-page manifests for about, pricing, products, products/*
+robots.txt            Crawler policy — allow all, point AI agents at llms.txt, declare the sitemap
+sitemap.xml           Canonical URLs for search crawlers (hand-maintained, no lastmod)
 deploy.sh             Dev-only: deploy to gati-01 + git backup (not published)
 run.sh                Dev-only: local server with live reload (not published)
 stats.ts              Dev-only: terminal traffic dashboard for usegati.com (not published)
+stats-fixtures/       Dev-only: synthetic Caddy log + series for stats.ts tests (not published)
 AGENTS.md             This file (not published)
 README.md             Human-facing summary (not published)
 ```
+
+## AI-agent surfaces — read before editing
+
+- **Every page has a hand-written Markdown manifest** (`llms.txt` at the root
+  and one per section). They are read by real crawlers — Meta-ExternalAgent,
+  ElevenLabs, OAI-SearchBot and assorted agents hit them daily — so keep the
+  facts in them truthful and in sync with the HTML. Adding a page or section
+  means adding its manifest and its line in the root `llms.txt` index.
+- **Link text in a manifest must be a page name, never the URL.** A line like
+  `- [https://usegati.com/pricing/llms.txt](https://usegati.com/pricing/llms.txt)`
+  makes naive extractors request the bracket contents literally
+  (`/pricing/llms.txt](https://usegati.com/pricing/llms.txt`). Use
+  `- [Pricing](https://usegati.com/pricing/llms.txt)`.
+- **`robots.txt` and `sitemap.xml` are published files, not dev files.** Both
+  must stay out of the `deploy.sh` exclude list. `robots.txt` is the
+  conventional place agents look first, so it is what points them at
+  `llms.txt`; add new public pages to `sitemap.xml` by hand.
+- **Document URLs must 404, never fall back to the homepage.** Caddy's
+  `try_files` only falls back to `/index.html` for extensionless paths (see
+  the `@hasExt` handle in `~/gati-deploy/Caddyfile` on gati-01). Before that
+  rule existed, `/robots.txt` and `/sitemap.xml` returned the homepage HTML
+  with HTTP 200 — a soft 404, which is why OAI-SearchBot never found the
+  manifests. Do not reintroduce a blanket fallback.
+- **`index.html` advertises the manifest twice:** the AI-agent HTML comment on
+  line 2 and `<link rel="alternate" type="text/plain" href="/llms.txt">` in
+  `<head>`. Keep both when editing the head.
 
 ## Page conventions — read before editing
 
@@ -107,15 +138,22 @@ Overrides: `GATI_DEPLOY_HOST`, `REMOTE_DIR`, `SITE_URL`, `GIT_REMOTE`,
 
 Internal files are **excluded from rsync and must never be published**:
 `.git*`, `README.md`, `AGENTS.md`, `deploy.sh`, `run.sh`, `stats.ts`,
-`*.log`, `*.bak`, `*.tmp`. If you add a new internal/dev file, add it to the
-exclude list in `deploy.sh` too.
+`stats-fixtures/`, `*.log`, `*.bak`, `*.tmp`. If you add a new internal/dev
+file, add it to the exclude list in `deploy.sh` too.
 
 ## Internal tool: stats
 
 ```sh
 bun stats.ts           # traffic dashboard for usegati.com (SSH to gati-01)
 bun stats.ts --help    # options: --days, --from/--to, --json, --host, …
+bun stats.ts --log stats-fixtures/caddy-access.sample.jsonl \
+             --stats stats-fixtures/gati-stats.sample.json   # offline, no SSH
+bun stats-fixtures/check.ts   # offline assertions on the AI vs. human split
 ```
 
 Queries the server's analytics store and Caddy access log over a single SSH
-call and separates real browsers from bots/scanners. Zero dependencies.
+call and separates real browsers from bots/scanners, and from AI/LLM agents
+(known AI user agents + `llms.txt` manifest fetches + visitors arriving from
+AI answers). Zero dependencies. `--log` / `--stats` point at local files
+instead of SSH, which is how the classifier is tested against
+`stats-fixtures/`.

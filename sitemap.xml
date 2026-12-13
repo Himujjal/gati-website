@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- usegati.com sitemap. lastmod and changefreq are intentionally omitted:
+     the site is hand-edited with no reliable per-page timestamps. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://usegati.com/</loc>
+  </url>
+  <url>
+    <loc>https://usegati.com/about/</loc>
+  </url>
+  <url>
+    <loc>https://usegati.com/pricing/</loc>
+  </url>
+  <url>
+    <loc>https://usegati.com/products/</loc>
+  </url>
+  <url>
+    <loc>https://usegati.com/products/chat/</loc>
+  </url>
+  <url>
+    <loc>https://usegati.com/products/tasks/</loc>
+  </url>
+  <url>
+    <loc>https://usegati.com/products/files/</loc>
+  </url>
+  <url>
+    <loc>https://usegati.com/products/calendar/</loc>
+  </url>
+  <url>
+    <loc>https://usegati.com/products/email/</loc>
+  </url>
+  <url>
+    <loc>https://usegati.com/products/crm/</loc>
+  </url>
+  <url>
+    <loc>https://usegati.com/products/agent/</loc>
+  </url>
+</urlset>

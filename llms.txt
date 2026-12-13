@@ -62,14 +62,17 @@ From https://usegati.com/products/ — primitives shared across every module so 
 
 ## Per-page llms.txt
 
-- [https://usegati.com/llms.txt](https://usegati.com/llms.txt): Full site index for AI agents (home page file).
-- [https://usegati.com/about/llms.txt](https://usegati.com/about/llms.txt): About Gati — Ghost & Steel philosophy, architecture, builders, and FAQ.
-- [https://usegati.com/pricing/llms.txt](https://usegati.com/pricing/llms.txt): Pricing — Duo, Team, Unlimited, and Lifetime per-workspace plans.
-- [https://usegati.com/products/llms.txt](https://usegati.com/products/llms.txt): Products overview — portfolio directory and shared suite contracts.
-- [https://usegati.com/products/chat/llms.txt](https://usegati.com/products/chat/llms.txt): Chat — channels, DMs, and threaded replies.
-- [https://usegati.com/products/tasks/llms.txt](https://usegati.com/products/tasks/llms.txt): Projects & Tasks — boards and the 5-level task tree.
-- [https://usegati.com/products/files/llms.txt](https://usegati.com/products/files/llms.txt): Files, Docs, Sheets & Slides — spaces, uploads, and native documents.
-- [https://usegati.com/products/calendar/llms.txt](https://usegati.com/products/calendar/llms.txt): Calendar — suite scheduling and booking links.
-- [https://usegati.com/products/email/llms.txt](https://usegati.com/products/email/llms.txt): Email — IMAP/SMTP client and shared team inboxes.
-- [https://usegati.com/products/crm/llms.txt](https://usegati.com/products/crm/llms.txt): CRM (Customers) — pipelines tied to email and tasks.
-- [https://usegati.com/products/agent/llms.txt](https://usegati.com/products/agent/llms.txt): Ask Gati AI — cross-suite BYOK agent.
+Each entry is a self-contained Markdown manifest for one page. Link text is the
+page name; the URL is the manifest, not the HTML page.
+
+- [Site index](https://usegati.com/llms.txt): Full site index for AI agents (this file).
+- [About](https://usegati.com/about/llms.txt): About Gati — Ghost & Steel philosophy, architecture, builders, and FAQ.
+- [Pricing](https://usegati.com/pricing/llms.txt): Pricing — Duo, Team, Unlimited, and Lifetime per-workspace plans.
+- [Products overview](https://usegati.com/products/llms.txt): Products overview — portfolio directory and shared suite contracts.
+- [Chat](https://usegati.com/products/chat/llms.txt): Chat — channels, DMs, and threaded replies.
+- [Projects & Tasks](https://usegati.com/products/tasks/llms.txt): Projects & Tasks — boards and the 5-level task tree.
+- [Files, Docs, Sheets & Slides](https://usegati.com/products/files/llms.txt): Files, Docs, Sheets & Slides — spaces, uploads, and native documents.
+- [Calendar](https://usegati.com/products/calendar/llms.txt): Calendar — suite scheduling and booking links.
+- [Email](https://usegati.com/products/email/llms.txt): Email — IMAP/SMTP client and shared team inboxes.
+- [CRM (Customers)](https://usegati.com/products/crm/llms.txt): CRM (Customers) — pipelines tied to email and tasks.
+- [Ask Gati AI](https://usegati.com/products/agent/llms.txt): Ask Gati AI — cross-suite BYOK agent.

@@ -4,7 +4,12 @@
  *
  * Queries /opt/gati-analytics/gati-stats (nanots time series) and Caddy's
  * JSON access log over a single SSH call, classifies real browsers vs.
- * scanners/bots, and prints a formatted report. Zero external dependencies.
+ * scanners/bots vs. AI/LLM agents reading the site (llms.txt manifests and
+ * agent page reads), and prints a formatted report. Zero external
+ * dependencies.
+ *
+ * Offline: --log <file> and/or --stats <file> read local fixtures instead of
+ * SSH, so the classifier can be exercised without touching gati-01.
  */
 
 interface GatiStatsSeries {
@@ -28,6 +33,8 @@ interface CliOptions {
   limit: number;
   json: boolean;
   noColor: boolean;
+  logFile?: string;
+  statsFile?: string;
 }
 
 interface RootHit {
@@ -51,6 +58,46 @@ interface RealVisit {
   userAgent: string;
 }
 
+/** One request attributable to an AI/LLM client (agent or llms.txt fetch). */
+interface LlmRead {
+  ts: number;
+  iso: string;
+  ip: string;
+  path: string;
+  agent: string;
+}
+
+/** AI/LLM traffic separated from humans, other bots, and scanners. */
+interface LlmSummary {
+  present: boolean;
+  totalRequests: number;
+  uniqueIps: number;
+  docRequests: number;
+  docUniqueIps: number;
+  pageRequests: number;
+  pageUniqueIps: number;
+  docPaths: { path: string; hits: number }[];
+  byAgent: { agent: string; requests: number; uniqueIps: number }[];
+  recentReads: LlmRead[];
+  /** How agents found the site: manifest first, manifest then pages, pages only. */
+  docFirstIps: number;
+  docThenPagesIps: number;
+  pageOnlyIps: number;
+  referrals: {
+    views: number;
+    uniqueIps: number;
+    bySource: { source: string; views: number }[];
+  };
+}
+
+/** Document paths answered with the SPA/HTML fallback instead of a 404. */
+interface Soft404Summary {
+  requests: number;
+  uniqueIps: number;
+  byPath: { path: string; hits: number }[];
+  hard404: number;
+}
+
 interface RawLogSummary {
   present: boolean;
   totalRequests: number;
@@ -67,7 +114,10 @@ interface RawLogSummary {
     unfilteredScanner: CategoryStats;
     htmlOnly: CategoryStats;
     filteredBot: CategoryStats;
+    llmAgent: CategoryStats;
   };
+  llm: LlmSummary;
+  soft404: Soft404Summary;
   topReferrers: { referrer: string; views: number }[];
   recentRealVisits: RealVisit[];
   topNonAssetPaths: { path: string; hits: number }[];
@@ -131,6 +181,141 @@ const VULN_PROBE_PREFIXES = [
   "/.aws",
 ];
 
+/* ---------- AI / LLM identification ----------
+   The site ships llms.txt manifests (root, /pricing/, /about/, /products/…)
+   so agents stop scraping HTML. Three independent signals identify AI
+   traffic: a known AI user agent, a request for an llms.txt manifest, and a
+   referrer from an AI assistant (a human clicking through an answer).
+
+   AI user agents are matched BEFORE BOT_MARKERS: "bot" alone would swallow
+   GPTBot/ClaudeBot/PerplexityBot into the generic bot bucket and hide the
+   split we actually care about. */
+const LLM_AGENT_MARKERS: { name: string; re: RegExp }[] = [
+  { name: "GPTBot", re: /gptbot/i },
+  { name: "OAI-SearchBot", re: /oai-searchbot/i },
+  { name: "ChatGPT-User", re: /chatgpt-user/i },
+  { name: "ClaudeBot", re: /claudebot/i },
+  { name: "Claude-User", re: /claude-user|claude-web/i },
+  { name: "anthropic-ai", re: /anthropic-ai/i },
+  { name: "PerplexityBot", re: /perplexitybot/i },
+  { name: "Perplexity-User", re: /perplexity-user/i },
+  { name: "Google-Extended", re: /google-extended/i },
+  { name: "Gemini-Deep-Research", re: /gemini-deep-research/i },
+  { name: "CCBot", re: /ccbot/i },
+  { name: "CommonCrawl", re: /commoncrawl/i },
+  { name: "Bytespider", re: /bytespider/i },
+  { name: "Amazonbot", re: /amazonbot/i },
+  { name: "Applebot-Extended", re: /applebot-extended/i },
+  { name: "cohere-ai", re: /cohere-(?:ai|training)/i },
+  { name: "Meta-ExternalAgent", re: /meta-externalagent|meta-externalfetcher/i },
+  { name: "DuckAssistBot", re: /duckassistbot/i },
+  { name: "YouBot", re: /youbot/i },
+  { name: "MistralAI", re: /mistralai/i },
+  { name: "Diffbot", re: /diffbot/i },
+  { name: "Omgilibot", re: /omgili/i },
+  { name: "Timpibot", re: /timpibot/i },
+  { name: "ImagesiftBot", re: /imagesiftbot/i },
+  { name: "Firecrawl", re: /firecrawl/i },
+  { name: "AI agent (scripted)", re: /(?:llm|ai)[-_ ]?(?:agent|crawler|reader|scraper)/i },
+];
+
+/* Hosts whose referrer means a person clicked through from an AI answer —
+   human traffic, but earned by AI visibility rather than search. */
+const AI_REFERRER_HOSTS: { host: string; name: string }[] = [
+  { host: "chatgpt.com", name: "ChatGPT" },
+  { host: "chat.openai.com", name: "ChatGPT" },
+  { host: "perplexity.ai", name: "Perplexity" },
+  { host: "claude.ai", name: "Claude" },
+  { host: "copilot.microsoft.com", name: "Copilot" },
+  { host: "gemini.google.com", name: "Gemini" },
+  { host: "grok.com", name: "Grok" },
+  { host: "you.com", name: "You.com" },
+  { host: "phind.com", name: "Phind" },
+  { host: "poe.com", name: "Poe" },
+  { host: "kagi.com", name: "Kagi" },
+  { host: "chat.mistral.ai", name: "Le Chat" },
+];
+
+/* Search/social crawlers that also touch llms.txt but are not AI readers.
+   Their fetches stay in the ordinary bot bucket so the AI split stays honest. */
+const NON_AI_BOT_MARKERS = [
+  "googlebot",
+  "bingbot",
+  "slurp",
+  "baiduspider",
+  "yandex",
+  "duckduckbot",
+  "semrush",
+  "ahrefs",
+  "facebookexternalhit",
+  "slackbot",
+  "discordbot",
+  "telegrambot",
+  "linkedinbot",
+  "twitterbot",
+  "pinterestbot",
+  "monitoring",
+  "uptime",
+];
+
+function detectLlmAgent(ua: string): string | null {
+  if (!ua) return null;
+  for (const marker of LLM_AGENT_MARKERS) {
+    if (marker.re.test(ua)) return marker.name;
+  }
+  return null;
+}
+
+/** Any llms.txt manifest, root or per-section (/pricing/llms.txt, …). */
+function isLlmDocPath(pathname: string): boolean {
+  return /\/llms(?:-full)?\.txt$/i.test(pathname);
+}
+
+/* Extensions that name a document a client asked for by name. HTML pages,
+   directory indexes and extensionless routes are deliberately absent. */
+const DOCUMENT_EXTENSIONS = [
+  ".txt",
+  ".xml",
+  ".json",
+  ".webmanifest",
+  ".md",
+  ".csv",
+  ".yaml",
+  ".yml",
+];
+
+/* A soft 404 is Caddy's try_files fallback answering a document request with
+   the homepage: HTTP 200, text/html, and no document in the body. It recurs
+   whenever a new file type or a mangled URL meets a blanket fallback, so the
+   classifier must keep reporting it even after the Caddyfile is fixed. */
+function isSoft404(
+  pathname: string,
+  respHeaders: Record<string, unknown>,
+): boolean {
+  const lower = pathname.toLowerCase();
+  if (!DOCUMENT_EXTENSIONS.some((ext) => lower.endsWith(ext))) return false;
+  const contentType = firstHeader(respHeaders, "Content-Type");
+  if (!contentType) return false;
+  return contentType.toLowerCase().startsWith("text/html");
+}
+
+function detectAiReferrer(referrer: string): string | null {
+  if (!referrer || referrer === "(direct)") return null;
+  let host: string;
+  try {
+    host = new URL(referrer).hostname.toLowerCase();
+  } catch {
+    return null;
+  }
+  if (!host) return null;
+  for (const entry of AI_REFERRER_HOSTS) {
+    if (host === entry.host || host.endsWith(`.${entry.host}`)) {
+      return entry.name;
+    }
+  }
+  return null;
+}
+
 const SITE_ASSETS = new Set([
   "/styles.css",
   "/script.js",
@@ -175,6 +360,8 @@ Options:
   --local                    Display timestamps in local timezone (default: UTC)
   --no-raw                   Skip Caddy raw access log analysis (nanots only)
   --limit <N>                Max recent real visits to display (default: 15)
+  --log <file>               Read a local Caddy JSON access log instead of SSH
+  --stats <file>             Read a local gati-stats JSON series instead of SSH
   --json                     Emit machine-readable JSON
   --no-color                 Disable ANSI colors
   -h, --help                 Show this help`);
@@ -245,6 +432,12 @@ function parseArgs(argv: string[]): CliOptions {
       opts.from = validateIsoDate(argv[++i], "--from");
     } else if (arg === "--to") {
       opts.to = validateIsoDate(argv[++i], "--to");
+    } else if (arg === "--log") {
+      opts.logFile = argv[++i];
+      if (!opts.logFile) failCli("--log expects a file path");
+    } else if (arg === "--stats") {
+      opts.statsFile = argv[++i];
+      if (!opts.statsFile) failCli("--stats expects a file path");
     } else if (arg === "--bucket") {
       const val = argv[++i];
       if (val !== "day" && val !== "hour" && val !== "minute") {
@@ -471,7 +664,25 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
       unfilteredScanner: { views: 0, uniqueIps: 0 },
       htmlOnly: { views: 0, uniqueIps: 0 },
       filteredBot: { views: 0, uniqueIps: 0 },
+      llmAgent: { views: 0, uniqueIps: 0 },
     },
+    llm: {
+      present: false,
+      totalRequests: 0,
+      uniqueIps: 0,
+      docRequests: 0,
+      docUniqueIps: 0,
+      pageRequests: 0,
+      pageUniqueIps: 0,
+      docPaths: [],
+      byAgent: [],
+      recentReads: [],
+      docFirstIps: 0,
+      docThenPagesIps: 0,
+      pageOnlyIps: 0,
+      referrals: { views: 0, uniqueIps: 0, bySource: [] },
+    },
+    soft404: { requests: 0, uniqueIps: 0, byPath: [], hard404: 0 },
     topReferrers: [],
     recentRealVisits: [],
     topNonAssetPaths: [],
@@ -487,6 +698,30 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
   const ipPaths = new Map<string, Set<string>>();
   const nonAssetPaths = new Map<string, number>();
   const rootHits: RootHit[] = [];
+
+  /* AI/LLM tallies, filled per request below. */
+  let llmTotalRequests = 0;
+  let llmDocRequests = 0;
+  let llmPageRequests = 0;
+  const llmIps = new Set<string>();
+  const llmDocIps = new Set<string>();
+  const llmPageIps = new Set<string>();
+  const llmDocPaths = new Map<string, number>();
+  const llmAgents = new Map<string, { requests: number; ips: Set<string> }>();
+  const llmReads: LlmRead[] = [];
+
+  /* Soft-404 tallies: document requests the HTML fallback swallowed. */
+  let soft404Requests = 0;
+  let hard404Count = 0;
+  const soft404Ips = new Set<string>();
+  const soft404Paths = new Map<string, number>();
+
+  /* Per-IP request timeline, used in a post-pass for the discovery-path split
+     (was the llms.txt manifest seen before any HTML page, or never?). */
+  const ipTimeline = new Map<
+    string,
+    { ts: number; manifest: boolean; page: boolean }[]
+  >();
 
   for (const rawLine of rawLog.split("\n")) {
     const line = rawLine.trim();
@@ -514,11 +749,22 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
 
     const req = (rec.request as Record<string, unknown> | undefined) ?? {};
     const headers = (req.headers as Record<string, unknown> | undefined) ?? {};
+    const respHeaders =
+      (rec.resp_headers as Record<string, unknown> | undefined) ?? {};
     const ip = extractClientIp(req, headers);
     allIps.add(ip);
 
     const uri = typeof req.uri === "string" ? req.uri : "";
     const uriPath = uri.split("?", 1)[0] || "/";
+
+    if (status === 404) hard404Count++;
+    const soft404 = isSoft404(uriPath, respHeaders);
+    if (soft404) {
+      soft404Requests++;
+      soft404Ips.add(ip);
+      soft404Paths.set(uriPath, (soft404Paths.get(uriPath) ?? 0) + 1);
+    }
+
     let paths = ipPaths.get(ip);
     if (!paths) {
       paths = new Set<string>();
@@ -547,6 +793,66 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
         ref: firstHeader(headers, "Referer") ?? "(direct)",
       });
     }
+
+    /* AI/LLM attribution: a known AI user agent, or any llms.txt manifest
+       fetch (which is agent-facing even when the UA is unremarkable — but
+       search/social crawlers also poke llms.txt, so they stay excluded).
+       A manifest path that got the HTML fallback is a document request the
+       server could not answer, so it must not inflate the manifest counts. */
+    const ua = firstHeader(headers, "User-Agent") ?? "";
+    const llmAgent = detectLlmAgent(ua);
+    const uaLower = ua.toLowerCase();
+    const nonAiBot = NON_AI_BOT_MARKERS.some((marker) =>
+      uaLower.includes(marker),
+    );
+    const docPath = isLlmDocPath(uriPath) && !nonAiBot;
+    const llmDoc = docPath && !soft404;
+
+    let timeline = ipTimeline.get(ip);
+    if (!timeline) {
+      timeline = [];
+      ipTimeline.set(ip, timeline);
+    }
+    timeline.push({
+      ts: ts ?? 0,
+      manifest: isLlmDocPath(uriPath) && !soft404,
+      page:
+        status === 200 &&
+        (uriPath === "/" || uriPath === "/index.html" || uriPath.endsWith("/")),
+    });
+
+    if (llmAgent || llmDoc) {
+      const agentName = llmAgent ?? "unlabeled client";
+      llmTotalRequests++;
+      llmIps.add(ip);
+
+      const agentStats = llmAgents.get(agentName) ?? {
+        requests: 0,
+        ips: new Set<string>(),
+      };
+      agentStats.requests++;
+      agentStats.ips.add(ip);
+      llmAgents.set(agentName, agentStats);
+
+      if (llmDoc) {
+        llmDocRequests++;
+        llmDocIps.add(ip);
+        llmDocPaths.set(uriPath, (llmDocPaths.get(uriPath) ?? 0) + 1);
+      } else if (!docPath) {
+        /* pageRequests keeps its old meaning: real page reads, not document
+           requests that failed. A soft-404 manifest is neither. */
+        llmPageRequests++;
+        llmPageIps.add(ip);
+      }
+
+      llmReads.push({
+        ts: ts ?? 0,
+        iso: ts !== null ? new Date(ts * 1000).toISOString() : "",
+        ip,
+        path: uriPath,
+        agent: agentName,
+      });
+    }
   }
 
   if (totalRequests === 0) return empty;
@@ -560,17 +866,31 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
   const scannerIps = new Set<string>();
   const htmlOnlyIps = new Set<string>();
   const filteredBotIps = new Set<string>();
+  const llmAgentIps = new Set<string>();
+  const aiReferralIps = new Set<string>();
+  const aiReferralSources = new Map<string, number>();
 
   let fullBrowserViews = 0;
   let partialAssetViews = 0;
   let scannerViews = 0;
   let htmlOnlyViews = 0;
   let filteredBotViews = 0;
+  let llmAgentViews = 0;
+  let aiReferralViews = 0;
 
   const realVisits: RealVisit[] = [];
 
   for (const hit of rootHits) {
     const uaLower = hit.ua.toLowerCase();
+
+    /* AI agents are checked first: BOT_MARKERS contains "bot", which would
+       otherwise absorb GPTBot/ClaudeBot/PerplexityBot page reads. */
+    if (detectLlmAgent(hit.ua)) {
+      llmAgentViews++;
+      llmAgentIps.add(hit.ip);
+      continue;
+    }
+
     if (BOT_MARKERS.some((marker) => uaLower.includes(marker))) {
       filteredBotViews++;
       filteredBotIps.add(hit.ip);
@@ -583,6 +903,15 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
       countedByUtcDay[utcDay] = (countedByUtcDay[utcDay] ?? 0) + 1;
     }
     refCounts.set(hit.ref, (refCounts.get(hit.ref) ?? 0) + 1);
+
+    /* Humans who arrived from an AI answer still count as human traffic —
+       this just tags where the visit came from. */
+    const aiSource = detectAiReferrer(hit.ref);
+    if (aiSource) {
+      aiReferralViews++;
+      aiReferralIps.add(hit.ip);
+      aiReferralSources.set(aiSource, (aiReferralSources.get(aiSource) ?? 0) + 1);
+    }
 
     const paths = ipPaths.get(hit.ip) ?? new Set<string>();
     const isScannerOrProber =
@@ -626,6 +955,61 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
     .slice(0, 5)
     .map(([path, hits]) => ({ path, hits }));
 
+  /* Discovery path per IP, in request order: did the agent read the real
+     llms.txt manifest first, read it and then fetch HTML pages anyway, or
+     only ever fetch HTML pages (and so never saw a manifest)? */
+  let docFirstIps = 0;
+  let docThenPagesIps = 0;
+  let pageOnlyIps = 0;
+
+  for (const hits of ipTimeline.values()) {
+    const ordered = [...hits].sort((a, b) => a.ts - b.ts);
+    const firstManifest = ordered.findIndex((h) => h.manifest);
+    const sawPage = ordered.some((h) => h.page);
+    if (firstManifest === 0) docFirstIps++;
+    if (
+      firstManifest >= 0 &&
+      ordered.some((h, idx) => idx > firstManifest && h.page)
+    ) {
+      docThenPagesIps++;
+    }
+    if (sawPage && firstManifest < 0) pageOnlyIps++;
+  }
+
+  const llm: LlmSummary = {
+    present: llmTotalRequests > 0,
+    totalRequests: llmTotalRequests,
+    uniqueIps: llmIps.size,
+    docRequests: llmDocRequests,
+    docUniqueIps: llmDocIps.size,
+    pageRequests: llmPageRequests,
+    pageUniqueIps: llmPageIps.size,
+    docPaths: Array.from(llmDocPaths.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+      .map(([path, hits]) => ({ path, hits })),
+    byAgent: Array.from(llmAgents.entries())
+      .sort((a, b) => b[1].requests - a[1].requests)
+      .slice(0, 10)
+      .map(([agent, stats]) => ({
+        agent,
+        requests: stats.requests,
+        uniqueIps: stats.ips.size,
+      })),
+    recentReads: llmReads.sort((a, b) => b.ts - a.ts).slice(0, limit),
+    docFirstIps,
+    docThenPagesIps,
+    pageOnlyIps,
+    referrals: {
+      views: aiReferralViews,
+      uniqueIps: aiReferralIps.size,
+      bySource: Array.from(aiReferralSources.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6)
+        .map(([source, views]) => ({ source, views })),
+    },
+  };
+
   return {
     present: true,
     totalRequests,
@@ -646,6 +1030,17 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
       unfilteredScanner: { views: scannerViews, uniqueIps: scannerIps.size },
       htmlOnly: { views: htmlOnlyViews, uniqueIps: htmlOnlyIps.size },
       filteredBot: { views: filteredBotViews, uniqueIps: filteredBotIps.size },
+      llmAgent: { views: llmAgentViews, uniqueIps: llmAgentIps.size },
+    },
+    llm,
+    soft404: {
+      requests: soft404Requests,
+      uniqueIps: soft404Ips.size,
+      byPath: Array.from(soft404Paths.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8)
+        .map(([path, hits]) => ({ path, hits })),
+      hard404: hard404Count,
     },
     topReferrers,
     recentRealVisits: realVisits.slice(0, limit),
@@ -659,12 +1054,13 @@ interface Palette {
   cyan: (s: string) => string;
   green: (s: string) => string;
   yellow: (s: string) => string;
+  magenta: (s: string) => string;
 }
 
 function makePalette(enabled: boolean): Palette {
   if (!enabled) {
     const id = (s: string) => s;
-    return { bold: id, dim: id, cyan: id, green: id, yellow: id };
+    return { bold: id, dim: id, cyan: id, green: id, yellow: id, magenta: id };
   }
   return {
     bold: (s) => `\x1b[1m${s}\x1b[0m`,
@@ -672,6 +1068,7 @@ function makePalette(enabled: boolean): Palette {
     cyan: (s) => `\x1b[36m${s}\x1b[0m`,
     green: (s) => `\x1b[32m${s}\x1b[0m`,
     yellow: (s) => `\x1b[33m${s}\x1b[0m`,
+    magenta: (s) => `\x1b[35m${s}\x1b[0m`,
   };
 }
 
@@ -875,6 +1272,20 @@ function renderReport(
     out.push(
       `  ${"Real browser".padEnd(18)} ${p.green(p.bold(String(fb.views)))} full loads ${p.dim(`(${fb.uniqueIps} unique IPs)`)}`,
     );
+    const llm = raw.llm;
+    if (llm.present) {
+      out.push(
+        `  ${"AI / LLM reads".padEnd(18)} ${p.magenta(p.bold(String(llm.totalRequests)))} requests ${p.dim(`(${llm.docRequests} llms.txt · ${llm.pageRequests} pages · ${llm.uniqueIps} IPs)`)}`,
+      );
+      if (fb.views + llm.pageRequests > 0) {
+        const humanPct = Math.round(
+          (fb.views / (fb.views + llm.pageRequests)) * 100,
+        );
+        out.push(
+          `  ${"Human : AI pages".padEnd(18)} ${fb.views} : ${llm.pageRequests} ${p.dim(`(${humanPct}% human)`)}`,
+        );
+      }
+    }
     const statusParts = Object.entries(raw.statusCounts)
       .sort((a, b) => Number(a[0]) - Number(b[0]))
       .map(([code, count]) => `${code}: ${count}`)
@@ -919,6 +1330,7 @@ function renderReport(
       ["Partial asset load", raw.breakdown.partialAsset, p.cyan],
       ["Unfiltered scanner", raw.breakdown.unfilteredScanner, p.yellow],
       ["HTML-only (no assets)", raw.breakdown.htmlOnly, p.dim],
+      ["AI agent (excluded)", raw.breakdown.llmAgent, p.magenta],
       ["Filtered bot (excluded)", raw.breakdown.filteredBot, p.dim],
     ];
     const maxCat = Math.max(...rows.map(([, c]) => c.views), 0);
@@ -929,6 +1341,133 @@ function renderReport(
       out.push(
         `  ${label.padEnd(24)} ${viewsStr}  ${p.dim(ipsStr)}  ${bar}`,
       );
+    }
+
+    out.push("");
+    out.push(p.bold("AI / LLM reads (raw log)"));
+    if (!raw.llm.present) {
+      out.push(
+        p.dim("  no llms.txt fetches or known AI agents in this window"),
+      );
+    } else {
+      const llm = raw.llm;
+      out.push(
+        `  ${"llms.txt manifests".padEnd(22)} ${String(llm.docRequests).padStart(4, " ")}  ${p.dim(`${llm.docUniqueIps} IPs`)}`,
+      );
+      out.push(
+        `  ${"agent page reads".padEnd(22)} ${String(llm.pageRequests).padStart(4, " ")}  ${p.dim(`${llm.pageUniqueIps} IPs`)}`,
+      );
+      out.push(
+        `  ${"all AI requests".padEnd(22)} ${String(llm.totalRequests).padStart(4, " ")}  ${p.dim(`${llm.uniqueIps} IPs`)}`,
+      );
+
+      out.push("");
+      out.push(p.dim("  discovery path"));
+      const discoveryRows: [string, number][] = [
+        ["manifest first (no HTML before it)", llm.docFirstIps],
+        ["manifest → pages", llm.docThenPagesIps],
+        ["pages only (never read a manifest)", llm.pageOnlyIps],
+      ];
+      for (const [label, count] of discoveryRows) {
+        out.push(`  ${String(count).padStart(4, " ")}  ${label}`);
+      }
+
+      if (llm.docPaths.length > 0) {
+        out.push("");
+        out.push(p.dim("  manifests fetched"));
+        const maxDoc = Math.max(...llm.docPaths.map((d) => d.hits), 0);
+        for (const doc of llm.docPaths) {
+          const bar = renderBar(doc.hits, maxDoc, 14, p.magenta, p.dim);
+          out.push(
+            `  ${String(doc.hits).padStart(4, " ")}  ${doc.path.padEnd(28)}  ${bar}`,
+          );
+        }
+      }
+
+      if (llm.byAgent.length > 0) {
+        out.push("");
+        out.push(p.dim("  agents seen"));
+        const maxAgent = Math.max(...llm.byAgent.map((a) => a.requests), 0);
+        const agentWidth = Math.max(
+          ...llm.byAgent.map((a) => a.agent.length),
+          8,
+        );
+        for (const agent of llm.byAgent) {
+          const bar = renderBar(agent.requests, maxAgent, 14, p.magenta, p.dim);
+          out.push(
+            `  ${String(agent.requests).padStart(4, " ")}  ${agent.agent.padEnd(agentWidth)}  ${p.dim(`${agent.uniqueIps} IPs`.padStart(7, " "))}  ${bar}`,
+          );
+        }
+      }
+
+      if (llm.recentReads.length > 0) {
+        out.push("");
+        out.push(
+          p.dim(`  recent AI reads (up to ${opts.limit})`),
+        );
+        const timeWidth = 11;
+        const ipWidth = Math.max(
+          15,
+          ...llm.recentReads.map((r) => r.ip.length),
+        );
+        const pathWidth = Math.max(
+          16,
+          ...llm.recentReads.map((r) => r.path.length),
+        );
+        for (const read of llm.recentReads) {
+          out.push(
+            `  ${p.dim(formatShortTime(read.ts, opts.local).padEnd(timeWidth))}  ${read.ip.padEnd(ipWidth)}  ${p.magenta(read.path.padEnd(pathWidth))}  ${read.agent}`,
+          );
+        }
+      }
+
+      if (llm.referrals.views > 0) {
+        out.push("");
+        out.push(p.bold("Humans arriving from AI answers"));
+        const maxSrc = Math.max(
+          ...llm.referrals.bySource.map((s) => s.views),
+          0,
+        );
+        for (const src of llm.referrals.bySource) {
+          const bar = renderBar(src.views, maxSrc, 14, p.green, p.dim);
+          out.push(
+            `  ${String(src.views).padStart(4, " ")}  ${src.source.padEnd(14)}  ${bar}`,
+          );
+        }
+        out.push(
+          p.dim(
+            `  ${llm.referrals.views} visits from AI assistants across ${llm.referrals.uniqueIps} IPs`,
+          ),
+        );
+      }
+    }
+
+    if (raw.soft404.requests > 0) {
+      const s404 = raw.soft404;
+      out.push("");
+      out.push(p.bold("Soft 404s (document path served the HTML fallback)"));
+      out.push(
+        p.dim(
+          "  Caddy try_files falls back to /index.html, so these 200s contain no document.",
+        ),
+      );
+      out.push(
+        `  ${"fallback responses".padEnd(22)} ${String(s404.requests).padStart(4, " ")}  ${p.dim(`${s404.uniqueIps} IPs`)}`,
+      );
+      const rowsShown = s404.byPath.slice(0, 5);
+      const maxPath = Math.max(...rowsShown.map((r) => r.hits), 0);
+      const pathWidth = Math.max(...rowsShown.map((r) => r.path.length), 16);
+      for (const row of rowsShown) {
+        const bar = renderBar(row.hits, maxPath, 14, p.yellow, p.dim);
+        out.push(
+          `  ${String(row.hits).padStart(4, " ")}  ${row.path.padEnd(pathWidth)}  ${bar}`,
+        );
+      }
+      if (s404.hard404 > 0) {
+        out.push(
+          p.dim(`  plus ${s404.hard404} properly hard 404s (status 404)`),
+        );
+      }
     }
 
     if (raw.topReferrers.length > 0) {
@@ -978,7 +1517,13 @@ function renderReport(
     }
   } else if (!opts.noRaw && raw && !raw.present) {
     out.push("");
-    out.push(p.dim("Raw Caddy access log was empty or unreadable."));
+    out.push(
+      p.dim(
+        opts.statsFile && !opts.logFile
+          ? "No access log supplied — add --log <file> for the raw-log split."
+          : "Raw Caddy access log was empty or unreadable.",
+      ),
+    );
   }
 
   return out.join("\n");
@@ -986,19 +1531,36 @@ function renderReport(
 
 async function main(): Promise<void> {
   const opts = parseArgs(process.argv.slice(2));
-  const { cmd, includeHourly, includeLog } = buildRemoteCommand(opts);
-  const rawOutput = await fetchRemoteData(opts.host, cmd);
-  const sections = splitSections(rawOutput);
+
+  /* Offline mode: read fixtures from disk instead of SSH, so the
+     classification can be exercised with synthetic traffic. */
+  const offline = Boolean(opts.logFile || opts.statsFile);
+  let sections: Record<string, string>;
+
+  if (offline) {
+    sections = {};
+    if (opts.statsFile) {
+      sections[SECTION_PRIMARY] = await Bun.file(opts.statsFile).text();
+    }
+    if (opts.logFile) {
+      sections[SECTION_LOG] = await Bun.file(opts.logFile).text();
+    }
+  } else {
+    const { cmd } = buildRemoteCommand(opts);
+    sections = splitSections(await fetchRemoteData(opts.host, cmd));
+  }
 
   const primary = parseStatsJson(sections[SECTION_PRIMARY]);
-  const hourly = includeHourly ? parseStatsJson(sections[SECTION_HOURLY]) : null;
-  const raw = includeLog ? analyzeRawLog(sections[SECTION_LOG], opts.limit) : null;
+  const hourly = parseStatsJson(sections[SECTION_HOURLY]);
+  const raw = opts.noRaw
+    ? null
+    : analyzeRawLog(sections[SECTION_LOG], opts.limit);
 
   if (opts.json) {
     console.log(
       JSON.stringify(
         {
-          host: opts.host,
+          host: offline ? "offline" : opts.host,
           timezone: opts.local ? localTzLabel() : "UTC",
           primary,
           hourly,
