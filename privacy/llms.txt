@@ -14,6 +14,7 @@ Canonical URL: https://usegati.com/privacy/
 - Limits — no sign-in credentials, no cross-site advertising tracking, no sale of the information, no hidden second cookie or analytics SDK.
 - On your device — local storage key gati-theme remembers the light/dark choice on the device only, read before paint to avoid a theme flash, never sent to a server.
 - One outside request — the footer "Featured on NewlyStartup" badge is an image served by newlystartup.com, so that server sees a request from the browser. No scripts, fonts or advertising pixels load from any other domain.
+- Server logs — the web server writes a line per request (IP address, page, time, user agent) to run and protect the site and count visits; it is not combined with the cookie to profile a visitor.
 - The app is different — the Gati workspace has a longer, canonical policy covering account information, workspace content and permissions, offline local copies, and BYOK AI requests, at https://app.usegati.com/privacy .
 - Contact — privacy@usegati.com, answered within 30 days. Effective 13 December 2026, part of the Gati Privacy Policy, version 1.0 (early preview). Terms: https://app.usegati.com/terms .
 
