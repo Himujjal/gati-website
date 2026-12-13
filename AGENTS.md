@@ -75,6 +75,16 @@ README.md             Human-facing summary (not published)
   rule existed, `/robots.txt` and `/sitemap.xml` returned the homepage HTML
   with HTTP 200 — a soft 404, which is why OAI-SearchBot never found the
   manifests. Do not reintroduce a blanket fallback.
+- **Edit the remote `Caddyfile` in place — never with `sed -i`, `mv`, or an
+  editor that writes a temp file and renames.** `~/gati-deploy/Caddyfile` is
+  bind-mounted as a *single file* into the `gati-caddy-1` container, so the
+  container holds the original inode; replacing the inode leaves Caddy serving
+  the old config while the host file looks correct (symptoms: a persistent
+  `Caddyfile input is not formatted` warning, or edits with no effect). Copy to
+  a temp file, edit that, then `cp` it back (truncates the same inode) and
+  `docker exec gati-caddy-1 caddy reload --config /etc/caddy/Caddyfile`. After
+  any inode change, `docker restart gati-caddy-1` so the mount re-binds, and
+  compare `sha256sum` on both sides to confirm.
 - **`index.html` advertises the manifest twice:** the AI-agent HTML comment on
   line 2 and `<link rel="alternate" type="text/plain" href="/llms.txt">` in
   `<head>`. Keep both when editing the head.
