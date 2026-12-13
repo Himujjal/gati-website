@@ -1589,5 +1589,135 @@
     window.requestAnimationFrame(howLoop);
   }
 
+  /* ---------- 10. Attribution (gati_attr) ----------
+     First/last touch from utm_*/ref URL params, persisted in the
+     gati_attr cookie (D1 contract: {id, first, last}, allowlist keys
+     only) so sign-up CTAs can hand the touch to the app. Written only
+     when params arrive (or a cookie already exists) — a bare visit
+     creates no empty touch. All storage access is fail-silent: blocked
+     cookies must never surface a console error or break the page. */
+  function truncateAttr(value) {
+    return typeof value === "string" ? value.slice(0, 160) : value;
+  }
+  function cleanTouch(touch) {
+    if (!touch || typeof touch !== "object") return null;
+    var clean = {};
+    var keys = ["source", "medium", "campaign", "ref", "landing"];
+    for (var i = 0; i < keys.length; i++) {
+      var v = touch[keys[i]];
+      if (typeof v === "string" && v) clean[keys[i]] = v.slice(0, 160);
+    }
+    if (typeof touch.ts === "number" && touch.ts > 0) clean.ts = touch.ts;
+    return Object.keys(clean).length ? clean : null;
+  }
+  function readAttributionCookie() {
+    try {
+      var parts = document.cookie ? document.cookie.split(";") : [];
+      for (var i = 0; i < parts.length; i++) {
+        var part = parts[i].replace(/^\s+/, "");
+        if (part.indexOf("gati_attr=") === 0) {
+          var parsed = JSON.parse(decodeURIComponent(part.slice("gati_attr=".length)));
+          if (!parsed || typeof parsed !== "object") return null;
+          return {
+            id: typeof parsed.id === "string" && parsed.id ? parsed.id.slice(0, 160) : null,
+            first: cleanTouch(parsed.first),
+            last: cleanTouch(parsed.last),
+          };
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+  function newAnonId() {
+    try {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+    } catch (e) {}
+    return (
+      Date.now().toString(36) + "-" +
+      Math.random().toString(36).slice(2) +
+      Math.random().toString(36).slice(2)
+    );
+  }
+  function writeAttributionCookie(payload) {
+    try {
+      var parts = [
+        "gati_attr=" + encodeURIComponent(JSON.stringify(payload)),
+        "Path=/",
+        "Max-Age=2592000",
+        "SameSite=Lax",
+      ];
+      if (window.location.protocol === "https:") parts.push("Secure");
+      var host = window.location.hostname || "";
+      if (host === "usegati.com" || host.slice(-12) === ".usegati.com") {
+        parts.push("Domain=.usegati.com");
+      }
+      document.cookie = parts.join("; ");
+    } catch (e) {}
+  }
+  function captureAttribution() {
+    var existing = readAttributionCookie();
+    var touch = null;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var fromParam = function (name) {
+        var v = params.get(name);
+        return v ? truncateAttr(v.trim()) : "";
+      };
+      var source = fromParam("utm_source");
+      var medium = fromParam("utm_medium");
+      var campaign = fromParam("utm_campaign");
+      var ref = fromParam("ref");
+      if (source || medium || campaign || ref) {
+        touch = { landing: truncateAttr(window.location.pathname), ts: Date.now() };
+        if (source) touch.source = source;
+        if (medium) touch.medium = medium;
+        if (campaign) touch.campaign = campaign;
+        if (ref) touch.ref = ref;
+        touch = cleanTouch(touch);
+      }
+    } catch (e) {}
+    if (!touch && !existing) return null;
+    if (!touch && existing) return existing; /* known visitor, no new campaign */
+    var payload = {
+      id: (existing && existing.id) || newAnonId(),
+      first: (existing && existing.first) || touch, /* first-touch is set-once */
+      last: touch,
+    };
+    writeAttributionCookie(payload);
+    return payload;
+  }
+  function rewriteSignupCtas(last) {
+    if (!last) return;
+    var pairs = [
+      ["utm_source", last.source],
+      ["utm_medium", last.medium],
+      ["utm_campaign", last.campaign],
+      ["ref", last.ref],
+    ].filter(function (pair) { return typeof pair[1] === "string" && pair[1]; });
+    if (!pairs.length) return;
+    var links = document.querySelectorAll('a[href^="https://app.usegati.com/sign-up"]');
+    Array.prototype.forEach.call(links, function (a) {
+      try {
+        var url = new URL(a.getAttribute("href"), window.location.href);
+        pairs.forEach(function (pair) {
+          if (!url.searchParams.has(pair[0])) url.searchParams.set(pair[0], pair[1]);
+        });
+        a.setAttribute("href", url.toString());
+      } catch (e) {}
+    });
+  }
+  try {
+    var attribution = captureAttribution();
+    var applyAttribution = function () {
+      rewriteSignupCtas(attribution && attribution.last);
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", applyAttribution);
+    } else {
+      applyAttribution();
+    }
+  } catch (e) {}
 
 })();
