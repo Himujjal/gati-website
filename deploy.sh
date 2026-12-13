@@ -13,7 +13,7 @@
 #   -m, --message <msg>    Commit message when working tree has changes
 #       --host <host>      SSH host alias (default: GATI_DEPLOY_HOST or gati-01)
 #       --no-verify        Skip the post-deploy HTTP check
-      --no-indexnow      Skip the post-deploy IndexNow submission
+#       --no-indexnow      Skip the post-deploy IndexNow submission
 #       --no-push          Skip committing and pushing git backup to main
 #   -h, --help             Show this help
 #
