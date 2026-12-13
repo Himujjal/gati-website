@@ -1597,7 +1597,7 @@
      creates no empty touch. All storage access is fail-silent: blocked
      cookies must never surface a console error or break the page. */
   function truncateAttr(value) {
-    return typeof value === "string" ? value.slice(0, 160) : value;
+    return typeof value === "string" ? value.slice(0, 128) : value;
   }
   function cleanTouch(touch) {
     if (!touch || typeof touch !== "object") return null;
@@ -1605,7 +1605,7 @@
     var keys = ["source", "medium", "campaign", "ref", "landing"];
     for (var i = 0; i < keys.length; i++) {
       var v = touch[keys[i]];
-      if (typeof v === "string" && v) clean[keys[i]] = v.slice(0, 160);
+      if (typeof v === "string" && v) clean[keys[i]] = v.slice(0, 128);
     }
     if (typeof touch.ts === "number" && touch.ts > 0) clean.ts = touch.ts;
     return Object.keys(clean).length ? clean : null;
@@ -1619,7 +1619,7 @@
           var parsed = JSON.parse(decodeURIComponent(part.slice("gati_attr=".length)));
           if (!parsed || typeof parsed !== "object") return null;
           return {
-            id: typeof parsed.id === "string" && parsed.id ? parsed.id.slice(0, 160) : null,
+            id: typeof parsed.id === "string" && parsed.id ? parsed.id.slice(0, 128) : null,
             first: cleanTouch(parsed.first),
             last: cleanTouch(parsed.last),
           };
@@ -1650,7 +1650,7 @@
       ];
       if (window.location.protocol === "https:") parts.push("Secure");
       var host = window.location.hostname || "";
-      if (host === "usegati.com" || host.slice(-12) === ".usegati.com") {
+      if (host === "usegati.com" || host === "app.usegati.com") {
         parts.push("Domain=.usegati.com");
       }
       document.cookie = parts.join("; ");
@@ -1682,7 +1682,7 @@
     if (!touch && existing) return existing; /* known visitor, no new campaign */
     var payload = {
       id: (existing && existing.id) || newAnonId(),
-      first: (existing && existing.first) || touch, /* first-touch is set-once */
+      first: (existing && existing.first && Object.keys(existing.first).length) ? existing.first : touch, /* first-touch is set-once */
       last: touch,
     };
     writeAttributionCookie(payload);
