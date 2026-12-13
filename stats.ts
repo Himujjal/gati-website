@@ -42,6 +42,8 @@ interface RootHit {
   ip: string;
   ua: string;
   ref: string;
+  /** Raw origin-form request URI (query string included, tag detection needs it). */
+  uri: string;
 }
 
 interface CategoryStats {
@@ -84,8 +86,14 @@ interface LlmSummary {
   docThenPagesIps: number;
   pageOnlyIps: number;
   referrals: {
+    /** Human visits carrying any AI signal: a tag, an assistant referrer, or both. */
     views: number;
     uniqueIps: number;
+    /** Of those views, how many were identified by a utm_source tag / android-app referrer. */
+    taggedViews: number;
+    taggedUniqueIps: number;
+    /** Visits that carried both a tag and an assistant referrer (dedupe proof). */
+    bothSignals: number;
     bySource: { source: string; views: number }[];
   };
 }
@@ -183,9 +191,11 @@ const VULN_PROBE_PREFIXES = [
 
 /* ---------- AI / LLM identification ----------
    The site ships llms.txt manifests (root, /pricing/, /about/, /products/…)
-   so agents stop scraping HTML. Three independent signals identify AI
-   traffic: a known AI user agent, a request for an llms.txt manifest, and a
-   referrer from an AI assistant (a human clicking through an answer).
+   so agents stop scraping HTML. Four independent signals identify AI
+   traffic: a known AI user agent, a request for an llms.txt manifest, a
+   referrer from an AI assistant (a human clicking through an answer), and a
+   utm_source tag on the request URI (a human clicking through an answer whose
+   referrer the assistant stripped — ChatGPT mostly does).
 
    AI user agents are matched BEFORE BOT_MARKERS: "bot" alone would swallow
    GPTBot/ClaudeBot/PerplexityBot into the generic bot bucket and hide the
@@ -233,7 +243,36 @@ const AI_REFERRER_HOSTS: { host: string; name: string }[] = [
   { host: "phind.com", name: "Phind" },
   { host: "poe.com", name: "Poe" },
   { host: "kagi.com", name: "Kagi" },
+  { host: "deepseek.com", name: "DeepSeek" },
   { host: "chat.mistral.ai", name: "Le Chat" },
+];
+
+/* utm_source values assistants append to the links they serve. ChatGPT is the
+   reason this exists: OpenAI tags every link it hands out with
+   utm_source=chatgpt.com and mostly strips the Referer, so the referrer check
+   above sees a fraction of one percent of the traffic it actually earned.
+   Names deliberately match AI_REFERRER_HOSTS so both signals collapse into
+   one report row. */
+const AI_TAG_SOURCES: { tag: string; name: string }[] = [
+  { tag: "chatgpt.com", name: "ChatGPT" },
+  { tag: "chatgpt", name: "ChatGPT" },
+  { tag: "openai.com", name: "ChatGPT" },
+  { tag: "openai", name: "ChatGPT" },
+  { tag: "perplexity.ai", name: "Perplexity" },
+  { tag: "claude.ai", name: "Claude" },
+  { tag: "copilot.microsoft.com", name: "Copilot" },
+  { tag: "gemini.google.com", name: "Gemini" },
+  { tag: "grok.com", name: "Grok" },
+  { tag: "you.com", name: "You.com" },
+  { tag: "poe.com", name: "Poe" },
+  { tag: "kagi.com", name: "Kagi" },
+  { tag: "deepseek.com", name: "DeepSeek" },
+];
+
+/* The Android ChatGPT app sends a package-URI referrer instead of a site URL:
+   android-app://com.openai.chatgpt/ . Same signal as a tag, different shape. */
+const AI_ANDROID_APP_REFERRERS: { prefix: string; name: string }[] = [
+  { prefix: "android-app://com.openai.chatgpt", name: "ChatGPT" },
 ];
 
 /* Search/social crawlers that also touch llms.txt but are not AI readers.
@@ -311,6 +350,70 @@ function detectAiReferrer(referrer: string): string | null {
   for (const entry of AI_REFERRER_HOSTS) {
     if (host === entry.host || host.endsWith(`.${entry.host}`)) {
       return entry.name;
+    }
+  }
+  return null;
+}
+
+function decodeQueryComponent(value: string): string {
+  try {
+    return decodeURIComponent(value.replace(/\+/g, " "));
+  } catch {
+    return value;
+  }
+}
+
+/* Every value of one query parameter in an origin-form URI. Hand-rolled
+   rather than `new URL(uri)`: the log carries relative URIs like
+   "/pricing/?utm_source=chatgpt.com", which URL() rejects without a base. */
+function queryValues(uri: string, name: string): string[] {
+  const qIndex = uri.indexOf("?");
+  if (qIndex < 0) return [];
+  let query = uri.slice(qIndex + 1);
+  const hash = query.indexOf("#");
+  if (hash >= 0) query = query.slice(0, hash);
+
+  const values: string[] = [];
+  for (const pair of query.split("&")) {
+    if (!pair) continue;
+    const eq = pair.indexOf("=");
+    const key = eq < 0 ? pair : pair.slice(0, eq);
+    if (decodeQueryComponent(key).trim().toLowerCase() !== name) continue;
+    values.push(eq < 0 ? "" : decodeQueryComponent(pair.slice(eq + 1)));
+  }
+  return values;
+}
+
+/* A utm_source value reduced to a bare host: lowercase, no scheme, no leading
+   www., no path or trailing slash. */
+function normalizeAiTag(value: string): string {
+  let tag = value.trim().toLowerCase();
+  const scheme = tag.indexOf("://");
+  if (scheme >= 0) tag = tag.slice(scheme + 3);
+  const slash = tag.indexOf("/");
+  if (slash >= 0) tag = tag.slice(0, slash);
+  if (tag.startsWith("www.")) tag = tag.slice(4);
+  return tag;
+}
+
+/* A durable assistant signal that survives referrer stripping: the
+   utm_source tag an assistant puts on the links it serves, or the Android
+   app's package-URI referrer. Kept separate from detectAiReferrer because a
+   tagged visit often has no referrer at all, and a referrer visit may carry
+   no tag — the two are independent evidence for the same visit. */
+function detectAiTag(uri: string, referrer: string): string | null {
+  for (const value of queryValues(uri, "utm_source")) {
+    const normalized = normalizeAiTag(value);
+    if (!normalized) continue;
+    for (const entry of AI_TAG_SOURCES) {
+      if (normalized === entry.tag) return entry.name;
+    }
+  }
+
+  const ref = referrer.trim().toLowerCase();
+  if (ref) {
+    for (const entry of AI_ANDROID_APP_REFERRERS) {
+      if (ref.startsWith(entry.prefix)) return entry.name;
     }
   }
   return null;
@@ -680,7 +783,14 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
       docFirstIps: 0,
       docThenPagesIps: 0,
       pageOnlyIps: 0,
-      referrals: { views: 0, uniqueIps: 0, bySource: [] },
+      referrals: {
+        views: 0,
+        uniqueIps: 0,
+        taggedViews: 0,
+        taggedUniqueIps: 0,
+        bothSignals: 0,
+        bySource: [],
+      },
     },
     soft404: { requests: 0, uniqueIps: 0, byPath: [], hard404: 0 },
     topReferrers: [],
@@ -791,6 +901,7 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
         ip,
         ua: firstHeader(headers, "User-Agent") ?? "",
         ref: firstHeader(headers, "Referer") ?? "(direct)",
+        uri,
       });
     }
 
@@ -869,6 +980,7 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
   const llmAgentIps = new Set<string>();
   const aiReferralIps = new Set<string>();
   const aiReferralSources = new Map<string, number>();
+  const aiTaggedIps = new Set<string>();
 
   let fullBrowserViews = 0;
   let partialAssetViews = 0;
@@ -877,6 +989,8 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
   let filteredBotViews = 0;
   let llmAgentViews = 0;
   let aiReferralViews = 0;
+  let aiTaggedViews = 0;
+  let aiBothSignals = 0;
 
   const realVisits: RealVisit[] = [];
 
@@ -905,12 +1019,21 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
     refCounts.set(hit.ref, (refCounts.get(hit.ref) ?? 0) + 1);
 
     /* Humans who arrived from an AI answer still count as human traffic —
-       this just tags where the visit came from. */
-    const aiSource = detectAiReferrer(hit.ref);
+       this just tags where the visit came from. Two independent signals:
+       the assistant's referrer and the assistant's utm_source tag. A visit
+       carrying both is one visit, not two. */
+    const aiReferrer = detectAiReferrer(hit.ref);
+    const aiTag = detectAiTag(hit.uri, hit.ref);
+    const aiSource = aiTag ?? aiReferrer;
     if (aiSource) {
       aiReferralViews++;
       aiReferralIps.add(hit.ip);
       aiReferralSources.set(aiSource, (aiReferralSources.get(aiSource) ?? 0) + 1);
+    }
+    if (aiTag) {
+      aiTaggedViews++;
+      aiTaggedIps.add(hit.ip);
+      if (aiReferrer) aiBothSignals++;
     }
 
     const paths = ipPaths.get(hit.ip) ?? new Set<string>();
@@ -1003,6 +1126,9 @@ function analyzeRawLog(rawLog: string | undefined, limit: number): RawLogSummary
     referrals: {
       views: aiReferralViews,
       uniqueIps: aiReferralIps.size,
+      taggedViews: aiTaggedViews,
+      taggedUniqueIps: aiTaggedIps.size,
+      bothSignals: aiBothSignals,
       bySource: Array.from(aiReferralSources.entries())
         .sort((a, b) => b[1] - a[1])
         .slice(0, 6)
@@ -1420,23 +1546,36 @@ function renderReport(
           );
         }
       }
+    }
 
-      if (llm.referrals.views > 0) {
-        out.push("");
-        out.push(p.bold("Humans arriving from AI answers"));
-        const maxSrc = Math.max(
-          ...llm.referrals.bySource.map((s) => s.views),
-          0,
+    /* Deliberately outside the "AI / LLM reads" branch: these are humans
+       arriving from AI answers, not agent fetches, so a month in which
+       ChatGPT stripped every referrer still has to report its tagged visits
+       even if no crawler read a manifest. */
+    if (raw.llm.referrals.views > 0 || raw.llm.referrals.taggedViews > 0) {
+      const refs = raw.llm.referrals;
+      out.push("");
+      out.push(p.bold("Humans arriving from AI answers"));
+      const maxSrc = Math.max(...refs.bySource.map((s) => s.views), 0);
+      for (const src of refs.bySource) {
+        const bar = renderBar(src.views, maxSrc, 14, p.green, p.dim);
+        out.push(
+          `  ${String(src.views).padStart(4, " ")}  ${src.source.padEnd(14)}  ${bar}`,
         );
-        for (const src of llm.referrals.bySource) {
-          const bar = renderBar(src.views, maxSrc, 14, p.green, p.dim);
-          out.push(
-            `  ${String(src.views).padStart(4, " ")}  ${src.source.padEnd(14)}  ${bar}`,
-          );
-        }
+      }
+      out.push(
+        p.dim(
+          `  ${refs.views} visits from AI assistants across ${refs.uniqueIps} IPs`,
+        ),
+      );
+      if (refs.taggedViews > 0) {
+        const both =
+          refs.bothSignals > 0
+            ? ` · ${refs.bothSignals} had both signals`
+            : "";
         out.push(
           p.dim(
-            `  ${llm.referrals.views} visits from AI assistants across ${llm.referrals.uniqueIps} IPs`,
+            `  of which ${refs.taggedViews} came via a utm_source tag (referrer stripped)${both}`,
           ),
         );
       }

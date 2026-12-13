@@ -25,6 +25,7 @@
 - [Gati — One work suite instead of six](https://usegati.com/): Home page — suite overview, a live app preview (Chat, Tasks, Files, Ask Gati AI), why one shared database, use cases, pricing summary, open-source section, FAQ, and countdown to the January 1, 2027 release.
 - [About Gati — A Ghost & Steel product](https://usegati.com/about/): About Ghost & Steel's philosophy (local-first speed, openness, user sovereignty with open source and BYOK), architecture (Expo across Web, iOS, and Android; Flux sync engine; Elysia server over portable SQLite/PostgreSQL), the builders, and FAQ.
 - [Pricing — Gati workspaces](https://usegati.com/pricing/): Per-workspace pricing — Duo (free), Team, Unlimited, and Lifetime — with monthly and annual billing, a savings calculator, and a feature comparison against buying separate tools.
+- [Privacy & cookies — usegati.com](https://usegati.com/privacy/): What this website does with your information — one first-party gati_attr cookie lasting 30 days that records the campaign or referral that brought you here, a light/dark theme preference in local storage, no advertising trackers, and a pointer to the fuller app policy and terms.
 
 ## Pricing plans
 
@@ -68,6 +69,7 @@ page name; the URL is the manifest, not the HTML page.
 - [Site index](https://usegati.com/llms.txt): Full site index for AI agents (this file).
 - [About](https://usegati.com/about/llms.txt): About Gati — Ghost & Steel philosophy, architecture, builders, and FAQ.
 - [Pricing](https://usegati.com/pricing/llms.txt): Pricing — Duo, Team, Unlimited, and Lifetime per-workspace plans.
+- [Privacy](https://usegati.com/privacy/llms.txt): Privacy — the gati_attr cookie, local theme storage, and no advertising trackers.
 - [Products overview](https://usegati.com/products/llms.txt): Products overview — portfolio directory and shared suite contracts.
 - [Chat](https://usegati.com/products/chat/llms.txt): Chat — channels, DMs, and threaded replies.
 - [Projects & Tasks](https://usegati.com/products/tasks/llms.txt): Projects & Tasks — boards and the 5-level task tree.

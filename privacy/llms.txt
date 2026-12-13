@@ -1,0 +1,27 @@
+# Privacy & cookies — usegati.com | Ghost & Steel
+
+> usegati.com sets one first-party cookie, gati_attr, that lasts 30 days and records which campaign or referral brought a visitor to the site, plus a light/dark theme preference in browser local storage. The site uses no advertising trackers, sells no information, and hosts no third-party scripts.
+
+Canonical URL: https://usegati.com/privacy/
+
+## On this page
+
+- The cookie — gati_attr is first-party, written by the site's own script, scoped to .usegati.com, and expires 30 days after it is written.
+- What is inside — a random anonymous identifier, campaign source/medium/name (utm_source, utm_medium, utm_campaign), any referral code (ref), the landing page path, and a timestamp, stored as the first tagged visit (set once) and the most recent tagged visit.
+- Why — to understand which campaigns and referrals produce sign-ups, and to link that visit to an account when the visitor signs up.
+- When, and how long — a plain visit without campaign or referral parameters creates no cookie; it is written on a tagged visit and lasts 30 days. Clearing site data removes it early. It holds no sign-in credentials.
+- Handoff to the app — sign-up links on the site pass the stored tags to the app as query parameters, which is how the visit reaches an account.
+- Limits — no sign-in credentials, no cross-site advertising tracking, no sale of the information, no hidden second cookie or analytics SDK.
+- On your device — local storage key gati-theme remembers the light/dark choice on the device only, read before paint to avoid a theme flash, never sent to a server.
+- One outside request — the footer "Featured on NewlyStartup" badge is an image served by newlystartup.com, so that server sees a request from the browser. No scripts, fonts or advertising pixels load from any other domain.
+- The app is different — the Gati workspace has a longer, canonical policy covering account information, workspace content and permissions, offline local copies, and BYOK AI requests, at https://app.usegati.com/privacy .
+- Contact — privacy@usegati.com, answered within 30 days. Effective 13 December 2026, part of the Gati Privacy Policy, version 1.0 (early preview). Terms: https://app.usegati.com/terms .
+
+## Related
+
+- [Home](https://usegati.com/): Gati suite overview — one work suite instead of six subscriptions.
+- [About Gati](https://usegati.com/about/): Ghost & Steel philosophy, architecture, and the builders.
+- [Pricing — Gati workspaces](https://usegati.com/pricing/): Duo, Team, Unlimited, and Lifetime per-workspace plans.
+- [Products overview](https://usegati.com/products/): Portfolio directory and shared suite contracts.
+
+Full site index: https://usegati.com/llms.txt

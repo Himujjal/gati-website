@@ -35,6 +35,7 @@ products/calendar/index.html  Calendar
 products/email/index.html     Email
 products/crm/index.html       CRM
 products/agent/index.html     Ask Gati AI (BYOK)
+privacy/index.html            Privacy & cookies — the gati_attr cookie, local storage, no trackers
 404.html              Styled 404, served by Caddy handle_errors with a real 404 status (noindex)
 og/*.png              Per-page 1200×630 Open Graph cards (home, about, pricing, 7 modules)
 styles.css            Single shared stylesheet for every page (design tokens on :root)
@@ -56,6 +57,7 @@ stats.ts              Dev-only: terminal traffic dashboard for usegati.com (not 
 stats-fixtures/       Dev-only: synthetic Caddy log + series for stats.ts tests (not published)
 AGENTS.md             This file (not published)
 production-report.md  Production + SEO readiness report for stakeholders (not published)
+seo-keyword-guide.md  Keyword map, traps, 90-day plan, AI-search rules (not published)
 README.md             Human-facing summary (not published)
 ```
 

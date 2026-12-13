@@ -61,6 +61,10 @@ type Report = {
       recentReads: { agent: string; path: string }[];
       referrals: {
         views: number;
+        uniqueIps: number;
+        taggedViews: number;
+        taggedUniqueIps: number;
+        bothSignals: number;
         bySource: { source: string; views: number }[];
       };
     };
@@ -96,9 +100,9 @@ function soft404Hits(path: string): number {
 }
 
 console.log("fixture traffic (offline)");
-check("total requests parsed", raw.totalRequests, 30);
+check("total requests parsed", raw.totalRequests, 32);
 check("humans: full browser loads", raw.breakdown.fullBrowser.views, 2);
-check("humans: counted views", raw.countedViews, 2);
+check("humans: counted views", raw.countedViews, 4);
 
 console.log("\nAI / LLM split");
 check("AI manifest fetches", llm.docRequests, 9);
@@ -107,7 +111,7 @@ check("AI requests total", llm.totalRequests, 14);
 check("AI unique IPs", llm.uniqueIps, 6);
 check("discovery: manifest first", llm.docFirstIps, 2);
 check("discovery: manifest then pages", llm.docThenPagesIps, 1);
-check("discovery: pages only", llm.pageOnlyIps, 4);
+check("discovery: pages only", llm.pageOnlyIps, 6);
 check("root hits attributed to AI agents", raw.breakdown.llmAgent.views, 3);
 check("root hits left in the bot bucket", raw.breakdown.filteredBot.views, 4);
 
@@ -151,11 +155,26 @@ check(
 check("hard 404s counted separately", soft404.hard404, 2);
 
 console.log("\nAI referrals (humans from AI answers)");
-check("referral visits", llm.referrals.views, 1);
+check("referral visits", llm.referrals.views, 3);
+check("visits proven by a utm_source tag", llm.referrals.taggedViews, 2);
+check("tagged unique IPs", llm.referrals.taggedUniqueIps, 2);
+check("visits carrying both signals", llm.referrals.bothSignals, 1);
 check(
   "referral source",
   llm.referrals.bySource[0]?.source ?? "(none)",
   "ChatGPT",
+);
+check(
+  "tag and referrer collapse into one row",
+  llm.referrals.bySource.length,
+  1,
+);
+// referrer-only 1 + tagged 2 − both 1 = 3: the visit with both signals is
+// counted once, not twice.
+check(
+  "ChatGPT row counts each visit once",
+  llm.referrals.bySource[0]?.views ?? 0,
+  llm.referrals.views,
 );
 
 console.log("");
