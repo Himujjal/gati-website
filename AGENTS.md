@@ -58,6 +58,7 @@ stats-fixtures/       Dev-only: synthetic Caddy log + series for stats.ts tests 
 AGENTS.md             This file (not published)
 production-report.md  Production + SEO readiness report for stakeholders (not published)
 seo-keyword-guide.md  Keyword map, traps, 90-day plan, AI-search rules (not published)
+SEO-REGISTRATION.md  Search-engine registration checklist + verification tokens (not published)
 README.md             Human-facing summary (not published)
 ```
 

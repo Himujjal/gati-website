@@ -37,11 +37,13 @@ User-agent: Bytespider
 User-agent: cohere-ai
 User-agent: Diffbot
 User-agent: DuckAssistBot
+User-agent: DuckDuckBot
 User-agent: Firecrawl
 User-agent: MistralAI
 User-agent: MistralAI-Index
 User-agent: MistralAI-User
 User-agent: MistralAI-Training
+User-agent: Kagibot
 User-agent: KimiBot
 User-agent: Kimi-SearchBot
 User-agent: Kimi-User
@@ -49,7 +51,10 @@ User-agent: Timpibot
 User-agent: YouBot
 User-agent: Yeti
 User-agent: Baiduspider
+User-agent: Baiduspider-render
 User-agent: SeznamBot
+User-agent: YandexBot
+User-agent: YandexMobileBot
 User-agent: MojeekBot
 Allow: /
 

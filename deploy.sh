@@ -218,6 +218,7 @@ RSYNC_ARGS=(
   --exclude='stats-fixtures'
   --exclude='production-report.md'
   --exclude='seo-keyword-guide.md'
+  --exclude='SEO-REGISTRATION.md'
   --exclude='indexnow.sh'
   --exclude='*.log'
   --exclude='*.bak'
