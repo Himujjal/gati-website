@@ -111,6 +111,14 @@
     document.addEventListener("click", function (e) {
       if (!drop.contains(e.target)) setDrop(false);
     });
+    /* Picking an item closes the panel. Ordinary links navigate away, but
+       a modified click (new tab) or same-page anchor would otherwise leave
+       the menu open behind the click. */
+    drop.addEventListener("click", function (e) {
+      if (!e.target.closest("a[href]")) return;
+      if (dropBtn.contains(e.target)) return;
+      setDrop(false);
+    });
     /* Pointer: fine pointers only — on touch, tap-to-toggle (click)
        plus focus handling below drive the menu instead. */
     drop.addEventListener("pointerenter", function () {
@@ -166,10 +174,56 @@
     burger.setAttribute("aria-expanded", String(open));
   }
   if (burger && drawer) {
-    burger.addEventListener("click", function () {
-      setDrawer(!drawer.classList.contains("is-open"));
+    burger.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = !drawer.classList.contains("is-open");
+      /* Only one menu at a time: opening the drawer retires the
+         Products dropdown, and vice versa (see the dropdown handlers). */
+      if (open) setDrop(false);
+      setDrawer(open);
+    });
+    /* Any item inside the drawer — nav link, in-page anchor, or CTA —
+       closes it. Without this, same-page anchors ("/#pricing") leave the
+       drawer open covering the content it just scrolled to. */
+    drawer.addEventListener("click", function (e) {
+      var item = e.target.closest("a[href], button");
+      if (item) setDrawer(false);
+    });
+    /* Tapping the page body outside the navbar closes the drawer too,
+       so it never strands open over the content on a phone. */
+    var mastheadEl = document.querySelector(".masthead");
+    document.addEventListener("click", function (e) {
+      if (!drawer.classList.contains("is-open")) return;
+      if (mastheadEl && mastheadEl.contains(e.target)) return;
+      setDrawer(false);
     });
   }
+
+  /* Crossing the 860px breakpoint swaps one menu for the other (desktop
+     Products dropdown above, burger drawer below). Clear whichever menu
+     is now out of reach so a rotated phone or resized window never lands
+     on a panel that is already open but has no visible trigger. */
+  var desktopNavQuery = window.matchMedia("(min-width: 860px)");
+  function syncMenusToViewport() {
+    if (desktopNavQuery.matches) setDrawer(false);
+    else setDrop(false);
+  }
+  if (typeof desktopNavQuery.addEventListener === "function") {
+    desktopNavQuery.addEventListener("change", syncMenusToViewport);
+  } else if (typeof desktopNavQuery.addListener === "function") {
+    desktopNavQuery.addListener(syncMenusToViewport); /* Older Safari */
+  }
+  /* Resize path: some mobile browsers and rotations update the viewport
+     without delivering a matchMedia change to an already-created query,
+     so pair it with a frame-throttled resize check. */
+  var menuSyncFrame = 0;
+  window.addEventListener("resize", function () {
+    if (menuSyncFrame) return;
+    menuSyncFrame = window.requestAnimationFrame(function () {
+      menuSyncFrame = 0;
+      syncMenusToViewport();
+    });
+  });
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
