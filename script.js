@@ -1590,7 +1590,7 @@
   }
 
   /* ---------- 10. Attribution (gati_attr) ----------
-     First/last touch from utm_*/ref URL params, persisted in the
+     First/last touch from utm and ref URL params, persisted in the
      gati_attr cookie (D1 contract: {id, first, last}, allowlist keys
      only) so sign-up CTAs can hand the touch to the app. Written only
      when params arrive (or a cookie already exists) — a bare visit
