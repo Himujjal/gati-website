@@ -35,8 +35,11 @@ products/calendar/index.html  Calendar
 products/email/index.html     Email
 products/crm/index.html       CRM
 products/agent/index.html     Ask Gati AI (BYOK)
+404.html              Styled 404, served by Caddy handle_errors with a real 404 status (noindex)
+og/*.png              Per-page 1200×630 Open Graph cards (home, about, pricing, 7 modules)
 styles.css            Single shared stylesheet for every page (design tokens on :root)
 script.js             Single shared script, loaded with defer (see hooks below)
+hero-mesh.js          Homepage hero mesh animation, loaded with defer (home only)
 favicon.ico           Site icon (16/32/48px, copied from ../assets)
 favicon-32x32.png     Site icon, PNG 32px (copied from ../assets)
 gati-mark-light.png   Brand mark (light theme)  ┐ toggled by [data-theme]
@@ -50,6 +53,7 @@ run.sh                Dev-only: local server with live reload (not published)
 stats.ts              Dev-only: terminal traffic dashboard for usegati.com (not published)
 stats-fixtures/       Dev-only: synthetic Caddy log + series for stats.ts tests (not published)
 AGENTS.md             This file (not published)
+production-report.md  Production + SEO readiness report for stakeholders (not published)
 README.md             Human-facing summary (not published)
 ```
 

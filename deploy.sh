@@ -209,6 +209,7 @@ RSYNC_ARGS=(
   --exclude='run.sh'
   --exclude='stats.ts'
   --exclude='stats-fixtures'
+  --exclude='production-report.md'
   --exclude='*.log'
   --exclude='*.bak'
   --exclude='*.tmp'
