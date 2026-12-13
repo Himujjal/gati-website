@@ -49,6 +49,8 @@ llms.txt              Root AI-agent manifest: Markdown index of every page
 robots.txt            Crawler policy — allow all, point AI agents at llms.txt, declare the sitemap
 sitemap.xml           Canonical URLs for search crawlers (hand-maintained, no lastmod)
 deploy.sh             Dev-only: deploy to gati-01 + git backup (not published)
+indexnow.sh           Dev-only: push changed URLs to IndexNow during deploy (not published)
+6a8591f5417ffa29546c19c920e4adc0.txt   IndexNow key file, served at /<key>.txt (published)
 run.sh                Dev-only: local server with live reload (not published)
 stats.ts              Dev-only: terminal traffic dashboard for usegati.com (not published)
 stats-fixtures/       Dev-only: synthetic Caddy log + series for stats.ts tests (not published)

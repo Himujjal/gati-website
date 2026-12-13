@@ -13,6 +13,7 @@
 #   -m, --message <msg>    Commit message when working tree has changes
 #       --host <host>      SSH host alias (default: GATI_DEPLOY_HOST or gati-01)
 #       --no-verify        Skip the post-deploy HTTP check
+      --no-indexnow      Skip the post-deploy IndexNow submission
 #       --no-push          Skip committing and pushing git backup to main
 #   -h, --help             Show this help
 #
@@ -28,6 +29,7 @@ set -euo pipefail
 DRY_RUN=0
 VERIFY=1
 PUSH=1
+INDEXNOW=1
 COMMIT_MSG=""
 HOST="${GATI_DEPLOY_HOST:-gati-01}"
 REMOTE_DIR="${REMOTE_DIR:-~/gati-deploy/website}"
@@ -49,6 +51,7 @@ Options:
   -m, --message <msg>    Commit message when working tree has changes
       --host <host>      SSH host alias (default: GATI_DEPLOY_HOST or gati-01)
       --no-verify        Skip the post-deploy HTTP check
+      --no-indexnow      Skip the post-deploy IndexNow submission
       --no-push          Skip committing and pushing git backup to main
   -h, --help             Show this help
 
@@ -85,6 +88,10 @@ while [ "$#" -gt 0 ]; do
       ;;
     --no-verify)
       VERIFY=0
+      shift
+      ;;
+    --no-indexnow)
+      INDEXNOW=0
       shift
       ;;
     --no-push)
@@ -210,6 +217,7 @@ RSYNC_ARGS=(
   --exclude='stats.ts'
   --exclude='stats-fixtures'
   --exclude='production-report.md'
+  --exclude='indexnow.sh'
   --exclude='*.log'
   --exclude='*.bak'
   --exclude='*.tmp'
@@ -224,7 +232,8 @@ else
   ssh -o BatchMode=yes -o ConnectTimeout=10 "$HOST" "mkdir -p $REMOTE_DIR"
 fi
 
-rsync "${RSYNC_ARGS[@]}" "$SCRIPT_DIR/" "${HOST}:${REMOTE_DIR}/"
+RSYNC_OUT="$(rsync "${RSYNC_ARGS[@]}" "$SCRIPT_DIR/" "${HOST}:${REMOTE_DIR}/")"
+printf '%s\n' "$RSYNC_OUT"
 
 if [ "$DRY_RUN" -eq 1 ]; then
   if [ "$PUSH" -eq 1 ]; then
@@ -247,6 +256,10 @@ if [ "$VERIFY" -eq 1 ]; then
   esac
 else
   echo "==> Deploy complete: $SITE_URL (HTTP check skipped)"
+fi
+
+if [ "$INDEXNOW" -eq 1 ] && [ -x "$SCRIPT_DIR/indexnow.sh" ]; then
+  printf '%s\n' "$RSYNC_OUT" | "$SCRIPT_DIR/indexnow.sh" --stdin
 fi
 
 if [ "$PUSH" -eq 1 ]; then

@@ -4007,10 +4007,11 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
 .ledger-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   gap: 1rem;
   margin-top: 1rem;
 }
-@media (min-width: 721px) {
+@media (min-width: 860px) {
   .ledger-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); }
 }
 .ledger-panel {
@@ -4041,11 +4042,11 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
   line-height: 1.55;
   color: var(--ink-2);
 }
+.ledger-panel--stack .ledger-list li { font-size: 0.95rem; }
 .ledger-list li:last-child { border-bottom: 0; padding-bottom: 0.05rem; }
 .ledger-list strong { display: block; font-weight: 600; color: var(--ink); }
-.ledger-list--gati li { color: var(--ink-2); }
 
-.ledger-faq { margin-top: 2rem; }
+.ledger-faq { margin-top: 2rem; max-width: 72ch; }
 .ledger-faq .faq { margin-top: 0.75rem; }
 
 @media (max-width: 420px) {
