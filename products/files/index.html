@@ -7,11 +7,12 @@
 <title>Gati Files, Docs, Sheets &amp; Slides — Drive &amp; Container Contract | Ghost &amp; Steel</title>
 <link rel="alternate" type="text/plain" href="/products/files/llms.txt" title="Gati Files llms.txt — per-page index for AI agents">
 <meta name="description" content="Gati Files: Space, Folder, and File on one permission ceiling — with resumable uploads, versioning, and native Docs, Sheets, and Slides.">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" id="csmeta" content="light dark">
+<meta name="theme-color" id="tcmeta" content="#f5f1ec">
 <link rel="canonical" href="https://usegati.com/products/files/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('gati-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>document.documentElement.classList.add('js');var t=null;try{t=localStorage.getItem('gati-theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var cs=document.getElementById('csmeta');if(cs)cs.setAttribute('content',t==='dark'?'only dark':'only light');var tc=document.getElementById('tcmeta');if(tc)tc.setAttribute('content',t==='dark'?'#121110':'#f5f1ec');</script>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -42,7 +43,7 @@
           <div class="nav-drop__foot"><span>Open-source release · Jan 1, 2027</span><a href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
         </div>
       </div>
-      <a class="nav__link" href="/#use-cases">Use Cases</a>
+      <a class="nav__link" href="/#how-it-works">How it works</a>
       <a class="nav__link" href="/#pricing">Pricing</a>
       <a class="nav__link" href="/#faq">FAQ</a>
     </nav>
@@ -55,7 +56,7 @@
   </div>
   <div class="mobile-drawer" id="mobile-drawer" data-drawer>
     <div class="mobile-drawer__group"><span class="mobile-drawer__label">Products</span><a href="/products/"><span>All Products Overview</span><span>→</span></a><a href="/products/chat/"><span>Chat</span></a><a href="/products/tasks/"><span>Projects &amp; Tasks</span></a><a href="/products/files/"><span>Files &amp; Docs</span></a><a href="/products/calendar/"><span>Calendar</span></a><a href="/products/email/"><span>Email</span></a><a href="/products/crm/"><span>CRM</span></a><a href="/products/agent/"><span>Ask Gati AI (BYOK)</span></a></div>
-    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Company</span><a href="/#use-cases"><span>Use Cases</span><span>→</span></a><a href="/#pricing"><span>Pricing</span><span>→</span></a><a href="/#faq"><span>FAQ</span><span>→</span></a></div>
+    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Company</span><a href="/#how-it-works"><span>How it works</span><span>→</span></a><a href="/#pricing"><span>Pricing</span><span>→</span></a><a href="/#faq"><span>FAQ</span><span>→</span></a></div>
     <div class="mobile-drawer__ctas"><a class="btn btn--primary" href="https://app.usegati.com/sign-up">Get started ↗</a><a class="btn btn--line" href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
   </div>
 </header>
@@ -93,77 +94,197 @@
             </div>
           </div>
           <ul class="appdemo__filelist" data-file-list>
-            <li class="appdemo__filerow" data-file="Release-checklist-Dec19.pdf" data-kind="pdf" data-size="248 KB" data-date="10 Dec">
-              <button class="appdemo__checkbtn" type="button" aria-pressed="false" aria-label="Select Release-checklist-Dec19.pdf"><span class="appdemo__check" aria-hidden="true"></span></button>
-              <button class="appdemo__openbtn" type="button" data-open-file><span class="appdemo__ftype" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h6"/></svg></span><span class="appdemo__fname">Release-checklist-Dec19.pdf</span></button>
-              <span class="appdemo__fsize">248 KB</span>
-              <span class="appdemo__fdate">10 Dec</span>
-              <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star Release-checklist-Dec19.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
-              <button class="appdemo__fdl" type="button" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download<svg class="appdemo__chevd" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
-              <button class="appdemo__fdots" type="button" aria-label="More actions for Release-checklist-Dec19.pdf" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+            <li class="appdemo__filetile appdemo__filetile--doc" data-file="Announcement post draft" data-kind="doc" data-size="37 KB" data-date="8 Dec">
+              <button class="appdemo__checkbtn appdemo__tilecheck" type="button" aria-pressed="false" aria-label="Select Announcement post draft"><span class="appdemo__check" aria-hidden="true"></span></button>
+              <button class="appdemo__openbtn appdemo__tileopen" type="button" data-open-file aria-label="Open Announcement post draft">
+                <span class="appdemo__tilepreview" aria-hidden="true"><svg class="appdemo__tilepvsvg" viewBox="0 0 160 96" fill="none" aria-hidden="true" focusable="false"><rect class="pv-page" x="54" y="10" width="52" height="76" rx="4"/><path class="pv-fold" d="M94 10v12h12"/><rect class="pv-ink" x="63" y="20" width="24" height="5" rx="2.5"/><rect class="pv-line" x="63" y="31" width="34" height="3.5" rx="1.75"/><rect class="pv-line" x="63" y="38.5" width="34" height="3.5" rx="1.75"/><rect class="pv-line" x="63" y="46" width="26" height="3.5" rx="1.75"/><rect class="pv-check" x="63" y="56" width="7" height="7" rx="1.5"/><rect class="pv-line" x="74" y="58" width="23" height="3.5" rx="1.75"/><rect class="pv-check" x="63" y="67" width="7" height="7" rx="1.5"/><rect class="pv-line" x="74" y="69" width="27" height="3.5" rx="1.75"/></svg></span>
+                <span class="appdemo__tilebody">
+                  <span class="appdemo__fname">Announcement post draft</span>
+                  <span class="appdemo__ftype appdemo__ftype--doc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 11h6M9 15h6M9 19h4"/></svg>Doc</span>
+                  <span class="appdemo__tilemeta"><span class="appdemo__fsize">37 KB</span><span class="appdemo__fmeta-sep" aria-hidden="true">·</span><span class="appdemo__fdate">8 Dec</span></span>
+                </span>
+              </button>
+              <div class="appdemo__tileactions">
+                <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star Announcement post draft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="appdemo__fdl appdemo__fdl--icon" type="button" data-download aria-label="Download Announcement post draft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                <button class="appdemo__fdots" type="button" aria-label="More actions for Announcement post draft" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+              </div>
             </li>
-            <li class="appdemo__filerow" data-file="beta-feedback-summary.pdf" data-kind="pdf" data-size="1.2 MB" data-date="10 Dec">
-              <button class="appdemo__checkbtn" type="button" aria-pressed="false" aria-label="Select beta-feedback-summary.pdf"><span class="appdemo__check" aria-hidden="true"></span></button>
-              <button class="appdemo__openbtn" type="button" data-open-file><span class="appdemo__ftype" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h6"/></svg></span><span class="appdemo__fname">beta-feedback-summary.pdf</span></button>
-              <span class="appdemo__fsize">1.2 MB</span>
-              <span class="appdemo__fdate">10 Dec</span>
-              <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star beta-feedback-summary.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
-              <button class="appdemo__fdl" type="button" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download</button>
-              <button class="appdemo__fdots" type="button" aria-label="More actions for beta-feedback-summary.pdf" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+            <li class="appdemo__filetile appdemo__filetile--sheet" data-file="Budget 2027" data-kind="sheet" data-size="148 KB" data-date="7 Dec">
+              <button class="appdemo__checkbtn appdemo__tilecheck" type="button" aria-pressed="false" aria-label="Select Budget 2027"><span class="appdemo__check" aria-hidden="true"></span></button>
+              <button class="appdemo__openbtn appdemo__tileopen" type="button" data-open-file aria-label="Open Budget 2027">
+                <span class="appdemo__tilepreview" aria-hidden="true"><svg class="appdemo__tilepvsvg" viewBox="0 0 160 96" fill="none" aria-hidden="true" focusable="false"><rect class="pv-soft" x="26" y="16" width="108" height="64" rx="4"/><rect class="pv-head" x="27" y="17" width="106" height="12" rx="3"/><path class="pv-grid" d="M53 16v64M80 16v64M107 16v64M26 29h108M26 42h108M26 55h108M26 68h108"/><rect class="pv-ink" x="32" y="35" width="15" height="3.5" rx="1.75"/><rect class="pv-line" x="59" y="48" width="19" height="3.5" rx="1.75"/><rect class="pv-line" x="86" y="61" width="13" height="3.5" rx="1.75"/><rect class="pv-line" x="32" y="61" width="11" height="3.5" rx="1.75"/><rect class="pv-page-outline" x="26" y="16" width="108" height="64" rx="4"/></svg></span>
+                <span class="appdemo__tilebody">
+                  <span class="appdemo__fname">Budget 2027</span>
+                  <span class="appdemo__ftype appdemo__ftype--sheet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Sheet</span>
+                  <span class="appdemo__tilemeta"><span class="appdemo__fsize">148 KB</span><span class="appdemo__fmeta-sep" aria-hidden="true">·</span><span class="appdemo__fdate">7 Dec</span></span>
+                </span>
+              </button>
+              <div class="appdemo__tileactions">
+                <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star Budget 2027"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="appdemo__fdl appdemo__fdl--icon" type="button" data-download aria-label="Download Budget 2027"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                <button class="appdemo__fdots" type="button" aria-label="More actions for Budget 2027" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+              </div>
             </li>
-            <li class="appdemo__filerow" data-file="invoice-1042-december.pdf" data-kind="pdf" data-size="96 KB" data-date="9 Dec">
-              <button class="appdemo__checkbtn" type="button" aria-pressed="false" aria-label="Select invoice-1042-december.pdf"><span class="appdemo__check" aria-hidden="true"></span></button>
-              <button class="appdemo__openbtn" type="button" data-open-file><span class="appdemo__ftype" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h6"/></svg></span><span class="appdemo__fname">invoice-1042-december.pdf</span></button>
-              <span class="appdemo__fsize">96 KB</span>
-              <span class="appdemo__fdate">9 Dec</span>
-              <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star invoice-1042-december.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
-              <button class="appdemo__fdl" type="button" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download</button>
-              <button class="appdemo__fdots" type="button" aria-label="More actions for invoice-1042-december.pdf" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+            <li class="appdemo__filetile appdemo__filetile--pdf" data-file="Release-checklist-Dec19.pdf" data-kind="pdf" data-size="248 KB" data-date="10 Dec">
+              <button class="appdemo__checkbtn appdemo__tilecheck" type="button" aria-pressed="false" aria-label="Select Release-checklist-Dec19.pdf"><span class="appdemo__check" aria-hidden="true"></span></button>
+              <button class="appdemo__openbtn appdemo__tileopen" type="button" data-open-file aria-label="Open Release-checklist-Dec19.pdf">
+                <span class="appdemo__tilepreview" aria-hidden="true"><svg class="appdemo__tilepvsvg" viewBox="0 0 160 96" fill="none" aria-hidden="true" focusable="false"><rect class="pv-page" x="56" y="10" width="48" height="76" rx="4"/><path class="pv-fold" d="M92 10v12h12"/><rect class="pv-ink" x="65" y="22" width="20" height="4.5" rx="2.25"/><rect class="pv-line" x="65" y="32" width="30" height="3.5" rx="1.75"/><rect class="pv-line" x="65" y="39.5" width="30" height="3.5" rx="1.75"/><rect class="pv-line" x="65" y="47" width="30" height="3.5" rx="1.75"/><rect class="pv-line" x="65" y="54.5" width="21" height="3.5" rx="1.75"/><rect class="pv-soft" x="58" y="67" width="44" height="16" rx="2"/><rect class="pv-line" x="65" y="73" width="18" height="3.5" rx="1.75"/><rect class="pv-page-outline" x="56" y="10" width="48" height="76" rx="4"/></svg></span>
+                <span class="appdemo__tilebody">
+                  <span class="appdemo__fname">Release-checklist-Dec19.pdf</span>
+                  <span class="appdemo__ftype appdemo__ftype--pdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h6"/></svg>PDF</span>
+                  <span class="appdemo__tilemeta"><span class="appdemo__fsize">248 KB</span><span class="appdemo__fmeta-sep" aria-hidden="true">·</span><span class="appdemo__fdate">10 Dec</span></span>
+                </span>
+              </button>
+              <div class="appdemo__tileactions">
+                <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star Release-checklist-Dec19.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="appdemo__fdl appdemo__fdl--icon" type="button" data-download aria-label="Download Release-checklist-Dec19.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                <button class="appdemo__fdots" type="button" aria-label="More actions for Release-checklist-Dec19.pdf" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+              </div>
             </li>
-            <li class="appdemo__filerow" data-file="launch-hero-screenshot.png" data-kind="image" data-size="2.4 MB" data-date="9 Dec">
-              <button class="appdemo__checkbtn" type="button" aria-pressed="false" aria-label="Select launch-hero-screenshot.png"><span class="appdemo__check" aria-hidden="true"></span></button>
-              <button class="appdemo__openbtn" type="button" data-open-file><span class="appdemo__ftype" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg></span><span class="appdemo__fname">launch-hero-screenshot.png</span></button>
-              <span class="appdemo__fsize">2.4 MB</span>
-              <span class="appdemo__fdate">9 Dec</span>
-              <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star launch-hero-screenshot.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
-              <button class="appdemo__fdl" type="button" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download</button>
-              <button class="appdemo__fdots" type="button" aria-label="More actions for launch-hero-screenshot.png" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+            <li class="appdemo__filetile appdemo__filetile--doc" data-file="Launch brief" data-kind="doc" data-size="28 KB" data-date="11 Dec">
+              <button class="appdemo__checkbtn appdemo__tilecheck" type="button" aria-pressed="false" aria-label="Select Launch brief"><span class="appdemo__check" aria-hidden="true"></span></button>
+              <button class="appdemo__openbtn appdemo__tileopen" type="button" data-open-file aria-label="Open Launch brief">
+                <span class="appdemo__tilepreview" aria-hidden="true"><svg class="appdemo__tilepvsvg" viewBox="0 0 160 96" fill="none" aria-hidden="true" focusable="false"><rect class="pv-page" x="54" y="10" width="52" height="76" rx="4"/><path class="pv-fold" d="M94 10v12h12"/><rect class="pv-ink" x="63" y="20" width="24" height="5" rx="2.5"/><rect class="pv-line" x="63" y="31" width="34" height="3.5" rx="1.75"/><rect class="pv-line" x="63" y="38.5" width="34" height="3.5" rx="1.75"/><rect class="pv-line" x="63" y="46" width="26" height="3.5" rx="1.75"/><rect class="pv-check" x="63" y="56" width="7" height="7" rx="1.5"/><rect class="pv-line" x="74" y="58" width="23" height="3.5" rx="1.75"/><rect class="pv-check" x="63" y="67" width="7" height="7" rx="1.5"/><rect class="pv-line" x="74" y="69" width="27" height="3.5" rx="1.75"/></svg></span>
+                <span class="appdemo__tilebody">
+                  <span class="appdemo__fname">Launch brief</span>
+                  <span class="appdemo__ftype appdemo__ftype--doc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 11h6M9 15h6M9 19h4"/></svg>Doc</span>
+                  <span class="appdemo__tilemeta"><span class="appdemo__fsize">28 KB</span><span class="appdemo__fmeta-sep" aria-hidden="true">·</span><span class="appdemo__fdate">11 Dec</span></span>
+                </span>
+              </button>
+              <div class="appdemo__tileactions">
+                <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star Launch brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="appdemo__fdl appdemo__fdl--icon" type="button" data-download aria-label="Download Launch brief"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                <button class="appdemo__fdots" type="button" aria-label="More actions for Launch brief" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+              </div>
             </li>
-            <li class="appdemo__filerow" data-file="announcement-post-draft.docx" data-kind="doc" data-size="37 KB" data-date="8 Dec">
-              <button class="appdemo__checkbtn" type="button" aria-pressed="false" aria-label="Select announcement-post-draft.docx"><span class="appdemo__check" aria-hidden="true"></span></button>
-              <button class="appdemo__openbtn" type="button" data-open-file><span class="appdemo__ftype" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h6"/></svg></span><span class="appdemo__fname">announcement-post-draft.docx</span></button>
-              <span class="appdemo__fsize">37 KB</span>
-              <span class="appdemo__fdate">8 Dec</span>
-              <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star announcement-post-draft.docx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
-              <button class="appdemo__fdl" type="button" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download</button>
-              <button class="appdemo__fdots" type="button" aria-label="More actions for announcement-post-draft.docx" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+            <li class="appdemo__filetile appdemo__filetile--sheet" data-file="Hiring plan 2027" data-kind="sheet" data-size="86 KB" data-date="9 Dec">
+              <button class="appdemo__checkbtn appdemo__tilecheck" type="button" aria-pressed="false" aria-label="Select Hiring plan 2027"><span class="appdemo__check" aria-hidden="true"></span></button>
+              <button class="appdemo__openbtn appdemo__tileopen" type="button" data-open-file aria-label="Open Hiring plan 2027">
+                <span class="appdemo__tilepreview" aria-hidden="true"><svg class="appdemo__tilepvsvg" viewBox="0 0 160 96" fill="none" aria-hidden="true" focusable="false"><rect class="pv-soft" x="26" y="16" width="108" height="64" rx="4"/><rect class="pv-head" x="27" y="17" width="106" height="12" rx="3"/><path class="pv-grid" d="M53 16v64M80 16v64M107 16v64M26 29h108M26 42h108M26 55h108M26 68h108"/><rect class="pv-ink" x="32" y="35" width="15" height="3.5" rx="1.75"/><rect class="pv-line" x="59" y="48" width="19" height="3.5" rx="1.75"/><rect class="pv-line" x="86" y="61" width="13" height="3.5" rx="1.75"/><rect class="pv-line" x="32" y="61" width="11" height="3.5" rx="1.75"/><rect class="pv-page-outline" x="26" y="16" width="108" height="64" rx="4"/></svg></span>
+                <span class="appdemo__tilebody">
+                  <span class="appdemo__fname">Hiring plan 2027</span>
+                  <span class="appdemo__ftype appdemo__ftype--sheet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Sheet</span>
+                  <span class="appdemo__tilemeta"><span class="appdemo__fsize">86 KB</span><span class="appdemo__fmeta-sep" aria-hidden="true">·</span><span class="appdemo__fdate">9 Dec</span></span>
+                </span>
+              </button>
+              <div class="appdemo__tileactions">
+                <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star Hiring plan 2027"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="appdemo__fdl appdemo__fdl--icon" type="button" data-download aria-label="Download Hiring plan 2027"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                <button class="appdemo__fdots" type="button" aria-label="More actions for Hiring plan 2027" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+              </div>
             </li>
-            <li class="appdemo__filerow" data-file="customer-interview-notes.pdf" data-kind="pdf" data-size="764 KB" data-date="8 Dec">
-              <button class="appdemo__checkbtn" type="button" aria-pressed="false" aria-label="Select customer-interview-notes.pdf"><span class="appdemo__check" aria-hidden="true"></span></button>
-              <button class="appdemo__openbtn" type="button" data-open-file><span class="appdemo__ftype" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h6"/></svg></span><span class="appdemo__fname">customer-interview-notes.pdf</span></button>
-              <span class="appdemo__fsize">764 KB</span>
-              <span class="appdemo__fdate">8 Dec</span>
-              <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star customer-interview-notes.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
-              <button class="appdemo__fdl" type="button" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download</button>
-              <button class="appdemo__fdots" type="button" aria-label="More actions for customer-interview-notes.pdf" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+            <li class="appdemo__filetile appdemo__filetile--pdf" data-file="beta-feedback-summary.pdf" data-kind="pdf" data-size="1.2 MB" data-date="10 Dec">
+              <button class="appdemo__checkbtn appdemo__tilecheck" type="button" aria-pressed="false" aria-label="Select beta-feedback-summary.pdf"><span class="appdemo__check" aria-hidden="true"></span></button>
+              <button class="appdemo__openbtn appdemo__tileopen" type="button" data-open-file aria-label="Open beta-feedback-summary.pdf">
+                <span class="appdemo__tilepreview" aria-hidden="true"><svg class="appdemo__tilepvsvg" viewBox="0 0 160 96" fill="none" aria-hidden="true" focusable="false"><rect class="pv-page" x="56" y="10" width="48" height="76" rx="4"/><path class="pv-fold" d="M92 10v12h12"/><rect class="pv-ink" x="65" y="22" width="20" height="4.5" rx="2.25"/><rect class="pv-line" x="65" y="32" width="30" height="3.5" rx="1.75"/><rect class="pv-line" x="65" y="39.5" width="30" height="3.5" rx="1.75"/><rect class="pv-line" x="65" y="47" width="30" height="3.5" rx="1.75"/><rect class="pv-line" x="65" y="54.5" width="21" height="3.5" rx="1.75"/><rect class="pv-soft" x="58" y="67" width="44" height="16" rx="2"/><rect class="pv-line" x="65" y="73" width="18" height="3.5" rx="1.75"/><rect class="pv-page-outline" x="56" y="10" width="48" height="76" rx="4"/></svg></span>
+                <span class="appdemo__tilebody">
+                  <span class="appdemo__fname">beta-feedback-summary.pdf</span>
+                  <span class="appdemo__ftype appdemo__ftype--pdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h6"/></svg>PDF</span>
+                  <span class="appdemo__tilemeta"><span class="appdemo__fsize">1.2 MB</span><span class="appdemo__fmeta-sep" aria-hidden="true">·</span><span class="appdemo__fdate">10 Dec</span></span>
+                </span>
+              </button>
+              <div class="appdemo__tileactions">
+                <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star beta-feedback-summary.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="appdemo__fdl appdemo__fdl--icon" type="button" data-download aria-label="Download beta-feedback-summary.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                <button class="appdemo__fdots" type="button" aria-label="More actions for beta-feedback-summary.pdf" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+              </div>
             </li>
-            <li class="appdemo__filerow" data-file="Budget-2027.xlsx" data-kind="sheet" data-size="148 KB" data-date="7 Dec">
-              <button class="appdemo__checkbtn" type="button" aria-pressed="false" aria-label="Select Budget-2027.xlsx"><span class="appdemo__check" aria-hidden="true"></span></button>
-              <button class="appdemo__openbtn" type="button" data-open-file><span class="appdemo__ftype" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span class="appdemo__fname">Budget-2027.xlsx</span></button>
-              <span class="appdemo__fsize">148 KB</span>
-              <span class="appdemo__fdate">7 Dec</span>
-              <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star Budget-2027.xlsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
-              <button class="appdemo__fdl" type="button" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download</button>
-              <button class="appdemo__fdots" type="button" aria-label="More actions for Budget-2027.xlsx" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+            <li class="appdemo__filetile appdemo__filetile--image" data-file="launch-hero-screenshot.png" data-kind="image" data-size="2.4 MB" data-date="9 Dec">
+              <button class="appdemo__checkbtn appdemo__tilecheck" type="button" aria-pressed="false" aria-label="Select launch-hero-screenshot.png"><span class="appdemo__check" aria-hidden="true"></span></button>
+              <button class="appdemo__openbtn appdemo__tileopen" type="button" data-open-file aria-label="Open launch-hero-screenshot.png">
+                <span class="appdemo__tilepreview" aria-hidden="true"><svg class="appdemo__tilepvsvg" viewBox="0 0 160 96" fill="none" aria-hidden="true" focusable="false"><rect class="pv-page" x="26" y="15" width="108" height="66" rx="5"/><circle class="pv-ink" cx="50" cy="36" r="6"/><path class="pv-mtn" d="M26 70 58 44l20 16 16-12 40 22"/><path class="pv-mtn2" d="M26 79 70 58l64 21"/><rect class="pv-page-outline" x="26" y="15" width="108" height="66" rx="5"/></svg></span>
+                <span class="appdemo__tilebody">
+                  <span class="appdemo__fname">launch-hero-screenshot.png</span>
+                  <span class="appdemo__ftype appdemo__ftype--image" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>Image</span>
+                  <span class="appdemo__tilemeta"><span class="appdemo__fsize">2.4 MB</span><span class="appdemo__fmeta-sep" aria-hidden="true">·</span><span class="appdemo__fdate">9 Dec</span></span>
+                </span>
+              </button>
+              <div class="appdemo__tileactions">
+                <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star launch-hero-screenshot.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="appdemo__fdl appdemo__fdl--icon" type="button" data-download aria-label="Download launch-hero-screenshot.png"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                <button class="appdemo__fdots" type="button" aria-label="More actions for launch-hero-screenshot.png" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+              </div>
             </li>
-            <li class="appdemo__filerow" data-file="onboarding-sequence-copy.docx" data-kind="doc" data-size="52 KB" data-date="7 Dec">
-              <button class="appdemo__checkbtn" type="button" aria-pressed="false" aria-label="Select onboarding-sequence-copy.docx"><span class="appdemo__check" aria-hidden="true"></span></button>
-              <button class="appdemo__openbtn" type="button" data-open-file><span class="appdemo__ftype" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h6"/></svg></span><span class="appdemo__fname">onboarding-sequence-copy.docx</span></button>
-              <span class="appdemo__fsize">52 KB</span>
-              <span class="appdemo__fdate">7 Dec</span>
-              <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star onboarding-sequence-copy.docx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
-              <button class="appdemo__fdl" type="button" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Download</button>
-              <button class="appdemo__fdots" type="button" aria-label="More actions for onboarding-sequence-copy.docx" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+            <li class="appdemo__filetile appdemo__filetile--doc" data-file="Team offsite notes" data-kind="doc" data-size="41 KB" data-date="6 Dec">
+              <button class="appdemo__checkbtn appdemo__tilecheck" type="button" aria-pressed="false" aria-label="Select Team offsite notes"><span class="appdemo__check" aria-hidden="true"></span></button>
+              <button class="appdemo__openbtn appdemo__tileopen" type="button" data-open-file aria-label="Open Team offsite notes">
+                <span class="appdemo__tilepreview" aria-hidden="true"><svg class="appdemo__tilepvsvg" viewBox="0 0 160 96" fill="none" aria-hidden="true" focusable="false"><rect class="pv-page" x="54" y="10" width="52" height="76" rx="4"/><path class="pv-fold" d="M94 10v12h12"/><rect class="pv-ink" x="63" y="20" width="24" height="5" rx="2.5"/><rect class="pv-line" x="63" y="31" width="34" height="3.5" rx="1.75"/><rect class="pv-line" x="63" y="38.5" width="34" height="3.5" rx="1.75"/><rect class="pv-line" x="63" y="46" width="26" height="3.5" rx="1.75"/><rect class="pv-check" x="63" y="56" width="7" height="7" rx="1.5"/><rect class="pv-line" x="74" y="58" width="23" height="3.5" rx="1.75"/><rect class="pv-check" x="63" y="67" width="7" height="7" rx="1.5"/><rect class="pv-line" x="74" y="69" width="27" height="3.5" rx="1.75"/></svg></span>
+                <span class="appdemo__tilebody">
+                  <span class="appdemo__fname">Team offsite notes</span>
+                  <span class="appdemo__ftype appdemo__ftype--doc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 11h6M9 15h6M9 19h4"/></svg>Doc</span>
+                  <span class="appdemo__tilemeta"><span class="appdemo__fsize">41 KB</span><span class="appdemo__fmeta-sep" aria-hidden="true">·</span><span class="appdemo__fdate">6 Dec</span></span>
+                </span>
+              </button>
+              <div class="appdemo__tileactions">
+                <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star Team offsite notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="appdemo__fdl appdemo__fdl--icon" type="button" data-download aria-label="Download Team offsite notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                <button class="appdemo__fdots" type="button" aria-label="More actions for Team offsite notes" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+              </div>
+            </li>
+            <li class="appdemo__filetile appdemo__filetile--sheet" data-file="Q1 revenue tracker" data-kind="sheet" data-size="112 KB" data-date="8 Dec">
+              <button class="appdemo__checkbtn appdemo__tilecheck" type="button" aria-pressed="false" aria-label="Select Q1 revenue tracker"><span class="appdemo__check" aria-hidden="true"></span></button>
+              <button class="appdemo__openbtn appdemo__tileopen" type="button" data-open-file aria-label="Open Q1 revenue tracker">
+                <span class="appdemo__tilepreview" aria-hidden="true"><svg class="appdemo__tilepvsvg" viewBox="0 0 160 96" fill="none" aria-hidden="true" focusable="false"><rect class="pv-soft" x="26" y="16" width="108" height="64" rx="4"/><rect class="pv-head" x="27" y="17" width="106" height="12" rx="3"/><path class="pv-grid" d="M53 16v64M80 16v64M107 16v64M26 29h108M26 42h108M26 55h108M26 68h108"/><rect class="pv-ink" x="32" y="35" width="15" height="3.5" rx="1.75"/><rect class="pv-line" x="59" y="48" width="19" height="3.5" rx="1.75"/><rect class="pv-line" x="86" y="61" width="13" height="3.5" rx="1.75"/><rect class="pv-line" x="32" y="61" width="11" height="3.5" rx="1.75"/><rect class="pv-page-outline" x="26" y="16" width="108" height="64" rx="4"/></svg></span>
+                <span class="appdemo__tilebody">
+                  <span class="appdemo__fname">Q1 revenue tracker</span>
+                  <span class="appdemo__ftype appdemo__ftype--sheet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>Sheet</span>
+                  <span class="appdemo__tilemeta"><span class="appdemo__fsize">112 KB</span><span class="appdemo__fmeta-sep" aria-hidden="true">·</span><span class="appdemo__fdate">8 Dec</span></span>
+                </span>
+              </button>
+              <div class="appdemo__tileactions">
+                <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star Q1 revenue tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="appdemo__fdl appdemo__fdl--icon" type="button" data-download aria-label="Download Q1 revenue tracker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                <button class="appdemo__fdots" type="button" aria-label="More actions for Q1 revenue tracker" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+              </div>
+            </li>
+            <li class="appdemo__filetile appdemo__filetile--pdf" data-file="invoice-1042-december.pdf" data-kind="pdf" data-size="96 KB" data-date="9 Dec">
+              <button class="appdemo__checkbtn appdemo__tilecheck" type="button" aria-pressed="false" aria-label="Select invoice-1042-december.pdf"><span class="appdemo__check" aria-hidden="true"></span></button>
+              <button class="appdemo__openbtn appdemo__tileopen" type="button" data-open-file aria-label="Open invoice-1042-december.pdf">
+                <span class="appdemo__tilepreview" aria-hidden="true"><svg class="appdemo__tilepvsvg" viewBox="0 0 160 96" fill="none" aria-hidden="true" focusable="false"><rect class="pv-page" x="56" y="10" width="48" height="76" rx="4"/><path class="pv-fold" d="M92 10v12h12"/><rect class="pv-ink" x="65" y="22" width="20" height="4.5" rx="2.25"/><rect class="pv-line" x="65" y="32" width="30" height="3.5" rx="1.75"/><rect class="pv-line" x="65" y="39.5" width="30" height="3.5" rx="1.75"/><rect class="pv-line" x="65" y="47" width="30" height="3.5" rx="1.75"/><rect class="pv-line" x="65" y="54.5" width="21" height="3.5" rx="1.75"/><rect class="pv-soft" x="58" y="67" width="44" height="16" rx="2"/><rect class="pv-line" x="65" y="73" width="18" height="3.5" rx="1.75"/><rect class="pv-page-outline" x="56" y="10" width="48" height="76" rx="4"/></svg></span>
+                <span class="appdemo__tilebody">
+                  <span class="appdemo__fname">invoice-1042-december.pdf</span>
+                  <span class="appdemo__ftype appdemo__ftype--pdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h6"/></svg>PDF</span>
+                  <span class="appdemo__tilemeta"><span class="appdemo__fsize">96 KB</span><span class="appdemo__fmeta-sep" aria-hidden="true">·</span><span class="appdemo__fdate">9 Dec</span></span>
+                </span>
+              </button>
+              <div class="appdemo__tileactions">
+                <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star invoice-1042-december.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="appdemo__fdl appdemo__fdl--icon" type="button" data-download aria-label="Download invoice-1042-december.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                <button class="appdemo__fdots" type="button" aria-label="More actions for invoice-1042-december.pdf" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+              </div>
+            </li>
+            <li class="appdemo__filetile appdemo__filetile--doc" data-file="Onboarding sequence copy" data-kind="doc" data-size="52 KB" data-date="7 Dec">
+              <button class="appdemo__checkbtn appdemo__tilecheck" type="button" aria-pressed="false" aria-label="Select Onboarding sequence copy"><span class="appdemo__check" aria-hidden="true"></span></button>
+              <button class="appdemo__openbtn appdemo__tileopen" type="button" data-open-file aria-label="Open Onboarding sequence copy">
+                <span class="appdemo__tilepreview" aria-hidden="true"><svg class="appdemo__tilepvsvg" viewBox="0 0 160 96" fill="none" aria-hidden="true" focusable="false"><rect class="pv-page" x="54" y="10" width="52" height="76" rx="4"/><path class="pv-fold" d="M94 10v12h12"/><rect class="pv-ink" x="63" y="20" width="24" height="5" rx="2.5"/><rect class="pv-line" x="63" y="31" width="34" height="3.5" rx="1.75"/><rect class="pv-line" x="63" y="38.5" width="34" height="3.5" rx="1.75"/><rect class="pv-line" x="63" y="46" width="26" height="3.5" rx="1.75"/><rect class="pv-check" x="63" y="56" width="7" height="7" rx="1.5"/><rect class="pv-line" x="74" y="58" width="23" height="3.5" rx="1.75"/><rect class="pv-check" x="63" y="67" width="7" height="7" rx="1.5"/><rect class="pv-line" x="74" y="69" width="27" height="3.5" rx="1.75"/></svg></span>
+                <span class="appdemo__tilebody">
+                  <span class="appdemo__fname">Onboarding sequence copy</span>
+                  <span class="appdemo__ftype appdemo__ftype--doc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 11h6M9 15h6M9 19h4"/></svg>Doc</span>
+                  <span class="appdemo__tilemeta"><span class="appdemo__fsize">52 KB</span><span class="appdemo__fmeta-sep" aria-hidden="true">·</span><span class="appdemo__fdate">7 Dec</span></span>
+                </span>
+              </button>
+              <div class="appdemo__tileactions">
+                <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star Onboarding sequence copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="appdemo__fdl appdemo__fdl--icon" type="button" data-download aria-label="Download Onboarding sequence copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                <button class="appdemo__fdots" type="button" aria-label="More actions for Onboarding sequence copy" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+              </div>
+            </li>
+            <li class="appdemo__filetile appdemo__filetile--pdf" data-file="customer-interview-notes.pdf" data-kind="pdf" data-size="764 KB" data-date="8 Dec">
+              <button class="appdemo__checkbtn appdemo__tilecheck" type="button" aria-pressed="false" aria-label="Select customer-interview-notes.pdf"><span class="appdemo__check" aria-hidden="true"></span></button>
+              <button class="appdemo__openbtn appdemo__tileopen" type="button" data-open-file aria-label="Open customer-interview-notes.pdf">
+                <span class="appdemo__tilepreview" aria-hidden="true"><svg class="appdemo__tilepvsvg" viewBox="0 0 160 96" fill="none" aria-hidden="true" focusable="false"><rect class="pv-page" x="56" y="10" width="48" height="76" rx="4"/><path class="pv-fold" d="M92 10v12h12"/><rect class="pv-ink" x="65" y="22" width="20" height="4.5" rx="2.25"/><rect class="pv-line" x="65" y="32" width="30" height="3.5" rx="1.75"/><rect class="pv-line" x="65" y="39.5" width="30" height="3.5" rx="1.75"/><rect class="pv-line" x="65" y="47" width="30" height="3.5" rx="1.75"/><rect class="pv-line" x="65" y="54.5" width="21" height="3.5" rx="1.75"/><rect class="pv-soft" x="58" y="67" width="44" height="16" rx="2"/><rect class="pv-line" x="65" y="73" width="18" height="3.5" rx="1.75"/><rect class="pv-page-outline" x="56" y="10" width="48" height="76" rx="4"/></svg></span>
+                <span class="appdemo__tilebody">
+                  <span class="appdemo__fname">customer-interview-notes.pdf</span>
+                  <span class="appdemo__ftype appdemo__ftype--pdf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6M9 17h6"/></svg>PDF</span>
+                  <span class="appdemo__tilemeta"><span class="appdemo__fsize">764 KB</span><span class="appdemo__fmeta-sep" aria-hidden="true">·</span><span class="appdemo__fdate">8 Dec</span></span>
+                </span>
+              </button>
+              <div class="appdemo__tileactions">
+                <button class="appdemo__fstar" type="button" aria-pressed="false" aria-label="Star customer-interview-notes.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+                <button class="appdemo__fdl appdemo__fdl--icon" type="button" data-download aria-label="Download customer-interview-notes.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></button>
+                <button class="appdemo__fdots" type="button" aria-label="More actions for customer-interview-notes.pdf" data-more><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+              </div>
             </li>
           </ul>
           </div>
@@ -172,7 +293,7 @@
           <div class="appdemo__editor" data-editor="doc" hidden>
             <div class="appdemo__edhead">
               <button class="appdemo__back" type="button" data-editor-back aria-label="Back to Files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>Files</button>
-              <input class="appdemo__edname" type="text" value="announcement-post-draft.docx" aria-label="Document name" data-doc-name>
+              <input class="appdemo__edname" type="text" value="Announcement post draft" aria-label="Document name" data-doc-name>
               <span class="appdemo__saved">Saved</span>
             </div>
             <div class="appdemo__edtools" role="toolbar" aria-label="Formatting">
@@ -209,7 +330,7 @@
           <div class="appdemo__editor" data-editor="sheet" hidden>
             <div class="appdemo__edhead">
               <button class="appdemo__back" type="button" data-editor-back aria-label="Back to Files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6"/></svg>Files</button>
-              <input class="appdemo__edname" type="text" value="Budget-2027.xlsx" aria-label="Spreadsheet name">
+              <input class="appdemo__edname" type="text" value="Budget 2027" aria-label="Spreadsheet name" data-sheet-name>
               <span class="appdemo__saved">Saved</span>
             </div>
             <div class="appdemo__edtools" role="toolbar" aria-label="Spreadsheet formatting">

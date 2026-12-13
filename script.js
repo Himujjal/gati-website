@@ -18,6 +18,15 @@
     themeBtn.setAttribute("aria-pressed", String(isDark));
     themeBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
   }
+  /* Keep the head chrome metas in step with the applied theme: the
+     color-scheme meta forbids UA algorithmic darkening for the chosen
+     scheme, and theme-color tints the browser toolbar/overscroll. */
+  function syncChromeMetas(theme) {
+    var csmeta = document.getElementById("csmeta");
+    if (csmeta) csmeta.setAttribute("content", theme === "dark" ? "only dark" : "only light");
+    var tcmeta = document.getElementById("tcmeta");
+    if (tcmeta) tcmeta.setAttribute("content", theme === "dark" ? "#121110" : "#f5f1ec");
+  }
   syncThemeBtn();
   var userPickedTheme = false;
   if (themeBtn) {
@@ -25,6 +34,7 @@
       var next = currentTheme() === "dark" ? "light" : "dark";
       userPickedTheme = true;
       root.setAttribute("data-theme", next);
+      syncChromeMetas(next);
       try { localStorage.setItem("gati-theme", next); } catch (e) {}
       syncThemeBtn();
     });
@@ -43,7 +53,9 @@
   var colorSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
   function onColorSchemeChange(event) {
     if (userPickedTheme || savedTheme()) return;
-    root.setAttribute("data-theme", event.matches ? "dark" : "light");
+    var osTheme = event.matches ? "dark" : "light";
+    root.setAttribute("data-theme", osTheme);
+    syncChromeMetas(osTheme);
     syncThemeBtn();
   }
   if (typeof colorSchemeQuery.addEventListener === "function") {
@@ -870,8 +882,20 @@
           if (nameInput) nameInput.value = currentFile;
           var heading = d$("[data-doc-heading]", ed);
           if (heading) {
-            heading.textContent = currentFile.indexOf("onboarding") === 0 ? "Onboarding sequence" : "Announcement draft";
+            var lowerName = currentFile.toLowerCase();
+            if (lowerName.indexOf("onboarding") !== -1) {
+              heading.textContent = "Onboarding sequence";
+            } else if (lowerName.indexOf("announcement") !== -1) {
+              heading.textContent = "Announcement draft";
+            } else {
+              var cleanName = currentFile.replace(/\.(docx?|gdoc)$/i, "").replace(/[-_]+/g, " ").trim();
+              heading.textContent = cleanName ? cleanName.charAt(0).toUpperCase() + cleanName.slice(1) : "Announcement draft";
+            }
           }
+        }
+        if (kind === "sheet") {
+          var sheetNameInput = d$("[data-sheet-name]", ed) || d$(".appdemo__edname", ed);
+          if (sheetNameInput) sheetNameInput.value = currentFile;
         }
         if (kind !== "doc" && kind !== "sheet") {
           d$all("[data-preview-name], [data-preview-name2]", ed).forEach(function (el) { el.textContent = currentFile; });
@@ -1260,5 +1284,256 @@
       if (fp && fp._editorOpen && fp._editorOpen() && fp._closeEditor) fp._closeEditor();
     });
   }
+
+  /* ---------- 9. How it works demo (One core, 3 steps) ----------
+     Own timer logic, deliberately separate from the generic [data-tabs]
+     hook above (this wrapper carries no data-tabs attribute). Autoplay
+     cycles only while the section is in view, pauses on hover/focus,
+     and locks paused on any manual control (tabs, trigger buttons,
+     BYOK pills, Pause). Under prefers-reduced-motion there is no
+     autocycling and no typing: step 1 renders fully and the tabs /
+     trigger buttons still advance manually. Guarded: no-op without
+     [data-how] on the page. */
+  var howRoot = document.querySelector("[data-how]");
+  if (howRoot) {
+    var howTabs = Array.prototype.slice.call(howRoot.querySelectorAll("[data-how-tab]"));
+    var howPanels = Array.prototype.slice.call(howRoot.querySelectorAll("[data-how-panel]"));
+    var howFills = howTabs.map(function (t) { return t.querySelector("[data-progress]"); });
+    var howStage = howRoot.querySelector("[data-how-stage]");
+    var pauseBtn = howRoot.querySelector("[data-how-pause]");
+    var replayBtn = howRoot.querySelector("[data-how-replay]");
+    var pauseIcon = pauseBtn ? pauseBtn.querySelector(".how__ic-pause") : null;
+    var playIcon = pauseBtn ? pauseBtn.querySelector(".how__ic-play") : null;
+    var turnBtn = howRoot.querySelector("[data-how-turn]");
+    var typedEl = howRoot.querySelector("[data-typed]");
+    var outputEl = howRoot.querySelector("[data-how-output]");
+    var postBtn = howRoot.querySelector("[data-how-post]");
+    var postLabel = postBtn ? postBtn.querySelector("[data-post-label]") : null;
+    var badgeEl = howRoot.querySelector("[data-byok-badge]");
+    var byokBtns = Array.prototype.slice.call(howRoot.querySelectorAll("[data-byok]"));
+    var BYOK_TEXT = {
+      deepseek: "Your key · api.deepseek.com · 0% markup",
+      claude: "Your key · api.anthropic.com · 0% markup",
+      openai: "Your key · api.openai.com · 0% markup",
+      local: "Your key · On this device · 0% markup"
+    };
+    var DURATIONS = [3200, 3400, 4500];
+    var typedText = typedEl ? typedEl.textContent.replace(/\s+/g, " ").trim() : "";
+
+    var howIdx = 0;
+    var howElapsed = 0;
+    var manualLock = false;
+    var hoverPause = false;
+    var focusPause = false;
+    var inView = false;
+    var lastTs = null;
+    var typeTimer = null;
+    var reduceHow = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function howPlaying() {
+      return !reduceHow && inView && !manualLock && !hoverPause && !focusPause && !document.hidden;
+    }
+    function updateProgress() {
+      howFills.forEach(function (fill, i) {
+        if (!fill) return;
+        var p = 0;
+        if (i < howIdx) p = 1;
+        else if (i === howIdx) p = reduceHow ? 1 : Math.min(1, howElapsed / DURATIONS[howIdx]);
+        fill.style.width = (p * 100) + "%";
+      });
+    }
+    function updateControls() {
+      var playing = howPlaying();
+      if (pauseBtn) {
+        pauseBtn.setAttribute("aria-pressed", String(manualLock));
+        pauseBtn.setAttribute("aria-label", playing ? "Pause autoplay" : "Play autoplay");
+      }
+      if (pauseIcon) pauseIcon.hidden = !playing;
+      if (playIcon) playIcon.hidden = playing;
+      if (replayBtn) replayBtn.hidden = playing;
+    }
+    function stopTyping() {
+      if (typeTimer) { clearInterval(typeTimer); typeTimer = null; }
+    }
+    function resetPost() {
+      if (postBtn) postBtn.classList.remove("is-posted");
+      if (postLabel) postLabel.textContent = "Post summary to #launch";
+    }
+    function startAgent() {
+      resetPost();
+      stopTyping();
+      if (!outputEl) return;
+      outputEl.classList.remove("is-shown");
+      if (!typedEl) { outputEl.classList.add("is-shown"); return; }
+      if (reduceHow) {
+        typedEl.textContent = typedText;
+        outputEl.classList.add("is-shown");
+        return;
+      }
+      typedEl.textContent = "";
+      var promptRow = typedEl.closest ? typedEl.closest(".how__prompt") : null;
+      if (promptRow) promptRow.classList.remove("is-done");
+      var n = 0;
+      typeTimer = setInterval(function () {
+        n += 1;
+        typedEl.textContent = typedText.slice(0, n);
+        if (n >= typedText.length) {
+          stopTyping();
+          if (promptRow) promptRow.classList.add("is-done");
+          outputEl.classList.add("is-shown");
+        }
+      }, 14);
+    }
+    function activateHow(idx, focusTab) {
+      howIdx = idx;
+      howElapsed = 0;
+      howTabs.forEach(function (t, i) {
+        var on = i === idx;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focusTab) t.focus();
+      });
+      howPanels.forEach(function (pnl, i) {
+        var on = i === idx;
+        pnl.hidden = !on;
+        pnl.classList.toggle("is-active", on);
+      });
+      if (turnBtn) turnBtn.classList.remove("is-pressed");
+      if (idx !== 2) stopTyping();
+      if (idx === 2) startAgent();
+      updateProgress();
+      updateControls();
+    }
+    function lockAndGo(idx) {
+      manualLock = true;
+      activateHow(idx, false);
+    }
+    function howLoop(ts) {
+      if (lastTs === null) lastTs = ts;
+      var dt = ts - lastTs;
+      lastTs = ts;
+      if (howPlaying()) {
+        if (dt > 250) dt = 0; /* tab was hidden / rAF stalled: don't lurch */
+        howElapsed += dt;
+        if (howIdx === 0 && turnBtn && howElapsed >= 2600 && howElapsed < DURATIONS[0]) {
+          turnBtn.classList.add("is-pressed");
+        }
+        if (howElapsed >= DURATIONS[howIdx]) {
+          activateHow((howIdx + 1) % howTabs.length, false);
+        }
+      }
+      updateProgress();
+      window.requestAnimationFrame(howLoop);
+    }
+
+    howTabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () { lockAndGo(idx); });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+        e.preventDefault();
+        var next = idx;
+        if (e.key === "ArrowRight") next = (idx + 1) % howTabs.length;
+        if (e.key === "ArrowLeft") next = (idx - 1 + howTabs.length) % howTabs.length;
+        if (e.key === "Home") next = 0;
+        if (e.key === "End") next = howTabs.length - 1;
+        manualLock = true;
+        activateHow(next, true);
+      });
+    });
+
+    Array.prototype.forEach.call(howRoot.querySelectorAll("[data-how-advance]"), function (btn) {
+      btn.addEventListener("click", function () {
+        btn.classList.add("is-pressed");
+        lockAndGo(parseInt(btn.getAttribute("data-how-advance"), 10) || 0);
+      });
+    });
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", function () {
+        manualLock = !manualLock;
+        updateControls();
+      });
+    }
+    if (replayBtn) {
+      replayBtn.addEventListener("click", function () {
+        manualLock = false;
+        activateHow(0, false);
+      });
+    }
+
+    if (howStage) {
+      howStage.addEventListener("mouseenter", function () { hoverPause = true; updateControls(); });
+      howStage.addEventListener("mouseleave", function () { hoverPause = false; updateControls(); });
+      howStage.addEventListener("focusin", function () { focusPause = true; updateControls(); });
+      howStage.addEventListener("focusout", function (e) {
+        if (e.relatedTarget && howStage.contains(e.relatedTarget)) return;
+        focusPause = false;
+        updateControls();
+      });
+    }
+
+    byokBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        manualLock = true;
+        byokBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+        var label = BYOK_TEXT[btn.getAttribute("data-byok")] || "";
+        if (badgeEl && label) badgeEl.textContent = label;
+        updateControls();
+      });
+    });
+
+    if (postBtn) {
+      postBtn.addEventListener("click", function () {
+        manualLock = true;
+        postBtn.classList.add("is-posted");
+        if (postLabel) postLabel.textContent = "Posted ✓";
+        updateControls();
+      });
+    }
+
+    /* Hover/focus highlights: source-thread row and context chips ring
+       the matching message/file inside the same panel. */
+    Array.prototype.forEach.call(howRoot.querySelectorAll("[data-hl]"), function (el) {
+      var panel = el.closest("[data-how-panel]") || howRoot;
+      var target = panel.querySelector('[data-hl-target="' + el.getAttribute("data-hl") + '"]');
+      if (!target) return;
+      var offTimer = null;
+      function on() {
+        if (offTimer) { clearTimeout(offTimer); offTimer = null; }
+        target.classList.add("is-hl");
+      }
+      function off() { target.classList.remove("is-hl"); }
+      el.addEventListener("mouseenter", on);
+      el.addEventListener("mouseleave", off);
+      el.addEventListener("focus", on);
+      el.addEventListener("blur", off);
+      el.addEventListener("click", function () {
+        on();
+        if (offTimer) clearTimeout(offTimer);
+        offTimer = setTimeout(off, 1200);
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      var howIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          inView = entry.intersectionRatio >= 0.35;
+          updateControls();
+        });
+      }, { threshold: [0, 0.35, 0.5] });
+      howIO.observe(howRoot.closest("section") || howRoot);
+    } else {
+      inView = true;
+    }
+    document.addEventListener("visibilitychange", function () { updateControls(); });
+
+    if (reduceHow) {
+      if (typedEl) typedEl.textContent = typedText;
+      if (outputEl) outputEl.classList.add("is-shown");
+    }
+    activateHow(0, false);
+    window.requestAnimationFrame(howLoop);
+  }
+
 
 })();

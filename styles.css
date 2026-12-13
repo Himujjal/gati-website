@@ -130,17 +130,18 @@
   --glass:          rgba(18, 17, 16, 0.75);
   --shadow-sm:      0 1px 2px rgba(0, 0, 0, 0.2);
   --shadow-lg:      0 8px 24px rgba(0, 0, 0, 0.35);
-  color-scheme: dark;
+  color-scheme: only dark;
 }
 
 :root[data-theme="light"] {
-  color-scheme: light;
+  color-scheme: only light;
 }
 
 /* ---------- Reset & Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
+  background-color: var(--bg);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
@@ -1735,7 +1736,7 @@ span.appdemo__rowchev { width: 13px; }
 }
 .appdemo__send svg { width: 14px; height: 14px; }
 
-/* Files · Recent (staging-07: dense rows — name, size, date, Download) */
+/* Files · Recent (grid of tiles — preview, name, type badge, size · date) */
 .appdemo__fileshead {
   display: flex;
   align-items: center;
@@ -1746,19 +1747,105 @@ span.appdemo__rowchev { width: 13px; }
   border-bottom: 1px solid var(--app-border);
 }
 .appdemo__title--sm { font-size: 14px; }
-.appdemo__filelist {
+.appdemo__pane .appdemo__filelist {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr));
+  grid-auto-rows: max-content;
+  gap: 0.65rem;
+  align-content: start;
+  padding: 0.85rem 0.9rem 1rem;
+  background: var(--app-bg);
 }
-.appdemo__filerow {
+.appdemo__filetile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-surface);
+  transition: border-color 0.16s var(--ease);
+}
+.appdemo__filetile:hover { border-color: var(--app-faint); }
+.appdemo__filetile.is-checked {
+  border-color: var(--app-fg);
+  background: color-mix(in srgb, var(--app-selected) 55%, var(--app-surface));
+}
+.appdemo__checkbtn.appdemo__tilecheck {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  z-index: 2;
+  padding: 0.28rem;
+  border: 1px solid var(--app-border);
+  border-radius: 50%;
+  background: var(--app-surface);
+  line-height: 0;
+}
+.appdemo__checkbtn.appdemo__tilecheck:hover { background: var(--app-surface-2); }
+.appdemo__checkbtn.appdemo__tilecheck:focus-visible { outline-offset: -2px; }
+.appdemo__openbtn.appdemo__tileopen {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  flex: 1 1 auto;
+}
+.appdemo__openbtn.appdemo__tileopen:focus-visible { outline-offset: -2px; }
+.appdemo__openbtn.appdemo__tileopen:hover .appdemo__fname { text-decoration: none; }
+.appdemo__tilepreview {
+  display: block;
+  flex: none;
+  height: 88px;
+  overflow: hidden;
+  background: var(--app-surface-2);
+  border-bottom: 1px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+}
+.appdemo__tilepvsvg { width: 100%; height: 100%; }
+.appdemo__tilepvsvg .pv-page { fill: var(--app-page-bg); }
+.appdemo__tilepvsvg .pv-page-outline { fill: none; stroke: var(--app-border); stroke-width: 1.2; }
+.appdemo__tilepvsvg .pv-soft { fill: var(--app-surface-3); }
+.appdemo__tilepvsvg .pv-head { fill: var(--app-surface-3); }
+.appdemo__tilepvsvg .pv-ink { fill: var(--app-fg); opacity: 0.68; }
+.appdemo__tilepvsvg .pv-line { fill: var(--app-muted); opacity: 0.45; }
+.appdemo__tilepvsvg .pv-fold { fill: none; stroke: var(--app-border); stroke-width: 1.2; }
+.appdemo__tilepvsvg .pv-check { fill: none; stroke: var(--app-check-border); stroke-width: 1.4; }
+.appdemo__tilepvsvg .pv-grid { fill: none; stroke: var(--app-border); stroke-width: 1.1; }
+.appdemo__tilepvsvg .pv-mtn { fill: none; stroke: var(--app-fg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+.appdemo__tilepvsvg .pv-mtn2 { fill: none; stroke: var(--app-muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.5; }
+.appdemo__tilebody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.32rem;
+  padding: 0.55rem 0.65rem 0.4rem;
+}
+.appdemo__tilemeta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  color: var(--app-muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.appdemo__fmeta-sep { color: var(--app-faint); }
+.appdemo__tileactions {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  min-width: 0;
-  padding: 0.5rem 0.9rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--app-border) 62%, transparent);
+  gap: 0.1rem;
+  flex: none;
+  padding: 0.3rem 0.45rem 0.45rem;
+  border-top: 1px solid color-mix(in srgb, var(--app-border) 62%, transparent);
+}
+.appdemo__tileactions .appdemo__fstar { margin-right: auto; }
+.appdemo__tileactions button:focus-visible { outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) {
+  .appdemo__filetile { transition: none; }
 }
 .appdemo__check {
   flex: none;
@@ -1768,41 +1855,48 @@ span.appdemo__rowchev { width: 13px; }
   border-radius: 50%;
 }
 .appdemo__ftype {
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   flex: none;
-  width: 26px;
-  height: 26px;
+  padding: 0.14rem 0.48rem;
   border: 1px solid var(--app-border);
-  border-radius: 6px;
-  background: var(--app-surface);
+  border-radius: 999px;
+  background: var(--app-surface-2);
   color: var(--app-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.25;
 }
-.appdemo__ftype svg { width: 14px; height: 14px; }
+.appdemo__filetile--doc .appdemo__ftype--doc,
+.appdemo__filetile--sheet .appdemo__ftype--sheet {
+  background: var(--app-surface-3);
+  border-color: var(--app-faint);
+  color: var(--app-fg);
+}
+.appdemo__ftype svg { width: 11px; height: 11px; flex: none; }
 .appdemo__fname {
-  flex: 1 1 auto;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  min-height: calc(2 * 1.3 * 13px);
   min-width: 0;
   color: var(--app-fg);
-  font-size: 13.5px;
-  font-weight: 500;
-  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
   overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 .appdemo__fsize {
-  flex: none;
-  width: 54px;
-  text-align: right;
   color: var(--app-muted);
-  font-size: 12.5px;
+  font-size: 11.5px;
   white-space: nowrap;
 }
 .appdemo__fdate {
-  flex: none;
-  width: 48px;
-  text-align: right;
   color: var(--app-muted);
-  font-size: 12.5px;
+  font-size: 11.5px;
   white-space: nowrap;
 }
 .appdemo__fstar { display: inline-flex; flex: none; color: var(--app-muted); }
@@ -1907,7 +2001,8 @@ span.appdemo__rowchev { width: 13px; }
   .appdemo__tabs { flex-wrap: nowrap; }
   .appdemo__chathead, .appdemo__pinned, .appdemo__fileshead, .appdemo__aihead { padding-inline: 0.65rem; }
   .appdemo__msgsinner { padding-inline: 0.65rem; }
-  .appdemo__filerow { padding-inline: 0.65rem; gap: 0.5rem; }
+  .appdemo__pane .appdemo__filelist { padding-inline: 0.65rem; gap: 0.55rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 152px), 1fr)); }
+  .appdemo__tilepreview { height: 76px; }
   /* AI body: top-anchored + scrollable on small screens (centered clipping would hide the card top) */
   .appdemo__aimain { justify-content: flex-start; }
 }
@@ -1915,9 +2010,8 @@ span.appdemo__rowchev { width: 13px; }
   .appdemo__aichips span { white-space: normal; text-align: center; }
 }
 @media (max-width: 460px) {
-  .appdemo__fdate, .appdemo__fdots { display: none; }
-  .appdemo__fsize { width: auto; }
-  .appdemo__fdl { font-weight: 500; }
+  .appdemo__pane .appdemo__filelist { grid-template-columns: repeat(auto-fill, minmax(min(100%, 140px), 1fr)); }
+  .appdemo__tilecheck { top: 0.3rem; left: 0.3rem; }
   .appdemo__msg, .appdemo__msg--other { max-width: 92%; }
   .appdemo__chan span { display: none; }
   .appdemo__aimain { padding: 0.75rem; }
@@ -2123,13 +2217,13 @@ button.appdemo__comp-ic:focus-visible, .appdemo__mic:focus-visible, .appdemo__se
 .appdemo__send:not(:disabled) { background: var(--app-own-bg); color: var(--app-own-fg); }
 button.appdemo__send { border: 0; cursor: pointer; }
 
-/* Files rows as buttons */
+/* Files tiles as buttons */
 .appdemo__filesmain { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
 .appdemo__openbtn {
   display: inline-flex; align-items: center; gap: 0.6rem; flex: 1 1 auto; min-width: 0;
   border: 0; background: transparent; color: inherit; cursor: pointer; text-align: left; padding: 0;
 }
-.appdemo__openbtn:hover .appdemo__fname { text-decoration: underline; text-underline-offset: 3px; }
+.appdemo__openbtn:not(.appdemo__tileopen):hover .appdemo__fname { text-decoration: underline; text-underline-offset: 3px; }
 .appdemo__checkbtn { display: inline-flex; flex: none; border: 0; background: transparent; cursor: pointer; padding: 0.15rem; border-radius: 50%; }
 .appdemo__checkbtn .appdemo__check { display: block; }
 .appdemo__checkbtn[aria-pressed="true"] .appdemo__check { background: var(--app-fg); border-color: var(--app-fg); position: relative; }
@@ -2137,7 +2231,7 @@ button.appdemo__send { border: 0; cursor: pointer; }
   content: "✓"; position: absolute; inset: 0; display: grid; place-items: center;
   font-size: 9px; font-weight: 700; color: var(--app-bg); line-height: 1;
 }
-.appdemo__filerow.is-checked { background: var(--app-selected); }
+.appdemo__filetile.is-checked { background: color-mix(in srgb, var(--app-selected) 55%, var(--app-surface)); }
 button.appdemo__fstar { border: 0; background: transparent; cursor: pointer; color: var(--app-muted); padding: 0.15rem; border-radius: 5px; display: inline-flex; }
 button.appdemo__fstar:hover { color: var(--app-fg); }
 button.appdemo__fstar[aria-pressed="true"] { color: var(--app-warning); }
@@ -2150,6 +2244,8 @@ button.appdemo__fdl {
 button.appdemo__fdl:hover { background: var(--app-surface-2); }
 button.appdemo__fdl svg { width: 14px; height: 14px; flex: none; }
 button.appdemo__fdl .appdemo__chevd { width: 11px; height: 11px; }
+button.appdemo__fdl--icon { color: var(--app-muted); padding: 0.3rem; line-height: 0; }
+button.appdemo__fdl--icon:hover { color: var(--app-fg); }
 button.appdemo__fdots { border: 0; background: transparent; cursor: pointer; color: var(--app-muted); padding: 0.2rem; border-radius: 5px; display: inline-flex; }
 button.appdemo__fdots:hover { color: var(--app-fg); background: var(--app-surface-2); }
 
@@ -2391,6 +2487,7 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
   button.appdemo__comp-ic { padding: 0.4rem; }
   .appdemo__mic, .appdemo__sendbtn, .appdemo__send { width: 38px; height: 38px; }
   .appdemo__checkbtn, button.appdemo__fstar, button.appdemo__fdots { padding: 0.45rem; }
+  .appdemo__checkbtn.appdemo__tilecheck { padding: 0.45rem; }
   button.appdemo__fdl { padding: 0.45rem 0.5rem; }
   .appdemo__groupchev, .appdemo__rowchev-btn { width: 24px; height: 24px; }
   .appdemo__pinchev, .appdemo__pinclose { width: 30px; height: 30px; }
@@ -2560,18 +2657,13 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
 }
 /* Subtle lift on hover/focus (specificity beats the [data-reveal] transform
    so the reveal passes through transform:none without blocking the lift).
-   Same treatment on section 02 .pillar and section 03 .key-card (hover-only,
-   non-interactive cards). */
-.bento a.card,
-.pillars .pillar[data-reveal],
-.keys-grid .key-card[data-reveal] {
+*/
+.bento a.card {
   transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease),
               transform 0.2s var(--ease), box-shadow 0.2s var(--ease), opacity 0.38s var(--ease);
 }
 .bento a.card:hover,
-.bento a.card:focus-visible,
-.pillars .pillar[data-reveal]:hover,
-.keys-grid .key-card[data-reveal]:hover {
+.bento a.card:focus-visible {
   border-color: var(--rule-strong);
   background: var(--surface);
   transform: translateY(-2px);
@@ -2650,75 +2742,6 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
 .card__cta span { transition: transform 0.18s var(--ease); }
 .card:hover .card__cta span { transform: translateX(3px); }
 
-/* ---------- Architecture Convergence Diagram ---------- */
-.arch-grid {
-  display: grid;
-  gap: 2rem;
-  align-items: center;
-}
-@media (min-width: 940px) {
-  .arch-grid { grid-template-columns: 1.05fr 0.95fr; gap: 3rem; }
-}
-
-.arch-diagram {
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  padding: 1.25rem;
-}
-.arch-svg { width: 100%; height: auto; }
-.arch-flow {
-  stroke: var(--rule-strong);
-  stroke-width: 1.5;
-  stroke-dasharray: 5 5;
-  fill: none;
-  animation: flowDash 18s linear infinite;
-}
-@keyframes flowDash {
-  to { stroke-dashoffset: -220; }
-}
-
-.pillars { display: grid; gap: 1.25rem; }
-.pillar {
-  padding: 1.1rem 1.2rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--rule);
-  background: var(--surface);
-}
-.pillar__num {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--ink-2);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.pillar__title {
-  font-family: var(--font-sans);
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  margin-top: 0.25rem;
-}
-.pillar p { margin-top: 0.4rem; font-size: 0.92rem; color: var(--ink-2); }
-
-.pull {
-  margin-top: clamp(2rem, 4vw, 3rem);
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--rule);
-  border-left: 2px solid var(--ink);
-  background: var(--surface);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  max-width: 64ch;
-}
-.pull p {
-  font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
-  line-height: 1.48;
-  letter-spacing: -0.015em;
-}
-
 /* ---------- Interactive Tabs (Sub-pages & Agent) ---------- */
 .tabs__bar {
   display: flex;
@@ -2754,191 +2777,6 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
   animation: panelFade 0.24s var(--ease) both;
 }
 
-.keys-grid {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1.5rem;
-}
-@media (min-width: 780px) {
-  .keys-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.key-card {
-  padding: 1.25rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--rule);
-  background: var(--surface);
-}
-.key-card__label {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-  padding-bottom: 0.6rem;
-  border-bottom: 1px solid var(--rule);
-}
-.key-card p { margin-top: 0.75rem; font-size: 0.93rem; color: var(--ink-2); }
-
-/* Quiet closing line at the end of section 03 */
-.agent__closing {
-  margin-top: clamp(2rem, 4vw, 3rem);
-  margin-inline: auto;
-  max-width: 46ch;
-  text-align: center;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--ink-2);
-}
-
-/* ---------- Section 04 · Cross-module AI panel ----------
-   One bordered panel on the tinted section: the areas Ask Gati can
-   search sit in the head, the sample questions and their sourced
-   answers sit in the body, so "six areas feeding one answer" reads
-   at a glance. Existing tokens only — surface on the tint, rule
-   borders, no new colour, gradient or shadow hue. */
-.agent-panel {
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
-  overflow: hidden;
-}
-.agent-panel__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.85rem 1.5rem;
-  padding: 1.1rem 1.25rem;
-  border-bottom: 1px solid var(--rule);
-  background: var(--surface-2);
-}
-.agent-panel__label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-.agent-panel__sub {
-  margin-top: 0.3rem;
-  max-width: 44ch;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-/* Suite areas as quiet chips — links to each product page, kept on
-   their own line under the heading on narrow screens. */
-.agent__areas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  max-width: 27rem;
-}
-.section .agent-panel .agent__areas a {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.34rem 0.65rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink-2);
-  font-size: 0.78rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: border-color 0.16s var(--ease), color 0.16s var(--ease), background-color 0.16s var(--ease);
-}
-.section .agent-panel .agent__areas a:hover {
-  border-color: var(--rule-strong);
-  background: var(--surface-2);
-  color: var(--ink);
-}
-.agent-panel__body { padding: 1.15rem 1.25rem 1.25rem; }
-.agent-panel__tabs-label {
-  margin-bottom: 0.6rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-/* Sample questions read as questions (pills), scoped to this panel
-   so the shared .tab-btn used elsewhere is untouched. */
-.agent-panel .tab-btn {
-  padding: 0.55rem 1rem;
-  border-radius: 999px;
-}
-.agent-answer {
-  max-width: 72ch;
-  font-size: 1.02rem;
-  line-height: 1.62;
-  color: var(--ink);
-}
-.agent-answer strong { font-weight: 600; }
-.agent__citations-label {
-  margin-top: 1.15rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.agent__citations { margin-top: 0.45rem; border-top: 1px solid var(--rule); }
-.agent__citation {
-  display: grid;
-  grid-template-columns: 6.75rem minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 0.5rem 1rem;
-  padding: 0.8rem 0;
-  border-bottom: 1px solid var(--rule);
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-.agent__citation-tag {
-  justify-self: start;
-  padding: 0.22rem 0.55rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: var(--surface-2);
-  color: var(--ink);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.agent__citation-text strong { color: var(--ink); font-weight: 600; }
-.agent__citation-link {
-  font-size: 0.84rem;
-  font-weight: 500;
-  white-space: nowrap;
-}
-.agent-panel__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  margin-top: 1.1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: var(--ink-2);
-}
-.agent-panel__foot p { max-width: 62ch; }
-@media (max-width: 640px) {
-  .agent-panel__head { padding: 1rem; }
-  .agent-panel__body { padding: 1rem; }
-  /* Tag + Open link share the first row; the source text wraps
-     underneath instead of squeezing into a narrow middle column. */
-  .agent__citation { grid-template-columns: minmax(0, 1fr) auto; }
-  .agent__citation-tag { grid-column: 1; grid-row: 1; }
-  .agent__citation-link { grid-column: 2; grid-row: 1; }
-  .agent__citation-text { grid-column: 1 / -1; grid-row: 2; }
-}
 
 /* ---------- Dark Release Band & Countdown ---------- */
 .band {
@@ -3073,34 +2911,528 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
   line-height: 1.58;
 }
 
-/* Use Cases (homepage #use-cases) — bullet lists in place of card paragraphs.
-   En-dash markers in the muted ink, text hanging aligned after the marker.
-   Cards pin their Explore link to the foot so rows stay even. */
-#use-cases .spec-card {
+/* How it works (homepage #how-it-works, section 02) — one core, three
+   steps re-skinned as pieces of the hero app demo: the step tabs sit
+   outside the frame in the appdemo switcher pill, and the frame is the
+   hero .stage--appdemo window (same 16px radius + shadow). Inside, panes
+   reuse the app's own component classes (.appdemo__chathead/__pinned/
+   __msg/__avatar/__bubble/__filetile/__composer/__card/__status/
+   __viewtoggle/__send) so type, spacing, radii and hairlines are the
+   app's; the .how__* rules below only adapt or add what the demo panes
+   don't have (step progress, standby/link pills, meta rows, agent
+   overlay, trust strip). Compact by design: header + switcher + frame
+   fit a 1440×900 viewport. */
+.how { padding-block: clamp(2.25rem, 4vw, 3rem); }
+.how__head { margin: 0.7rem 0 1.3rem; }
+.how__title { font-size: clamp(1.55rem, 2.6vw, 2.2rem); }
+.how__sub { margin-top: 0.5rem; font-size: 1rem; line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
+@media (min-width: 900px) {
+  .how__title, .how__sub { white-space: nowrap; }
+  .how__sub { max-width: none; }
+}
+/* Frame: the hero app stage verbatim (radius/shadow from .hero--centered
+   .stage, border/bg from .stage--appdemo). */
+.how__frame {
+  margin-top: 0;
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg), 0 20px 44px -18px color-mix(in srgb, var(--ink) 20%, transparent);
+  color: var(--app-fg);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.how__frame :focus-visible { outline-color: var(--app-fg); outline-offset: 2px; }
+/* Step switcher row above the frame, like .appdemo__switch in the hero:
+   the tabs container carries the switcher pill; controls sit right. */
+.how__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.how__tabs {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+.how__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: none;
+  padding: 0.36rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.how__tab:hover { background: var(--surface-2); color: var(--ink); }
+.how__tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.how__tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.how__tabnum { font-size: 10.5px; font-weight: 500; color: inherit; opacity: 0.6; }
+.how__tabshort { display: none; }
+.how__progress {
+  position: absolute;
+  left: 0.65rem; right: 0.65rem; bottom: 4px;
+  height: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  overflow: hidden;
+}
+.how__progress-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0.75;
+}
+.how__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  flex: none;
+}
+.how__rowbadge {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-2);
+  border-radius: 999px;
+  background: var(--surface-2);
+  padding: 0.3rem 0.65rem;
+  white-space: nowrap;
+}
+.how__iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; height: 34px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease), border-color 0.16s var(--ease);
+}
+.how__iconbtn[hidden] { display: none; }
+.how__iconbtn:hover { background: var(--surface-2); color: var(--ink); border-color: var(--rule-strong); }
+.how__iconbtn svg { width: 15px; height: 15px; }
+.how__ic-play[hidden] { display: none; }
+
+.how__stage {
+  position: relative;
+  height: 440px;
+  overflow: hidden;
+  background: var(--app-bg);
+}
+.how__panel { height: 100%; }
+.how__panel[hidden] { display: none; }
+.how__panel.is-active { animation: panelFade 0.22s var(--ease) both; }
+.how__split {
+  display: grid;
+  grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  height: 100%;
+}
+.how__split--dim { opacity: 0.6; }
+/* Panes are full-bleed like the demo panes (headers hairline edge-to-edge);
+   only the task pane pads its body, like the AI thread area. */
+.how__pane {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--app-bg);
+  color: var(--app-fg);
 }
-.spec-card__list {
-  margin-top: 0.55rem;
+.how__pane--task { border-left: 1px solid var(--app-border); padding: 0.7rem 0.9rem 0.8rem; }
+.how__pane--standby { align-items: center; justify-content: center; }
+.how__standby {
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-surface);
+  padding: 1rem 1.15rem;
+  text-align: center;
+  max-width: 30ch;
+}
+.how__standbyicon {
   display: grid;
-  gap: 0.4rem;
-  font-size: 0.92rem;
-  color: var(--ink-2);
-  line-height: 1.58;
+  place-items: center;
+  width: 40px; height: 40px;
+  margin: 0 auto 0.6rem;
+  border-radius: 50%;
+  background: var(--app-surface-2);
+  color: var(--app-muted);
 }
-.spec-card__list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.55rem;
-}
-.spec-card__list li::before {
-  content: "–";
+.how__standbyicon svg { width: 19px; height: 19px; }
+.how__standby .mono { font-size: 11.5px; font-weight: 600; color: var(--app-muted); }
+.how__standby p:last-child { margin-top: 0.35rem; font-size: 12.5px; color: var(--app-muted); line-height: 1.45; }
+
+/* Chat pane pieces reuse .appdemo__chathead/__chan/__pinned/__msgs/
+   __msgsinner/__msg/__avatar/__mname/__bubble/__composer verbatim. */
+.how__avatars { display: flex; align-items: center; flex: none; }
+.how__avatars span {
+  display: grid;
+  place-items: center;
   flex: none;
-  color: var(--ink-3);
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--app-avatar-border);
+  background: var(--app-surface-2);
+  color: var(--app-fg);
+  font-size: 9.5px;
+  font-weight: 700;
 }
-#use-cases .spec-card > p:last-child {
-  margin-top: auto;
-  padding-top: 0.9rem;
+.how__avatars span + span { margin-left: -5px; }
+.how__avatars .how__avatars-dev { width: 27px; height: 20px; border-radius: 999px; font-size: 7.5px; }
+/* Attachment inside the bubble, built as a compact Files tile
+   (.appdemo__filetile + tile preview graphic); shorter preview strip so
+   the bubble keeps chat proportions. */
+.how__file { margin-top: 0.5rem; }
+.how__filepreview { height: 88px; }
+.how__filebody {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--app-fg);
+}
+.how__filename { overflow-wrap: anywhere; }
+.how__filename span { color: var(--app-muted); font-weight: 400; }
+.how__fileid { margin-left: auto; font-size: 11px; font-weight: 400; color: var(--app-muted); white-space: nowrap; }
+.how__msg.is-hl, .how__file.is-hl {
+  outline: 2px solid var(--app-fg);
+  outline-offset: 2px;
+}
+/* Primary actions in the app's own button voice (.appdemo__approve-yes:
+   own-bg fill, 8px radius, opacity hover/press — no extra effects). */
+.how__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  margin-left: 1.75rem;
+  padding: 0.42rem 0.95rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--app-own-bg);
+  color: var(--app-own-fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.16s var(--ease);
+}
+.how__cta:hover { opacity: 0.88; }
+.how__cta.is-pressed { opacity: 0.78; }
+.how__cta--task { margin-left: 0; margin-top: 0; align-self: flex-start; }
+
+/* Task pane: date-pill link strip above a Tasks board card, meta rows as
+   hairline rows in the app's own row/label values. */
+.how__linkpill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  background: var(--app-surface-2);
+  color: var(--app-muted);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.how__linkdot { width: 6px; height: 6px; border-radius: 50%; background: var(--app-success); flex: none; }
+#how-panel-2 .how__pane--task { animation: howTaskIn 0.25s ease-out both; }
+@keyframes howTaskIn { from { opacity: 0.45; } to { opacity: 1; } }
+.how__taskcard { margin-top: 0.6rem; }
+.how__tasktitle { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; color: var(--app-fg); }
+.how__meta { margin: 0.15rem 0 0; }
+.how__metarow {
+  display: grid;
+  grid-template-columns: 7.2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--app-border) 62%, transparent);
+}
+.how__metarow:last-child { border-bottom: 0; }
+.how__metarow dt {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--app-muted);
+}
+.how__metarow dd { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; margin: 0; font-size: 12.5px; line-height: 1.4; min-width: 0; color: var(--app-fg); }
+.how__metaicon { width: 13px; height: 13px; flex: none; color: var(--app-muted); }
+.how__metabtn {
+  padding: 0.1rem 0.3rem;
+  margin: -0.1rem -0.3rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--app-fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--app-border);
+  cursor: pointer;
+}
+.how__metabtn:hover, .how__metabtn:focus-visible { text-decoration-color: var(--app-fg); background: var(--app-surface-2); }
+.how__metasub { display: block; width: 100%; padding-left: calc(13px + 0.45rem); font-size: 11px; color: var(--app-muted); }
+.how__tip { position: relative; cursor: help; }
+.how__tip::after {
+  content: attr(data-tip);
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  width: max-content;
+  max-width: 240px;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--app-border);
+  border-radius: 10px;
+  background: var(--app-surface);
+  box-shadow: var(--app-menu-shadow);
+  color: var(--app-fg);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.16s var(--ease), visibility 0.16s;
+  z-index: 3;
+}
+.how__tip:hover::after, .how__tip:focus-visible::after { opacity: 1; visibility: visible; }
+#how-panel-2 .how__pane--task .how__cta--task { margin-top: auto; }
+
+/* ⌘K agent panel: an AI-pane fragment floating over the dimmed split —
+   app-bg sheet, approve-card radius, menu shadow; inside it the app's
+   viewtoggle (BYOK), pill composer (prompt), suggestion chips and a
+   bot-bubble answer. */
+.how__agent {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 2;
+  width: min(540px, calc(100% - 1.8rem));
+  padding: 0.7rem 0.9rem 0.8rem;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+  background: var(--app-bg);
+  box-shadow: var(--app-menu-shadow);
+  color: var(--app-fg);
+  animation: howAgentIn 0.35s var(--ease) both;
+}
+@keyframes howAgentIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.how__agenthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55rem 1rem;
+}
+.how__agentname { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; }
+.how__agentsub { margin-top: 0.1rem; font-size: 12.5px; color: var(--app-muted); line-height: 1.35; }
+/* BYOK segmented control = the app's viewtoggle, in-button form. */
+.how__byok { flex: none; }
+.how__byok button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.6rem;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--app-muted);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+.how__byok button:hover { color: var(--app-fg); }
+.how__byok button[aria-pressed="true"] { background: var(--app-surface-2); color: var(--app-fg); font-weight: 600; }
+.how__byokbadge {
+  display: inline-flex;
+  margin-top: 0.55rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--app-surface-2);
+  color: var(--app-muted);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Typed prompt = the pill composer (.appdemo__composer) with a ⌘K chip. */
+.how__prompt { margin: 0.6rem 0 0; }
+.how__prompttext { flex: 1 1 auto; min-width: 0; font-size: 13px; color: var(--app-fg); overflow-wrap: anywhere; }
+.how__promptkbd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--app-muted);
+  flex: none;
+  padding: 0.1rem 0.35rem;
+  border-radius: 5px;
+  background: var(--app-surface-2);
+}
+.how__caret {
+  width: 7px; height: 14px;
+  flex: none;
+  background: var(--app-fg);
+  opacity: 0.7;
+  animation: howCaret 0.9s steps(1) infinite;
+}
+@keyframes howCaret { 0%, 49% { opacity: 0.7; } 50%, 100% { opacity: 0; } }
+.how__prompt.is-done .how__caret { display: none; }
+.how__promptsnd { flex: none; }
+.how__chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+.how__chips button {
+  padding: 0.36rem 0.7rem;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  background: var(--app-surface);
+  color: var(--app-fg);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s var(--ease);
+}
+.how__chips button:hover, .how__chips button:focus-visible { background: var(--app-surface-2); }
+/* Answer = the AI pane's bot bubble; the box itself stays hidden until
+   the typed prompt lands (no empty bubble during typing). */
+.how__output {
+  margin-top: 0.55rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 16px 16px 16px 6px;
+  background: var(--app-surface);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.how__output p { transition: opacity 0.3s var(--ease), transform 0.3s var(--ease); }
+.how__output p + p { margin-top: 0.35rem; }
+.how__output p strong { font-weight: 600; }
+.js .how__output { opacity: 0; transition: opacity 0.3s var(--ease); }
+.js .how__output.is-shown { opacity: 1; }
+.js .how__output p { opacity: 0; transform: translateY(4px); }
+.js .how__output.is-shown p { opacity: 1; transform: none; }
+.js .how__output.is-shown p:last-child { transition-delay: 0.18s; }
+.how__agentactions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid color-mix(in srgb, var(--app-border) 70%, transparent);
+}
+/* Post = the approve card's primary button; posted state uses the app
+   success token (same green as the demo's done status). */
+.how__post {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.95rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--app-own-bg);
+  color: var(--app-own-fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+.how__post:hover { opacity: 0.88; }
+.how__post.is-posted { background: var(--app-success); color: var(--app-bg); }
+.how__direct { font-size: 11.5px; color: var(--app-muted); text-align: right; }
+
+/* Trust strip: an app surface strip closing the frame (pinned-bar voice). */
+.how__trust {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 0.95fr);
+  gap: 0.5rem 1.5rem;
+  padding: 0.55rem 0.9rem;
+  border-top: 1px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-fg);
+}
+.how__trust p { font-size: 12px; line-height: 1.45; min-width: 0; }
+.how__trust strong { font-weight: 600; letter-spacing: -0.01em; }
+.how__trust span { color: var(--app-muted); font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+@media (min-width: 1240px) {
+  .how__trust p { white-space: nowrap; }
+}
+.how__trust a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--app-border);
+  white-space: nowrap;
+}
+.how__trust a:hover { text-decoration-color: var(--app-fg); }
+
+@media (max-width: 1023px) {
+  .how__stage { height: 460px; }
+  .how__pane--task { padding: 0.7rem 0.85rem 0.8rem; }
+  .how__metarow { grid-template-columns: 6.4rem minmax(0, 1fr); gap: 0.55rem; }
+  .how__linkpill { white-space: normal; }
+  .how__agent { width: min(480px, calc(100% - 1.8rem)); }
+}
+@media (max-width: 767px) {
+  .how__tabfull { display: none; }
+  .how__tabshort { display: inline; }
+  .how__tab { padding: 0.45rem 0.7rem; min-height: 36px; font-size: 12.5px; }
+  .how__stage { height: 510px; }
+  .how__split { grid-template-columns: minmax(0, 1fr); }
+  .how__pane--task { border-left: 0; padding: 0.7rem 0.75rem 0.8rem; }
+  #how-panel-1 .how__pane--task,
+  #how-panel-2 .how__pane--chat,
+  #how-panel-3 .how__split { display: none; }
+  .how__filepreview { height: 76px; }
+  .how__metarow { grid-template-columns: 6.8rem minmax(0, 1fr); }
+  .how__agent {
+    position: relative;
+    right: auto; bottom: auto;
+    width: auto;
+    margin: 0.9rem;
+    height: calc(100% - 1.8rem);
+    overflow: hidden;
+    animation: none;
+  }
+  .how__trust { grid-template-columns: 1fr; gap: 0.45rem; }
+  .how__trust p { white-space: normal; }
+}
+@media (max-width: 560px) {
+  .how__rowbadge { display: none; }
+  .how__msg { max-width: 92%; }
+  .how__agent { margin: 0.7rem; height: calc(100% - 1.4rem); }
+  .how__direct { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .how__controls { display: none; }
+  .how__caret { display: none; }
+  .how__panel.is-active, #how-panel-2 .how__pane--task, .how__agent { animation: none; }
+  .js .how__output { opacity: 1; transition: none; }
+  .js .how__output p { opacity: 1; transform: none; transition: none; }
 }
 
 /* Pricing — plan cards (reusing .spec-card) */
@@ -3550,23 +3882,13 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
   .honesty-note:not(.plan-strip),
   .calc-note,
   .footer__copy,
-  .footer__col p.muted,
-  .arch-diagram,
-  .agent-panel__sub,
-  .agent__citations-label,
-  .agent__citations,
-  .agent-panel__foot p,
-  .agent__closing { display: none; }
+  .footer__col p.muted { display: none; }
 
   /* Long grids keep their first items' copy; later cards keep kicker +
-     title (and their CTA link) only. The #use-cases exception restores the
-     Explore-link paragraph, which the generic card rule would also match. */
+     title (and their CTA link) only. */
   .spec-grid > .spec-card:nth-child(n+4) > p,
-  .keys-grid > .key-card:nth-child(n+2) p,
   .bento > .card:nth-child(n+4) .card__desc,
-  .spec-card__list li:nth-child(n+2),
   .compare-table tbody tr:nth-child(n+4) { display: none; }
-  #use-cases .spec-card > p { display: block; }
 
   /* Tighter stacking rhythm once the intros are gone. */
   .section { padding-block: 2.5rem; }
@@ -3615,6 +3937,5 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
     transition-duration: 0.001ms !important;
   }
   .js [data-reveal] { opacity: 1; transform: none; }
-  .bento a.card:hover, .bento a.card:focus-visible,
-  .pillars .pillar[data-reveal]:hover, .keys-grid .key-card[data-reveal]:hover { transform: none; }
+  .bento a.card:hover, .bento a.card:focus-visible { transform: none; }
 }

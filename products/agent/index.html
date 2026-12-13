@@ -7,11 +7,12 @@
 <title>Ask Gati AI — One cross-module BYOK agent | Ghost &amp; Steel</title>
 <link rel="alternate" type="text/plain" href="/products/agent/llms.txt" title="Ask Gati AI llms.txt — structured index for AI agents">
 <meta name="description" content="Ask Gati AI: one cross-suite assistant across Chat, Tasks, Files, Calendar, Email, and CRM with strict RBAC and Bring Your Own Key (BYOK).">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" id="csmeta" content="light dark">
+<meta name="theme-color" id="tcmeta" content="#f5f1ec">
 <link rel="canonical" href="https://usegati.com/products/agent/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('gati-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<script>document.documentElement.classList.add('js');var t=null;try{t=localStorage.getItem('gati-theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var cs=document.getElementById('csmeta');if(cs)cs.setAttribute('content',t==='dark'?'only dark':'only light');var tc=document.getElementById('tcmeta');if(tc)tc.setAttribute('content',t==='dark'?'#121110':'#f5f1ec');</script>
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -42,7 +43,7 @@
           <div class="nav-drop__foot"><span>Open-source release · Jan 1, 2027</span><a href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
         </div>
       </div>
-      <a class="nav__link" href="/#use-cases">Use Cases</a>
+      <a class="nav__link" href="/#how-it-works">How it works</a>
       <a class="nav__link" href="/#pricing">Pricing</a>
       <a class="nav__link" href="/#faq">FAQ</a>
     </nav>
@@ -55,7 +56,7 @@
   </div>
   <div class="mobile-drawer" id="mobile-drawer" data-drawer>
     <div class="mobile-drawer__group"><span class="mobile-drawer__label">Products</span><a href="/products/"><span>All Products Overview</span><span>→</span></a><a href="/products/chat/"><span>Chat</span></a><a href="/products/tasks/"><span>Projects &amp; Tasks</span></a><a href="/products/files/"><span>Files &amp; Docs</span></a><a href="/products/calendar/"><span>Calendar</span></a><a href="/products/email/"><span>Email</span></a><a href="/products/crm/"><span>CRM</span></a><a href="/products/agent/"><span>Ask Gati AI (BYOK)</span></a></div>
-    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Company</span><a href="/#use-cases"><span>Use Cases</span><span>→</span></a><a href="/#pricing"><span>Pricing</span><span>→</span></a><a href="/#faq"><span>FAQ</span><span>→</span></a></div>
+    <div class="mobile-drawer__group"><span class="mobile-drawer__label">Company</span><a href="/#how-it-works"><span>How it works</span><span>→</span></a><a href="/#pricing"><span>Pricing</span><span>→</span></a><a href="/#faq"><span>FAQ</span><span>→</span></a></div>
     <div class="mobile-drawer__ctas"><a class="btn btn--primary" href="https://app.usegati.com/sign-up">Get started ↗</a><a class="btn btn--line" href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a></div>
   </div>
 </header>
