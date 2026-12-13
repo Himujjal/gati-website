@@ -7,6 +7,22 @@ registration, and what is already handled for the ones that don't.
 paste here or in chat. **Never paste passwords or API keys** (Exa/DeepSeek keys
 stay on your machine; the optional checks in §7 use environment variables).
 
+## Status — 2026-12-13
+
+- **Google: DONE.** Verified via DNS (no meta token needed), sitemap submitted,
+  homepage indexing requested, Search generative AI = Include. Pages not yet
+  indexed is normal — first crawl/indexation takes days, sometimes weeks.
+- **Bing: DONE.** Verified via `BingSiteAuth.xml`, sitemap submitted.
+  IndexNow also feeds Bing on every deploy.
+- **Yandex: DONE.** Verified via HTML file, sitemap added. IndexNow feeds it too.
+- **Naver: SKIPPED by owner.** IndexNow still feeds it; revisit only for Korean traffic.
+- **Baidu: SKIPPED by owner.** ICP/mobile constraints; revisit only for a China launch.
+- **Seznam: pending console** (optional). IndexNow already feeds it.
+- **OpenAI / DeepSeek / Exa / Brave / DuckDuckGo / Kagi: no registration exists.**
+  Crawlers explicitly allowed in robots.txt (`OAI-SearchBot`, `ExaSearchBot`,
+  `Bravebot`, `DuckDuckBot`, `Kagibot`) plus wildcard allow, zero Disallow.
+  Inclusion in their indexes is earned by crawl + links, not submission.
+
 ## Paste your tokens here
 
 Create each property (steps below), choose **HTML tag** verification, and copy
