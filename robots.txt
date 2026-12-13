@@ -55,6 +55,7 @@ User-agent: Baiduspider-render
 User-agent: SeznamBot
 User-agent: YandexBot
 User-agent: YandexMobileBot
+User-agent: ExaSearchBot
 User-agent: MojeekBot
 Allow: /
 

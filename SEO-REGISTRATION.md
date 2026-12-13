@@ -49,7 +49,7 @@ BAIDU_SITE_VERIFICATION=
 
 | Engine | State |
 | --- | --- |
-| Exa | **Pending verification.** Separate research pass confirming its crawler UA + whether any submission path exists. UA on hold — do not add to robots.txt until verified. |
+| Exa | **No registration mechanism.** Own independent index; documented crawler token `ExaSearchBot` (https://crawler.exa.ai/, updated 2026-11-13) — explicitly allowed in robots.txt. No console/sitemap/IndexNow submission published. Inclusion check needs an Exa API key: Search API `includeDomains: ["usegati.com"]` (bare `site:` is unreliable — it relaxes to unrelated results when nothing matches). |
 
 ## Once tokens are pasted
 
