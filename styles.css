@@ -3939,3 +3939,117 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
   .js [data-reveal] { opacity: 1; transform: none; }
   .bento a.card:hover, .bento a.card:focus-visible { transform: none; }
 }
+
+/* ---------- Pricing 03 — cost ledger & trade-off panels ----------
+   A spec sheet, not a banner: hairline rules, mono tabular figures, no
+   color beyond the existing tokens. Reuses .table-wrap, .honesty-note and
+   .faq; the classes below only describe the ledger itself. */
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.ledger__caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.ledger th,
+.ledger td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: baseline;
+}
+.ledger thead th {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  white-space: nowrap;
+}
+.ledger tbody th { text-align: left; font-weight: 500; }
+.ledger .num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ledger__aside {
+  display: block;
+  white-space: normal;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.ledger__total th,
+.ledger__total td {
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+  font-weight: 600;
+}
+.ledger__gati th,
+.ledger__gati td {
+  border-bottom: 0;
+  background: var(--surface-2);
+  font-weight: 600;
+}
+
+.ledger-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (min-width: 721px) {
+  .ledger-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); }
+}
+.ledger-panel {
+  padding: 1.1rem 1.25rem 1.15rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.ledger-panel--stack { background: var(--surface-2); }
+.ledger-panel__title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--rule);
+}
+.ledger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ledger-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.ledger-list li:last-child { border-bottom: 0; padding-bottom: 0.05rem; }
+.ledger-list strong { display: block; font-weight: 600; color: var(--ink); }
+.ledger-list--gati li { color: var(--ink-2); }
+
+.ledger-faq { margin-top: 2rem; }
+.ledger-faq .faq { margin-top: 0.75rem; }
+
+@media (max-width: 420px) {
+  .ledger { font-size: 0.82rem; }
+  .ledger th, .ledger td { padding: 0.55rem 0.6rem; }
+  .ledger .num { font-size: 0.75rem; }
+}
