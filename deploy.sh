@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
 #
-# Deploy the static marketing site (usegati.com) directly from this computer
-# to gati-01 over SSH, verify live HTTP 200, and back up changes to GitHub
-# (origin/main). Caddy bind-mounts ~/gati-deploy/website at /srv/website, so
-# synced changes go live immediately without GitHub CI or container rebuilds.
+# Build the Astro site and deploy it (usegati.com) from this computer to
+# gati-01 over SSH, verify live HTTP 200, and back up the source to GitHub
+# (origin/main). Caddy bind-mounts ~/gati-deploy/website at /srv/website and
+# serves it as static files, so the synced build output goes live immediately
+# without GitHub CI or a container rebuild.
 #
 # Usage:
 #   ./deploy.sh [options]
 #
 # Options:
-#   -n, --dry-run          Preview rsync and git backup without making changes
+#   -n, --dry-run          Preview the build, rsync and git backup
 #   -m, --message <msg>    Commit message when working tree has changes
 #       --host <host>      SSH host alias (default: GATI_DEPLOY_HOST or gati-01)
+#       --no-build         Reuse the existing dist/ instead of rebuilding
 #       --no-verify        Skip the post-deploy HTTP check
 #       --no-indexnow      Skip the post-deploy IndexNow submission
 #       --no-push          Skip committing and pushing git backup to main
@@ -30,6 +32,7 @@ DRY_RUN=0
 VERIFY=1
 PUSH=1
 INDEXNOW=1
+BUILD=1
 COMMIT_MSG=""
 HOST="${GATI_DEPLOY_HOST:-gati-01}"
 REMOTE_DIR="${REMOTE_DIR:-~/gati-deploy/website}"
@@ -39,17 +42,17 @@ GIT_BRANCH="${GIT_BRANCH:-main}"
 
 print_help() {
   cat <<'EOF'
-Deploy the static marketing site (usegati.com) directly from this computer
-to gati-01 over SSH, verify live HTTP 200, and back up changes to GitHub
-(origin/main).
+Build the Astro site and deploy it (usegati.com) from this computer to gati-01
+over SSH, verify live HTTP 200, and back up the source to GitHub (origin/main).
 
 Usage:
   ./deploy.sh [options]
 
 Options:
-  -n, --dry-run          Preview rsync and git backup without making changes
+  -n, --dry-run          Preview the build, rsync and git backup
   -m, --message <msg>    Commit message when working tree has changes
       --host <host>      SSH host alias (default: GATI_DEPLOY_HOST or gati-01)
+      --no-build         Reuse the existing dist/ instead of rebuilding
       --no-verify        Skip the post-deploy HTTP check
       --no-indexnow      Skip the post-deploy IndexNow submission
       --no-push          Skip committing and pushing git backup to main
@@ -86,6 +89,10 @@ while [ "$#" -gt 0 ]; do
       HOST="$2"
       shift 2
       ;;
+    --no-build)
+      BUILD=0
+      shift
+      ;;
     --no-verify)
       VERIFY=0
       shift
@@ -109,13 +116,13 @@ while [ "$#" -gt 0 ]; do
       ;;
     *)
       echo "error: unexpected argument: $1" >&2
-      echo "Run with --help for usage." >&2
       exit 2
       ;;
   esac
 done
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DIST_DIR="$SCRIPT_DIR/dist"
 
 push_to_main() {
   if ! command -v git >/dev/null 2>&1; then
@@ -179,8 +186,8 @@ push_to_main() {
   fi
 }
 
-if [ ! -f "$SCRIPT_DIR/index.html" ]; then
-  echo "error: index.html not found in $SCRIPT_DIR; refusing to sync" >&2
+if [ ! -f "$SCRIPT_DIR/astro.config.mjs" ]; then
+  echo "error: astro.config.mjs not found in $SCRIPT_DIR; refusing to run" >&2
   exit 1
 fi
 
@@ -198,29 +205,32 @@ if [ "$DRY_RUN" -eq 0 ] && [ "$VERIFY" -eq 1 ]; then
   fi
 fi
 
+if [ "$BUILD" -eq 1 ]; then
+  if ! command -v bun >/dev/null 2>&1; then
+    echo "error: missing required command: bun (install: https://bun.com)" >&2
+    exit 1
+  fi
+  echo "==> Building the Astro site"
+  ( cd "$SCRIPT_DIR" && bun install --frozen-lockfile && bun run build )
+fi
+
+if [ ! -f "$DIST_DIR/index.html" ]; then
+  echo "error: dist/index.html not found; run 'bun run build' first" >&2
+  exit 1
+fi
+
 SSH_OPTS="ssh -o BatchMode=yes -o ConnectTimeout=10"
 
+# dist/ holds only publishable output: the built pages plus everything copied
+# from public/. Source, docs Markdown and tooling stay in git, never on the host.
 RSYNC_ARGS=(
   -rlptzc
   --delete-delay
   --delay-updates
   --itemize-changes
   -e "$SSH_OPTS"
-  --exclude='.git'
-  --exclude='.git*'
   --exclude='.DS_Store'
   --exclude='._*'
-  --exclude='README.md'
-  --exclude='AGENTS.md'
-  --exclude='deploy.sh'
-  --exclude='run.sh'
-  --exclude='stats.ts'
-  --exclude='stats-fixtures'
-  --exclude='production-report.md'
-  --exclude='seo-keyword-guide.md'
-  --exclude='LAUNCH-RUNBOOK.md'
-  --exclude='SEO-REGISTRATION.md'
-  --exclude='indexnow.sh'
   --exclude='*.log'
   --exclude='*.bak'
   --exclude='*.tmp'
@@ -228,14 +238,14 @@ RSYNC_ARGS=(
 
 if [ "$DRY_RUN" -eq 1 ]; then
   RSYNC_ARGS+=(--dry-run)
-  echo "==> Dry-run sync: $SCRIPT_DIR/ -> ${HOST}:${REMOTE_DIR}/"
+  echo "==> Dry-run sync: $DIST_DIR/ -> ${HOST}:${REMOTE_DIR}/"
 else
-  echo "==> Deploying $SCRIPT_DIR/ -> ${HOST}:${REMOTE_DIR}/"
+  echo "==> Deploying $DIST_DIR/ -> ${HOST}:${REMOTE_DIR}/"
   # Keep REMOTE_DIR unquoted remotely so ~ expands to the SSH user's home.
   ssh -o BatchMode=yes -o ConnectTimeout=10 "$HOST" "mkdir -p $REMOTE_DIR"
 fi
 
-RSYNC_OUT="$(rsync "${RSYNC_ARGS[@]}" "$SCRIPT_DIR/" "${HOST}:${REMOTE_DIR}/")"
+RSYNC_OUT="$(rsync "${RSYNC_ARGS[@]}" "$DIST_DIR/" "${HOST}:${REMOTE_DIR}/")"
 printf '%s\n' "$RSYNC_OUT"
 
 if [ "$DRY_RUN" -eq 1 ]; then
@@ -257,6 +267,16 @@ if [ "$VERIFY" -eq 1 ]; then
       exit 1
       ;;
   esac
+fi
+
+if [ "$VERIFY" -eq 1 ]; then
+  docs_status="$(curl -fsS -o /dev/null -w '%{http_code}' --max-time 10 "${SITE_URL%/}/docs/")"
+  if [ "$docs_status" = "200" ]; then
+    echo "==> Docs verified: ${SITE_URL%/}/docs/ -> HTTP 200"
+  else
+    echo "error: docs route returned HTTP $docs_status" >&2
+    exit 1
+  fi
 else
   echo "==> Deploy complete: $SITE_URL (HTTP check skipped)"
 fi

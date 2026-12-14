@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from "astro:content";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { flattenDocs, groupDocs, type DocsEntry } from "../../docs/nav";
+
+export async function getStaticPaths() {
+  const docs = await getCollection("docs");
+
+  // `index.md` is the folder's own page; `mcp/index.md` becomes /docs/mcp/.
+  // Every path carries its trailing slash so internal links match the
+  // `trailingSlash: "always"` URLs and never bounce through a 301.
+  const routeOf = (id: string) => {
+    const trimmed = id.replace(/(^|\/)index$/, "").replace(/\/$/, "");
+    return trimmed === "" ? "/docs/" : `/docs/${trimmed}/`;
+  };
+
+  const entries: DocsEntry[] = docs.map((doc) => ({
+    path: routeOf(doc.id),
+    title: doc.data.title,
+    description: doc.data.description,
+    section: doc.data.section,
+    order: doc.data.order,
+    status: doc.data.status,
+  }));
+
+  const groups = groupDocs(entries);
+  const ordered = flattenDocs(groups);
+
+  return docs.map((doc) => {
+    const path = routeOf(doc.id);
+    const slug = path.replace(/^\/docs\/?/, "").replace(/\/$/, "");
+    const index = ordered.findIndex((entry) => entry.path === path);
+
+    return {
+      params: { slug: slug === "" ? undefined : slug },
+      props: {
+        doc,
+        groups,
+        path,
+        prev: index > 0 ? ordered[index - 1] : undefined,
+        next: index >= 0 && index < ordered.length - 1 ? ordered[index + 1] : undefined,
+      },
+    };
+  });
+}
+
+const { doc, groups, path, prev, next } = Astro.props;
+const { Content, headings } = await render(doc);
+---
+
+<DocsLayout
+  title={doc.data.title}
+  description={doc.data.description}
+  path={path}
+  section={doc.data.section}
+  status={doc.data.status}
+  headings={headings}
+  groups={groups}
+  prev={prev}
+  next={next}
+>
+  <Content />
+</DocsLayout>

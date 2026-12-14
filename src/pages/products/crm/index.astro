@@ -1,0 +1,86 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+
+<Base
+  title={"Gati CRM — Sales workspace inside the suite | Ghost & Steel"}
+  description={"Gati CRM: Close-inspired sales workspace for 10–50 person teams. Companies, contacts, multi-pipeline deals, 2-way email/calendar sync, and workflows."}
+  canonical={"https://usegati.com/products/crm/"}
+  ogImage={"https://usegati.com/og/crm.png"}
+  ogAlt={"Gati CRM — companies, contacts and multi-pipeline deals synced with email and calendar."}
+  ld={["{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://usegati.com/#org\",\"name\":\"Gati\",\"url\":\"https://usegati.com/\",\"logo\":\"https://usegati.com/gati-mark-light.png\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"Ghost & Steel\",\"url\":\"https://ghoststeel.cc\"}},{\"@type\":\"WebSite\",\"@id\":\"https://usegati.com/#site\",\"url\":\"https://usegati.com/\",\"name\":\"Gati\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"SoftwareApplication\",\"@id\":\"https://usegati.com/products/crm/#app\",\"name\":\"Gati CRM\",\"applicationCategory\":\"BusinessApplication\",\"operatingSystem\":\"Web, iOS, Android\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://usegati.com/products/crm/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://usegati.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Products\",\"item\":\"https://usegati.com/products/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"CRM\",\"item\":\"https://usegati.com/products/crm/\"}]}]}"]}
+  active={"products"}
+>
+
+
+<main id="main">
+  <section class="subhero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products/">Products</a> / <span>CRM</span></nav>
+      <div class="subhero__grid">
+        <div>
+          <span class="eyebrow">Module 06 · Close-inspired</span>
+          <h1 class="display" style="margin-top:0.8rem;">Your CRM is already<br>in your workspace.</h1>
+        </div>
+        <div>
+          <p class="hero__lede">
+            Designed for 10–50 person startups moving past spreadsheets. A seller opens a deal and sees the real email thread, calendar event, files, and next task — without another subscription.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            <a class="btn btn--line" href="/pricing/">See pricing →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="honesty-note">
+        <span><strong>Built on:</strong> Chat, Tasks &amp; Files, then Email and Calendar — layering pipelines directly onto them.</span>
+      </div>
+
+      <!-- Interactive Pipeline Board vs Timeline Switcher -->
+      <div class="stage stage--appdemo appdemo" role="region" style="margin-top:2.25rem;" aria-label="CRM preview">
+        <!-- Pane 5 · CRM (this page's module — coming soon; honest placeholder, no fake app UI) -->
+        <div class="appdemo__pane appdemo__pane--soon is-active" id="ad-crm">
+          <div class="appdemo__soonpanel">
+            <span class="appdemo__soonicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <p class="appdemo__soontitle">CRM</p>
+            <p class="appdemo__soonpill">Coming with the suite</p>
+            <p class="appdemo__sooncopy">CRM is coming with the suite — pipelines and customer records, right beside your tasks and files.</p>
+            <p class="appdemo__soonhint">See Chat, Tasks, Files and Ask Gati AI in the live preview on the <a href="/">home page</a>.</p>
+          </div>
+        </div>
+        <!-- /Pane 5 · CRM -->
+
+        <div class="appdemo__toast" role="status" aria-live="polite" data-toast hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">01</span> Scoped v1 Capabilities</span>
+      <div class="section__head">
+        <h2 class="display">Built for founders who sell,<br>without a CRM consultant.</h2>
+        <p class="section__intro">Every feature in the Gati CRM PRD is aimed at speed, honest visibility, and zero duplicate data entry.</p>
+      </div>
+      <div class="spec-grid spec-grid--3">
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Records</span><h3>Companies, Contacts &amp; Deals</h3><p>Multi-pipeline deal boards, automatic company matching by domain, lists, and CSV import/export.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Velocity</span><h3>15-Second Follow-Ups</h3><p>Log the outcome, advance the stage, and assign the next task in seconds without reloading.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Connected</span><h3>Real Email &amp; Calendar</h3><p>Reads the same threads and meetings from Gati Email and Calendar — plus closed-won onboarding handoff to Tasks.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Insights</span><h3>6 Pre-Built Reports</h3><p>Pipeline coverage, stage velocity, rep activity, and win/loss reason breakdowns straight from live records.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Automation</span><h3>Visual Workflow Builder</h3><p>Trigger rail, branching, delays, and exit conditions built cleanly without requiring an external automation tool.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Access</span><h3>6 Default + Custom Roles</h3><p>Owner, Admin, Sales Manager, AE, SDR, and Viewer — plus up to 20 custom roles and record sharing rules.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap">
+      <div class="pager">
+        <a class="pager__link" href="/products/email/"><span class="pager__dir">← Previous</span><span class="pager__name">Email</span></a>
+        <a class="pager__link" href="/products/agent/" style="text-align:right;"><span class="pager__dir">Next module →</span><span class="pager__name">Ask Gati AI (BYOK)</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+</Base>

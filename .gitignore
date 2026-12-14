@@ -1,2 +1,13 @@
+# Build output
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+
+# OS / editor noise
 .DS_Store
+._*
 *.log
+*.bak
+*.tmp

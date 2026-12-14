@@ -1,0 +1,18 @@
+# Self-hosting Gati | Ghost & Steel
+
+> Run the Gati API and web app on your own hardware. One Bun process serves the API; SQLite holds the domain rows, the job queue and — by default — the media bytes, so there is no database server, Redis or broker to operate. PostgreSQL is available for multi-replica deployments.
+
+Canonical URL: https://usegati.com/docs/self-hosting/
+
+## Pages
+
+- [Deployment](https://usegati.com/docs/self-hosting/deployment/): The `embedded` and `distributed` server profiles, the Docker image and compose file, bare Bun with systemd, the reverse-proxy assumptions Caddy meets, where the data lives, media storage, backups, and upgrades with rollback.
+- [Configuration](https://usegati.com/docs/self-hosting/configuration/): Every environment variable that matters — server and ports, database, media storage, sessions and mail, push notifications, AI provider keys, and the MCP write policy — with defaults, whether each is required, and worked `.env` files for local development and a small production host.
+
+## Related
+
+- [Run Gati locally](https://usegati.com/docs/getting-started/run-locally/): The developer path, before you deploy anything.
+- [MCP server](https://usegati.com/docs/mcp/): What `MCP_WRITE_POLICY` and the workspace policy control on a self-hosted instance.
+- [Source repository](https://git.aiapps.cool/ghost-n-steel/gati-app): `deploy/` holds the Dockerfile, compose file, Caddyfile and `vm-deploy.sh` these pages document.
+
+Full site index: https://usegati.com/llms.txt

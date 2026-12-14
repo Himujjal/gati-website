@@ -1,20 +1,16 @@
 #!/usr/bin/env bash
 #
-# Local dev server for this static site, with live reload.
+# Local dev server for the Astro site (marketing pages + /docs/).
 #
-# Bun has no built-in "serve this folder" command, and `bun --hot` HMR only
-# applies to bundled HTML-import entrypoints — it cannot resolve this site's
-# absolute asset paths (/styles.css, /script.js, …). `bunx` (Bun's runner for
-# npm packages, no Node/npm install needed) runs live-server instead: plain
-# static serving from the repo root plus an injected reload client (CSS
-# hot-injects, HTML/JS changes reload the page). First run downloads
-# live-server into Bun's cache (network needed once); nothing is added to
-# this repo — no package.json, no node_modules.
+# Astro's dev server does the work: real HMR for Astro components and instant
+# refresh for the Markdown docs collection. Nothing is copied or symlinked —
+# pages come from src/pages, docs from src/content/docs, and styles.css/script.js
+# from public/ exactly as they ship.
 #
 # Usage:
-#   ./run.sh                 # serve http://127.0.0.1:3000 (opens browser)
+#   ./run.sh                 # serve http://127.0.0.1:4321
 #   PORT=4000 ./run.sh       # serve on a different port
-#   ./run.sh [args...]       # extra args passed to live-server, e.g. --no-browser
+#   ./run.sh [args...]       # extra args passed to astro dev, e.g. --open
 #
 set -euo pipefail
 
@@ -25,9 +21,9 @@ if ! command -v bun >/dev/null 2>&1; then
   exit 1
 fi
 
-exec bunx live-server \
-  --port="${PORT:-3000}" \
-  --host=127.0.0.1 \
-  --ignore=.git \
-  --wait=100 \
-  . "$@"
+if [ ! -d node_modules ]; then
+  echo "==> Installing dependencies (first run)"
+  bun install
+fi
+
+exec bunx astro dev --host 127.0.0.1 --port "${PORT:-4322}" "$@"

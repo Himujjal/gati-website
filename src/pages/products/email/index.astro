@@ -1,0 +1,82 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+
+<Base
+  title={"Gati Email — Unified inbox & shared mail | Ghost & Steel"}
+  description={"Gati Email: IMAP/SMTP client, two-way Gmail and Microsoft 365 sync, shared team inboxes with collision detection, and templates."}
+  canonical={"https://usegati.com/products/email/"}
+  ogImage={"https://usegati.com/og/email.png"}
+  ogAlt={"Gati Email — one inbox for IMAP/SMTP, Gmail, Microsoft 365 and shared team mail."}
+  ld={["{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://usegati.com/#org\",\"name\":\"Gati\",\"url\":\"https://usegati.com/\",\"logo\":\"https://usegati.com/gati-mark-light.png\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"Ghost & Steel\",\"url\":\"https://ghoststeel.cc\"}},{\"@type\":\"WebSite\",\"@id\":\"https://usegati.com/#site\",\"url\":\"https://usegati.com/\",\"name\":\"Gati\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"SoftwareApplication\",\"@id\":\"https://usegati.com/products/email/#app\",\"name\":\"Gati Email\",\"applicationCategory\":\"BusinessApplication\",\"operatingSystem\":\"Web, iOS, Android\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://usegati.com/products/email/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://usegati.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Products\",\"item\":\"https://usegati.com/products/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Email\",\"item\":\"https://usegati.com/products/email/\"}]}]}"]}
+  active={"products"}
+>
+
+
+<main id="main">
+  <section class="subhero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products/">Products</a> / <span>Email</span></nav>
+      <div class="subhero__grid">
+        <div>
+          <span class="eyebrow">Module 05 · Unified Inbox</span>
+          <h1 class="display" style="margin-top:0.8rem;">External mail in the<br>same place as internal work.</h1>
+        </div>
+        <div>
+          <p class="hero__lede">
+            A conversation-based IMAP/SMTP email client with shared team inboxes, collision detection, templates, and two-way Gmail/Microsoft 365 sync that feeds directly into Gati CRM.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            <a class="btn btn--line" href="/products/crm/">See CRM email integration →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="honesty-note">
+        <span><strong>Foundation:</strong> Email builds on Chat, Tasks, and Files — establishing the mailbox &amp; thread foundation for CRM.</span>
+      </div>
+
+      <div class="stage stage--appdemo appdemo" role="region" style="margin-top:2.25rem;" aria-label="Email preview">
+        <!-- Pane 5 · Email (this page's module — coming soon; honest placeholder, no fake app UI) -->
+        <div class="appdemo__pane appdemo__pane--soon is-active" id="ad-email">
+          <div class="appdemo__soonpanel">
+            <span class="appdemo__soonicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
+            <p class="appdemo__soontitle">Email</p>
+            <p class="appdemo__soonpill">Coming with the suite</p>
+            <p class="appdemo__sooncopy">Email is coming with the suite — a shared team inbox, right beside your chat, tasks and files.</p>
+            <p class="appdemo__soonhint">See Chat, Tasks, Files and Ask Gati AI in the live preview on the <a href="/">home page</a>.</p>
+          </div>
+        </div>
+        <!-- /Pane 5 · Email -->
+
+        <div class="appdemo__toast" role="status" aria-live="polite" data-toast hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">01</span> Intended Direction</span>
+      <div class="section__head">
+        <h2 class="display">Keep the inbox your team<br>already uses.</h2>
+        <p class="section__intro">From a CRM deal or a project task, you open the exact same email thread — never a copy-pasted screenshot.</p>
+      </div>
+      <div class="spec-grid spec-grid--3">
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Shared Inboxes</span><h3>Collision Detection</h3><p>Team aliases like <span class="mono">sales@</span> or <span class="mono">support@</span> show who is viewing or replying so two teammates never answer twice.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Two-Way Sync</span><h3>Gmail, M365 &amp; IMAP/SMTP</h3><p>Connect existing mailboxes with two-way sync, clean conversation threading, snooze, and send-later.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">CRM Foundation</span><h3>Templates &amp; Sequences</h3><p>Reusable templates, open/click tracking, and reply detection form the foundation CRM sequences build on.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap">
+      <div class="pager">
+        <a class="pager__link" href="/products/calendar/"><span class="pager__dir">← Previous</span><span class="pager__name">Calendar</span></a>
+        <a class="pager__link" href="/products/crm/" style="text-align:right;"><span class="pager__dir">Next module →</span><span class="pager__name">CRM</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+</Base>

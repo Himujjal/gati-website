@@ -1,0 +1,906 @@
+/* ==========================================================================
+   Gati — documentation shell (/docs/)
+
+   Loaded only on docs pages, after styles.css. It builds on the same tokens:
+   warm neutral monochrome, hairline rules, one type family. Nothing here
+   defines a colour, a font or a radius that does not already exist in
+   styles.css — every value below is a var() from that file, or a colour-mix
+   of one, so both themes stay in sync automatically.
+
+   Layout contract
+     .docs__inner   three columns: index (216) · article (≤72ch) · on-page (196),
+                    inside the same 1220px container as the masthead and footer
+     .docs__sidebar sticky index; its inner list scrolls on its own
+     .docs__main    the article column (carries #main for the skip link)
+     .docs__toc     sticky on-page nav
+
+   Namespacing: every selector starts with .docs or .prose, so no rule here
+   can reach a marketing page.
+   ========================================================================== */
+
+.docs {
+  /* Masthead row (62px) + its 1px border. Sticky docs chrome sits below it. */
+  --docs-top: 63px;
+  --docs-index-w: 216px;
+  --docs-toc-w: 196px;
+  --docs-gap: clamp(1.5rem, 2.6vw, 2.75rem);
+  /* Inline padding for the docs container. Same rhythm as .wrap's gutter. */
+  --docs-pad: var(--gutter);
+
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.docs__inner {
+  display: grid;
+  grid-template-columns: var(--docs-index-w) minmax(0, 72ch) var(--docs-toc-w);
+  justify-content: center;
+  gap: var(--docs-gap);
+  align-items: start;
+  /* Same outer edges as the masthead and footer, so the chrome lines up as
+     you scroll from one to the other. The article column keeps 68–72ch. */
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--docs-pad);
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar — the page index
+   -------------------------------------------------------------------------- */
+
+.docs__sidebar {
+  position: sticky;
+  top: calc(var(--docs-top) + 1.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  max-height: calc(100vh - var(--docs-top) - 4.5rem);
+  min-width: 0;
+  font-size: 0.875rem;
+}
+
+.docs__search {
+  flex: none;
+}
+
+.docs__search-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.docs__search-input {
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  font: inherit;
+  font-size: 0.84rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+.docs__search-input::placeholder {
+  color: var(--ink-3);
+}
+.docs__search-input:hover {
+  border-color: var(--rule-strong);
+}
+.docs__search-input:focus {
+  border-color: var(--rule-strong);
+  background: var(--bg);
+}
+.docs__search-input::-webkit-search-decoration {
+  display: none;
+}
+
+/* The scrolling pane. The filter above stays put while this list moves. */
+.docs__nav {
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 0.35rem;
+  /* Thin, always-visible scrollbar: the pane stays scrollable by keyboard. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+  overscroll-behavior: contain;
+}
+.docs__nav::-webkit-scrollbar {
+  width: 7px;
+}
+.docs__nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+.docs__nav::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: 999px;
+}
+.docs__nav:hover::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+}
+
+.docs__group + .docs__group {
+  margin-top: 1.5rem;
+}
+
+.docs__group-title {
+  margin: 0 0 0.45rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.docs__list {
+  display: grid;
+  gap: 0.05rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.docs__link {
+  display: block;
+  padding: 0.3rem 0.5rem 0.3rem 0.62rem;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.855rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-decoration: none;
+  text-wrap: pretty;
+  transition: color 0.14s var(--ease), background-color 0.14s var(--ease),
+    border-color 0.14s var(--ease);
+}
+.docs__link:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.docs__link[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 500;
+  border-left-color: var(--ink);
+}
+
+/* Start the index pane at the section you are reading rather than at the top
+   of the list. Targeting the group (not the link) keeps its heading in view.
+   Progressive: browsers without scroll-initial-target start at the top, and
+   the page itself is never scrolled by this. */
+@supports (scroll-initial-target: nearest) {
+  @media (min-width: 861px) {
+    .docs__group:has(.docs__link[aria-current="page"]) {
+      scroll-initial-target: nearest;
+    }
+  }
+}
+
+/* The filter hides items and whole groups by setting [hidden]. */
+.docs__sidebar [hidden] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Article shell
+   -------------------------------------------------------------------------- */
+
+.docs__main {
+  min-width: 0;
+}
+
+.docs__article {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+}
+
+.docs__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.docs__crumbs a {
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.14s var(--ease);
+}
+.docs__crumbs a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rule-strong);
+}
+.docs__crumbs-sep {
+  color: var(--ink-3);
+}
+
+.docs__title {
+  margin-top: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.docs__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.docs__status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+.docs__status--in-development::before {
+  background: var(--ink-2);
+}
+
+/* Not shipped yet: a hairline chip, no colour, no alarm. */
+.docs__status--planned {
+  padding: 0.28rem 0.55rem 0.28rem 0.45rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+.docs__status--planned::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--ink-3);
+}
+
+/* --------------------------------------------------------------------------
+   Prose
+   -------------------------------------------------------------------------- */
+
+.prose {
+  margin-top: 1.75rem;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+/* Block rhythm. Headings set their own space above. */
+.prose > * + * {
+  margin-top: 1.05rem;
+}
+.prose > h2 + *,
+.prose > h3 + *,
+.prose > h4 + * {
+  margin-top: 0.9rem;
+}
+
+.prose p {
+  text-wrap: pretty;
+}
+
+/* The page title lives in the layout header; a leading H1 in the Markdown is
+   the same title and is dropped rather than shown twice. */
+.prose > h1:first-child {
+  display: none;
+}
+
+/* --- Headings ----------------------------------------------------------- */
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  position: relative;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--docs-top) + 1.75rem);
+}
+.prose h2 {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.42rem;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.22;
+}
+.prose h3 {
+  margin-top: 2.1rem;
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+}
+.prose h4 {
+  margin-top: 1.7rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* Anchor link appended by rehype-autolink-headings. Quiet until wanted. */
+.prose .heading-anchor {
+  margin-left: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  font-weight: 400;
+  color: var(--ink-3);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s var(--ease), color 0.15s var(--ease);
+}
+.prose .heading-anchor::before {
+  content: "#";
+}
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose h4:hover .heading-anchor,
+.prose .heading-anchor:focus-visible {
+  opacity: 1;
+}
+.prose .heading-anchor:hover {
+  color: var(--ink);
+}
+
+/* --- Text --------------------------------------------------------------- */
+
+.prose a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.14s var(--ease);
+}
+.prose a:hover {
+  text-decoration-color: var(--ink);
+}
+.prose a:focus-visible {
+  text-decoration-color: var(--ink);
+}
+
+.prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prose small {
+  font-size: 0.86em;
+  color: var(--ink-2);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.855em;
+  padding: 0.13em 0.34em;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.prose hr {
+  margin: 2.75rem 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  margin: 1.6rem 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+}
+
+.prose kbd {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--rule-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+/* --- Lists -------------------------------------------------------------- */
+
+.prose ul,
+.prose ol {
+  padding-left: 1.3rem;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose ul ul {
+  list-style: circle;
+}
+.prose ul ul ul {
+  list-style: square;
+}
+.prose li::marker {
+  color: var(--ink-3);
+}
+.prose li + li {
+  margin-top: 0.4rem;
+}
+.prose li > ul,
+.prose li > ol {
+  margin-top: 0.4rem;
+}
+.prose li > p + p {
+  margin-top: 0.6rem;
+}
+
+/* GFM task lists */
+.prose li.task-list-item {
+  list-style: none;
+  margin-left: -1.3rem;
+}
+.prose li.task-list-item input[type="checkbox"] {
+  margin-right: 0.5rem;
+  accent-color: var(--ink);
+}
+
+/* --- Callouts (blockquotes) --------------------------------------------- */
+
+.prose blockquote {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.05rem;
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--ink-3);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.62;
+}
+.prose blockquote > * + * {
+  margin-top: 0.7rem;
+}
+.prose blockquote strong:first-child {
+  letter-spacing: 0.01em;
+}
+.prose blockquote code {
+  background: var(--surface-2);
+}
+
+/* --- Tables ------------------------------------------------------------- */
+
+/* Markdown emits a bare <table>. Making the table its own scroll box keeps
+   wide reference tables inside the article instead of widening the page. */
+.prose table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 1.35rem;
+  margin-bottom: 1.35rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+.prose table::-webkit-scrollbar {
+  height: 7px;
+}
+.prose table::-webkit-scrollbar-track {
+  background: transparent;
+}
+.prose table::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: 999px;
+}
+
+.prose th,
+.prose td {
+  padding: 0.62rem 0.85rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+.prose thead th {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+.prose tbody tr:hover td {
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+}
+.prose td code,
+.prose th code {
+  font-size: 0.86em;
+  padding: 0.08em 0.3em;
+  white-space: nowrap;
+  background: var(--surface-2);
+}
+.prose thead th code {
+  background: transparent;
+  padding: 0;
+}
+/* Keep a readable floor for very wide tables: they scroll, they never squeeze. */
+.prose table > * {
+  min-width: 100%;
+}
+
+/* --- Code blocks -------------------------------------------------------- */
+
+.prose pre {
+  margin-top: 1.35rem;
+  margin-bottom: 1.35rem;
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  line-height: 1.62;
+  tab-size: 2;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+.prose pre::-webkit-scrollbar {
+  height: 7px;
+}
+.prose pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+.prose pre::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: 999px;
+}
+.prose pre code {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  white-space: pre;
+}
+.prose pre code span {
+  background: none;
+}
+
+/* Shiki inline colours are authored for light; the surface always comes from
+   our tokens, and dark swaps each token to its --shiki-dark value. */
+.prose .astro-code {
+  /* beats the inline background-color Shiki prints for the light theme */
+  background-color: var(--surface) !important;
+}
+
+:root[data-theme="dark"] .prose .astro-code span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* No JS (theme bootstrap never ran): follow the OS. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .prose .astro-code span {
+    color: var(--shiki-dark) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+
+/* --- Footnotes ---------------------------------------------------------- */
+
+.prose .footnotes {
+  margin-top: 2.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.prose .footnotes ol {
+  padding-left: 1.2rem;
+}
+.prose .footnotes li + li {
+  margin-top: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Pager
+   -------------------------------------------------------------------------- */
+
+.docs__pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: clamp(3rem, 6vw, 4rem);
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--rule);
+}
+
+.docs__pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+.docs__pager-link:hover {
+  border-color: var(--rule);
+  background: var(--surface);
+}
+.docs__pager-link--next {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.docs__pager-dir {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.docs__pager-link--prev .docs__pager-dir::before {
+  content: "← ";
+}
+.docs__pager-link--next .docs__pager-dir::after {
+  content: " →";
+}
+
+.docs__pager-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  text-wrap: pretty;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.16s var(--ease);
+}
+.docs__pager-link:hover .docs__pager-title {
+  text-decoration-color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   On-page contents
+   -------------------------------------------------------------------------- */
+
+.docs__toc {
+  position: sticky;
+  top: calc(var(--docs-top) + 1.75rem);
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--docs-top) - 4.5rem);
+  min-width: 0;
+}
+
+/* Long reference pages can run to 30 headings: the label stays put and the
+   list scrolls under it, exactly like the index and its filter. */
+.docs__toc-title {
+  flex: none;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.docs__toc-list {
+  display: grid;
+  gap: 0.1rem;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--rule);
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+  overscroll-behavior: contain;
+}
+.docs__toc-list::-webkit-scrollbar {
+  width: 7px;
+}
+.docs__toc-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.docs__toc-list::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: 999px;
+}
+
+.docs__toc-list a {
+  display: block;
+  padding: 0.2rem 0 0.2rem 0.7rem;
+  margin-left: -1px;
+  border-left: 1px solid transparent;
+  font-size: 0.815rem;
+  line-height: 1.42;
+  color: var(--ink-2);
+  text-decoration: none;
+  text-wrap: pretty;
+  transition: color 0.14s var(--ease), border-color 0.14s var(--ease);
+}
+.docs__toc-list a:hover {
+  color: var(--ink);
+}
+.docs__toc-list a[aria-current="true"] {
+  color: var(--ink);
+  font-weight: 500;
+  border-left-color: var(--ink);
+}
+.docs__toc-item--h3 a {
+  padding-left: 1.45rem;
+  font-size: 0.79rem;
+  color: var(--ink-3);
+}
+.docs__toc-item--h3 a[aria-current="true"] {
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   Tablet — index + article, on-page nav drops
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  .docs__inner {
+    grid-template-columns: var(--docs-index-w) minmax(0, 72ch);
+  }
+  .docs__toc {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile — one column; the article leads and the index closes the page
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 860px) {
+  .docs {
+    padding-block: 1.25rem clamp(2rem, 8vw, 3rem);
+  }
+  .docs__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  .docs__main {
+    order: 1;
+  }
+  .docs__sidebar {
+    order: 2;
+    position: static;
+    max-height: none;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  .docs__nav {
+    overflow: visible;
+    padding-right: 0;
+  }
+  /* An eleven-page directory at the foot of the page needs no filter box. */
+  .docs__search {
+    display: none;
+  }
+  .docs__group + .docs__group {
+    margin-top: 1.35rem;
+  }
+  .docs__link {
+    padding-block: 0.4rem;
+    font-size: 0.9rem;
+  }
+  .docs__pager {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+  .docs__pager-link {
+    padding-inline: 0.75rem;
+  }
+  .docs__pager-link--prev {
+    padding-bottom: 0.55rem;
+  }
+  .docs__pager-link--next {
+    align-items: flex-start;
+    text-align: left;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  /* Hover keeps the divider: border-color alone would erase it. */
+  .docs__pager-link:hover {
+    border-color: transparent;
+    border-top-color: var(--rule);
+    background: var(--surface-2);
+  }
+}
+
+@media (max-width: 860px) {
+  /* A narrow column squeezes reference tables into unreadable ribbons. Below
+     the tablet breakpoint every cell keeps a readable floor, so the table
+     grows to its natural width and scrolls instead of wrapping into a
+     column of single words. */
+  .prose td,
+  .prose th {
+    min-width: 8rem;
+  }
+  .prose td:last-child {
+    min-width: 12rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .docs__title {
+    font-size: 1.7rem;
+  }
+  .prose table {
+    font-size: 0.84rem;
+  }
+  .prose th,
+  .prose td {
+    padding: 0.55rem 0.7rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Motion
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .docs__link,
+  .docs__toc-list a,
+  .docs__pager-link,
+  .docs__pager-title,
+  .docs__search-input,
+  .docs__crumbs a,
+  .prose a,
+  .prose .heading-anchor {
+    transition: none;
+  }
+}

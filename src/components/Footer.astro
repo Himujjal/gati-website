@@ -1,0 +1,94 @@
+---
+/**
+ * Footer — shared across every page, including docs.
+ *
+ * Extracted from the hand-duplicated copy that lived in all eleven pages, with
+ * a Documentation column added now that the manual lives on this domain.
+ */
+interface Props {
+  /** Docs pages show the current-year note without the marketing status block. */
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="footer__brand" href="/">
+          <img class="footer__mark mark--light" src="/gati-mark-light.png" alt="" width="320" height="191">
+          <img class="footer__mark mark--dark" src="/gati-mark-dark.png" alt="" width="320" height="191">
+          <span class="footer__word">Gati</span>
+        </a>
+        <p class="footer__copy">
+          One open-source, offline-first work suite instead of six subscriptions. Built in the open with zero external trackers.
+        </p>
+        <div class="footer__gh">A <a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a> product</div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Products</h4>
+        <div class="footer__links">
+          <a href="/products/">All Products</a>
+          <a href="/products/chat/">Chat</a>
+          <a href="/products/tasks/">Projects &amp; Tasks</a>
+          <a href="/products/files/">Files &amp; Docs</a>
+          <a href="/products/calendar/">Calendar</a>
+          <a href="/products/email/">Email</a>
+          <a href="/products/crm/">Customers</a>
+          <a href="/products/agent/">Ask Gati AI (BYOK)</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Documentation</h4>
+        <div class="footer__links">
+          <a href="/docs/">All docs</a>
+          <a href="/docs/getting-started/what-is-gati/">What is Gati</a>
+          <a href="/docs/getting-started/run-locally/">Run it locally</a>
+          <a href="/docs/mcp/">MCP server</a>
+          <a href="/docs/mcp/connect/">Connect an agent</a>
+          <a href="/docs/self-hosting/deployment/">Self-hosting</a>
+        </div>
+      </div>
+
+      <div class="footer__col">
+        <h4>Company</h4>
+        <div class="footer__links">
+          <a href="/pricing/">Pricing</a>
+          <a href="/about/">About &amp; Ghost &amp; Steel</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="https://app.usegati.com/terms">Terms ↗</a>
+          <a href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a>
+          <a href="https://app.usegati.com/sign-up">Get started ↗</a>
+        </div>
+      </div>
+    </div>
+
+    {!compact && (
+      <div class="footer__grid footer__grid--meta">
+        <div class="footer__col">
+          <h4>Status</h4>
+          <p class="muted" style="font-size:0.85rem;line-height:1.55;">
+            Core suite in active development. Source is public now.
+          </p>
+          <a class="stamp" href="https://newlystartup.com/" data-ld="925da2a9dd75754adb55df522d375ac8" target="_blank" rel="noopener noreferrer" aria-label="Featured on Newly Startup">
+            <img class="stamp__mark" src="https://newlystartup.com/wp-content/uploads/2026/11/newly-startup-rocket-mark.svg" alt="" width="42" height="42" loading="lazy" decoding="async">
+            <span class="stamp__text">
+              <span class="stamp__kicker">Featured on</span>
+              <span class="stamp__name">NewlyStartup ↗</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    )}
+
+    <div class="footer__base">
+      <span>© {year} Gati · A <a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a> product</span>
+      <span>Source is public now</span>
+    </div>
+  </div>
+</footer>

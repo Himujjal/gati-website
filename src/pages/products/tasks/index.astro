@@ -1,0 +1,243 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+
+<Base
+  title={"Gati Projects & Tasks — Boards & 5-level trees"}
+  description={"Gati Projects & Tasks: desktop Kanban board and 5-level nested Tree List over one local-first task model. Releasing open source Jan 1, 2027."}
+  canonical={"https://usegati.com/products/tasks/"}
+  ogImage={"https://usegati.com/og/tasks.png"}
+  ogAlt={"Gati Projects & Tasks — a dense Kanban board and a 5-level nested Tree List."}
+  ld={["{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://usegati.com/#org\",\"name\":\"Gati\",\"url\":\"https://usegati.com/\",\"logo\":\"https://usegati.com/gati-mark-light.png\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"Ghost & Steel\",\"url\":\"https://ghoststeel.cc\"}},{\"@type\":\"WebSite\",\"@id\":\"https://usegati.com/#site\",\"url\":\"https://usegati.com/\",\"name\":\"Gati\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"SoftwareApplication\",\"@id\":\"https://usegati.com/products/tasks/#app\",\"name\":\"Gati Projects & Tasks\",\"applicationCategory\":\"BusinessApplication\",\"operatingSystem\":\"Web, iOS, Android\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://usegati.com/products/tasks/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://usegati.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Products\",\"item\":\"https://usegati.com/products/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Projects & Tasks\",\"item\":\"https://usegati.com/products/tasks/\"}]}]}"]}
+  active={"products"}
+>
+
+
+<main id="main">
+  <section class="subhero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products/">Products</a> / <span>Projects &amp; Tasks</span></nav>
+      <div class="subhero__grid">
+        <div>
+          <span class="eyebrow">Module 02 · Boards &amp; trees</span>
+          <h1 class="display" style="margin-top:0.8rem;">Dense boards,<br>built for every team.</h1>
+        </div>
+        <div>
+          <p class="hero__lede">
+            One task model rendered as a crisp Kanban Board on desktop and a 5-level nested Tree List across desktop and mobile — with per-project workflows, milestones, and zero spinners.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            <a class="btn btn--line" href="https://app.usegati.com/sign-up">Get started ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Board vs Tree List Switcher -->
+      <div class="stage stage--appdemo appdemo" role="region" style="margin-top:2.25rem;" aria-label="Projects &amp; Tasks preview">
+        <!-- Pane 2 of 4 · Projects — My tasks (default static list = Group Status, Sort Priority, Scope Open;
+             script.js re-renders from the data-* attributes on each row; Done rows stay hidden until Scope = All) -->
+        <div class="appdemo__pane appdemo__pane--projects is-active" id="ad-projects">
+          <div class="appdemo__head">
+            <p class="appdemo__title">
+              <svg class="appdemo__title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-3.6 4.2-5.5 8-5.5s6.8 1.9 8 5.5"/></svg>
+              My tasks <span class="appdemo__count" data-task-count>8</span>
+            </p>
+            <div class="appdemo__viewtoggle" role="group" aria-label="Projects view">
+              <button type="button" data-view="board" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v10"/></svg>Board</button>
+              <button class="is-on" type="button" data-view="list" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13"/></svg>List</button>
+            </div>
+          </div>
+
+          <div class="appdemo__toolbar" data-toolbar>
+            <div class="appdemo__menuwrap">
+              <button class="appdemo__tool" type="button" data-menu-btn="filter" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>Filter<svg class="appdemo__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+              <div class="appdemo__menu" data-menu="filter" role="menu" aria-label="Filter tasks" hidden>
+                <p class="appdemo__menu-label">Status</p>
+                <button type="button" role="menuitemradio" aria-checked="true" data-filter-status="any">Any status</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-filter-status="todo">Todo</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-filter-status="ongoing">Ongoing</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-filter-status="done">Done</button>
+                <p class="appdemo__menu-label">Priority</p>
+                <button type="button" role="menuitemradio" aria-checked="true" data-filter-priority="any">Any priority</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-filter-priority="urgent">Urgent</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-filter-priority="high">High</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-filter-priority="medium">Medium</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-filter-priority="none">No priority</button>
+              </div>
+            </div>
+            <label class="appdemo__filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span class="appdemo__sr">Filter by title or key</span><input type="search" placeholder="Filter by title or key" autocomplete="off" data-task-search></label>
+            <div class="appdemo__menuwrap appdemo__menuwrap--end">
+              <button class="appdemo__tool" type="button" data-menu-btn="group" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.8 2.2a2 2 0 0 0-1.6 0L2.6 6.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9a1 1 0 0 0 0-1.8Z"/><path d="m22 17.6-9.2 4.2a2 2 0 0 1-1.6 0L2 17.6"/><path d="m22 12.6-9.2 4.2a2 2 0 0 1-1.6 0L2 12.6"/></svg>Group&nbsp;<strong data-group-value>Status</strong><svg class="appdemo__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+              <div class="appdemo__menu appdemo__menu--right" data-menu="group" role="menu" aria-label="Group tasks" hidden>
+                <button type="button" role="menuitemradio" aria-checked="true" data-set-group="status">Status</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-set-group="priority">Priority</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-set-group="none">None</button>
+              </div>
+            </div>
+            <div class="appdemo__menuwrap">
+              <button class="appdemo__tool" type="button" data-menu-btn="sort" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>Sort&nbsp;<strong data-sort-value>Priority</strong><svg class="appdemo__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+              <div class="appdemo__menu appdemo__menu--right" data-menu="sort" role="menu" aria-label="Sort tasks" hidden>
+                <button type="button" role="menuitemradio" aria-checked="true" data-set-sort="priority">Priority</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-set-sort="title">Title</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-set-sort="due">Due date</button>
+              </div>
+            </div>
+            <div class="appdemo__menuwrap">
+              <button class="appdemo__tool" type="button" data-menu-btn="scope" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Scope&nbsp;<strong data-scope-value>Open</strong><svg class="appdemo__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>
+              <div class="appdemo__menu appdemo__menu--right" data-menu="scope" role="menu" aria-label="Task scope" hidden>
+                <button type="button" role="menuitemradio" aria-checked="true" data-set-scope="open">Open</button>
+                <button type="button" role="menuitemradio" aria-checked="false" data-set-scope="all">All</button>
+              </div>
+            </div>
+            <button class="appdemo__tool" type="button" data-select-toggle aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8.5 12.5 2.5 2.5 5-5.5"/></svg>Select<span class="appdemo__selcount" data-sel-count hidden>0</span></button>
+          </div>
+
+          <p class="appdemo__subbar"><button type="button" data-collapse-all>Collapse all</button><button type="button" data-expand-all>Expand to level 2</button></p>
+
+          <ul class="appdemo__groups" data-task-list>
+            <li>
+              <p class="appdemo__grouphead"><button type="button" class="appdemo__groupchev" aria-expanded="true" aria-label="Collapse Ongoing group"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button><span class="appdemo__status appdemo__status--ongoing" aria-hidden="true"></span>Ongoing <span class="appdemo__gcount">5</span><span class="appdemo__gplus" aria-hidden="true">+</span></p>
+              <ul class="appdemo__rows">
+                <li class="appdemo__row" data-key="HIMU-1" data-status="ongoing" data-priority="urgent" data-due="2026-12-19" data-due-label="Dec 19" data-parent="" data-badge="Release" data-subs="0/2" data-milestone="">
+                  <span class="appdemo__checkcell" aria-hidden="true"></span>
+                  <svg class="appdemo__rowchev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg>
+                  <span class="appdemo__prio appdemo__prio--urgent" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5h.01"/></svg></span>
+                  <span class="appdemo__status appdemo__status--ongoing" aria-hidden="true"></span>
+                  <span class="appdemo__key">HIMU-1</span>
+                  <span class="appdemo__name">Prepare launch checklist</span>
+                  <span class="appdemo__pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>Release</span>
+                  <span class="appdemo__meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>0/2</span>
+                  <span class="appdemo__meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Dec 19</span>
+                  <span class="appdemo__avatar" aria-hidden="true">H</span>
+                </li>
+                <li class="appdemo__row appdemo__row--sub" data-key="HIMU-7" data-status="todo" data-priority="high" data-due="2026-12-18" data-due-label="Dec 18" data-parent="HIMU-1" data-badge="" data-subs="" data-milestone="">
+                  <span class="appdemo__checkcell" aria-hidden="true"></span>
+                  <span class="appdemo__prio appdemo__prio--high" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="4" y="14" width="3" height="6" rx="1"/><rect x="9.5" y="10" width="3" height="10" rx="1"/><rect x="15" y="6" width="3" height="14" rx="1"/></svg></span>
+                  <span class="appdemo__status" aria-hidden="true"></span>
+                  <span class="appdemo__key">HIMU-7</span>
+                  <span class="appdemo__name">Write announcement post</span>
+                  <span class="appdemo__avatar" aria-hidden="true">H</span>
+                </li>
+                <li class="appdemo__row appdemo__row--sub" data-key="HIMU-8" data-status="todo" data-priority="none" data-due="2026-12-16" data-due-label="Dec 16" data-parent="HIMU-1" data-badge="" data-subs="" data-milestone="">
+                  <span class="appdemo__checkcell" aria-hidden="true"></span>
+                  <span class="appdemo__prio appdemo__prio--none" aria-hidden="true">—</span>
+                  <span class="appdemo__status" aria-hidden="true"></span>
+                  <span class="appdemo__key">HIMU-8</span>
+                  <span class="appdemo__name">Review pricing page copy</span>
+                  <span class="appdemo__avatar" aria-hidden="true">H</span>
+                </li>
+                <li class="appdemo__row" data-key="HIMU-3" data-status="ongoing" data-priority="medium" data-due="2026-12-17" data-due-label="Dec 17" data-parent="" data-badge="" data-subs="" data-milestone="M">
+                  <span class="appdemo__checkcell" aria-hidden="true"></span>
+                  <span class="appdemo__rowchev-spacer" aria-hidden="true"></span>
+                  <span class="appdemo__prio appdemo__prio--med" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="4" y="14" width="3" height="6" rx="1"/><rect x="9.5" y="10" width="3" height="10" rx="1"/></svg></span>
+                  <span class="appdemo__status appdemo__status--ongoing" aria-hidden="true"></span>
+                  <span class="appdemo__key">HIMU-3</span>
+                  <span class="appdemo__name">Send customer invoice</span>
+                  <span class="appdemo__mpill" aria-hidden="true">M</span>
+                  <span class="appdemo__meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Dec 17</span>
+                  <span class="appdemo__avatar" aria-hidden="true">H</span>
+                </li>
+                <li class="appdemo__row" data-key="HIMU-5" data-status="ongoing" data-priority="medium" data-due="2026-12-20" data-due-label="Dec 20" data-parent="" data-badge="" data-subs="" data-milestone="">
+                  <span class="appdemo__checkcell" aria-hidden="true"></span>
+                  <span class="appdemo__rowchev-spacer" aria-hidden="true"></span>
+                  <span class="appdemo__prio appdemo__prio--med" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="4" y="14" width="3" height="6" rx="1"/><rect x="9.5" y="10" width="3" height="10" rx="1"/></svg></span>
+                  <span class="appdemo__status appdemo__status--ongoing" aria-hidden="true"></span>
+                  <span class="appdemo__key">HIMU-5</span>
+                  <span class="appdemo__name">Update help center articles</span>
+                  <span class="appdemo__avatar" aria-hidden="true">H</span>
+                </li>
+                <li class="appdemo__row" data-key="HIMU-4" data-status="ongoing" data-priority="none" data-due="2026-12-21" data-due-label="Dec 21" data-parent="" data-badge="" data-subs="" data-milestone="">
+                  <span class="appdemo__checkcell" aria-hidden="true"></span>
+                  <span class="appdemo__rowchev-spacer" aria-hidden="true"></span>
+                  <span class="appdemo__prio appdemo__prio--none" aria-hidden="true">—</span>
+                  <span class="appdemo__status appdemo__status--ongoing" aria-hidden="true"></span>
+                  <span class="appdemo__key">HIMU-4</span>
+                  <span class="appdemo__name">Fix onboarding email sequence</span>
+                  <span class="appdemo__avatar" aria-hidden="true">H</span>
+                </li>
+                <li class="appdemo__row" data-key="HIMU-6" data-status="ongoing" data-priority="none" data-due="2026-12-22" data-due-label="Dec 22" data-parent="" data-badge="" data-subs="" data-milestone="">
+                  <span class="appdemo__checkcell" aria-hidden="true"></span>
+                  <span class="appdemo__rowchev-spacer" aria-hidden="true"></span>
+                  <span class="appdemo__prio appdemo__prio--none" aria-hidden="true">—</span>
+                  <span class="appdemo__status appdemo__status--ongoing" aria-hidden="true"></span>
+                  <span class="appdemo__key">HIMU-6</span>
+                  <span class="appdemo__name">Collect feedback from beta users and summarise open requests</span>
+                  <span class="appdemo__avatar" aria-hidden="true">H</span>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <p class="appdemo__grouphead appdemo__grouphead--plain"><button type="button" class="appdemo__groupchev" aria-expanded="true" aria-label="Collapse Working group"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg></button>working <span class="appdemo__gcount">1</span></p>
+              <ul class="appdemo__rows">
+                <li class="appdemo__row" data-key="HIMU-2" data-status="working" data-priority="none" data-due="2026-12-19" data-due-label="Dec 19" data-parent="" data-badge="" data-subs="" data-milestone="">
+                  <span class="appdemo__checkcell" aria-hidden="true"></span>
+                  <span class="appdemo__rowchev-spacer" aria-hidden="true"></span>
+                  <span class="appdemo__prio appdemo__prio--none" aria-hidden="true">—</span>
+                  <span class="appdemo__prio appdemo__prio--working" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+                  <span class="appdemo__key">HIMU-2</span>
+                  <span class="appdemo__name">Publish release notes draft</span>
+                  <span class="appdemo__meta" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m17 1 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
+                  <span class="appdemo__avatar" aria-hidden="true">H</span>
+                </li>
+                <li class="appdemo__row" data-key="HIMU-9" data-status="done" data-priority="medium" data-due="2026-12-12" data-due-label="Dec 12" data-parent="" data-badge="" data-subs="" data-milestone="" hidden>
+                  <span class="appdemo__checkcell" aria-hidden="true"></span>
+                  <span class="appdemo__rowchev-spacer" aria-hidden="true"></span>
+                  <span class="appdemo__prio appdemo__prio--med" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="4" y="14" width="3" height="6" rx="1"/><rect x="9.5" y="10" width="3" height="10" rx="1"/></svg></span>
+                  <span class="appdemo__status appdemo__status--done" aria-hidden="true"></span>
+                  <span class="appdemo__key">HIMU-9</span>
+                  <span class="appdemo__name">Set up analytics tracking</span>
+                  <span class="appdemo__avatar" aria-hidden="true">H</span>
+                </li>
+                <li class="appdemo__row" data-key="HIMU-10" data-status="done" data-priority="none" data-due="2026-12-11" data-due-label="Dec 11" data-parent="" data-badge="" data-subs="" data-milestone="" hidden>
+                  <span class="appdemo__checkcell" aria-hidden="true"></span>
+                  <span class="appdemo__rowchev-spacer" aria-hidden="true"></span>
+                  <span class="appdemo__prio appdemo__prio--none" aria-hidden="true">—</span>
+                  <span class="appdemo__status appdemo__status--done" aria-hidden="true"></span>
+                  <span class="appdemo__key">HIMU-10</span>
+                  <span class="appdemo__name">Book venue for launch day</span>
+                  <span class="appdemo__avatar" aria-hidden="true">H</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="appdemo__board" data-task-board hidden></div>
+          <p class="appdemo__empty" data-task-empty hidden>No tasks match your filter.<span>Try a different search, or clear the filter to see everything.</span><button type="button" data-clear-filter>Clear filter</button></p>
+        </div>
+        <!-- /Pane 2 · Projects -->
+
+        <div class="appdemo__toast" role="status" aria-live="polite" data-toast hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">01</span> Architecture</span>
+      <div class="section__head">
+        <h2 class="display">Generic enough for ops,<br>fast enough for engineers.</h2>
+        <p class="section__intro">A film shoot, a hiring loop, and an engineering sprint shouldn’t fight over one fixed status list.</p>
+      </div>
+
+      <div class="spec-grid spec-grid--3">
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Hierarchy</span><h3>5-Level Nested Tasks</h3><p>Tasks self-nest up to five levels deep through <span class="mono">parentTaskId</span>, with nested progress rollups.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Workflows</span><h3>Per-Project Vocabulary</h3><p>Editable status names mapped to five fixed types (<span class="mono">backlog, unstarted, started, completed, canceled</span>) plus 5 editable priority ranks.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Milestones</span><h3>Explicit Rollups</h3><p>Project-scoped milestones with start-to-due ranges and direct rollup counts; closing a milestone never closes tasks.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Relations</span><h3>Blocking Dependencies</h3><p>Surface <span class="mono">blockedBy</span> chips right on cards and list rows so delays are obvious before deadlines slip.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Private Capture</span><h3>Personal Project</h3><p>Every member owns a private <span class="mono">personal-project</span> unreadable even by workspace admins.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Offline-First</span><h3>Optimistic Local Writes</h3><p>Every tap writes directly to the local SQLite mirror and queues cleanly to Flux — zero loading spinners.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap">
+      <div class="pager">
+        <a class="pager__link" href="/products/chat/"><span class="pager__dir">← Previous</span><span class="pager__name">Chat</span></a>
+        <a class="pager__link" href="/products/files/" style="text-align:right;"><span class="pager__dir">Next module →</span><span class="pager__name">Files, Docs &amp; Sheets</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+</Base>

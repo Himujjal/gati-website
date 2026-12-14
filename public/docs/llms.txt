@@ -1,0 +1,62 @@
+# Gati documentation — the product manual | Ghost & Steel
+
+> The Gati manual: getting started, a guide per module, the MCP server reference, and self-hosting. Gati is an open-source, offline-first work suite by Ghost & Steel — Chat, Projects & Tasks, Files with Docs and Sheets, Calendar, Email, CRM and one bring-your-own-key AI agent — releasing January 1, 2027. Docs live on the marketing domain under /docs/; there is no docs subdomain.
+
+Canonical URL: https://usegati.com/docs/
+
+## How to read this
+
+- Every page is at `https://usegati.com/docs/<path>/`.
+- Every page is also raw Markdown at `https://usegati.com/docs/<path>.md` — fetch that instead of parsing HTML.
+- The whole corpus is one file: https://usegati.com/docs/llms-full.txt
+- The docs describe the public source of `ghost-n-steel/gati-app`. Calendar, Email and CRM are not in the public app yet and their pages say so.
+
+## Overview
+
+- [Gati documentation](https://usegati.com/docs/): What the manual covers and how the four areas fit together.
+
+## Getting started
+
+- [Getting started](https://usegati.com/docs/getting-started/): The four-page path from "what is this" to a running local instance with a workspace. Section manifest: https://usegati.com/docs/getting-started/llms.txt
+- [What is Gati](https://usegati.com/docs/getting-started/what-is-gati/): Seven modules in one workspace, one permission model, one 30-day bin, and an offline-first SQLite mirror synced by Flux.
+- [Run Gati locally](https://usegati.com/docs/getting-started/run-locally/): Run Gati from source with `bun run setup` and `bun dev`: prerequisites, ports, SQLite storage, and the first-run problems worth knowing.
+- [Your first workspace](https://usegati.com/docs/getting-started/first-workspace/): Create an account, make a workspace, invite your team, and see what a new member gets on first sign-in.
+- [Offline and sync](https://usegati.com/docs/getting-started/offline-and-sync/): The local mirror, optimistic writes, the outbox, per-item sync state, and how conflicts resolve.
+
+## Module guides
+
+- [Module guides](https://usegati.com/docs/guide/): One page per part of the suite, written from the public source rather than the marketing copy. Section manifest: https://usegati.com/docs/guide/llms.txt
+- [Workspaces & roles](https://usegati.com/docs/guide/workspaces-and-roles/): Membership, owner/admin/member ranks, invites, the personal project, the 30-day bin, and where MCP write policy sits.
+- [Chat](https://usegati.com/docs/guide/chat/): Channels, DMs, quoted replies, reactions, pins, attachments, read state, task creation from a message, and offline sending.
+- [Projects & tasks](https://usegati.com/docs/guide/projects-and-tasks/): One task model as a status board or a 5-level tree list, with per-project workflows, five priority ranks, milestones, blockers and attachments.
+- [Files & docs](https://usegati.com/docs/guide/files-and-docs/): Folders, uploads, native Docs and Sheets, the permission model, upload limits, the trash, and published links.
+- [Search](https://usegati.com/docs/guide/search/): What search covers across projects, tasks, files and chat, what permissions filter, and where it stops today.
+- [Ask Gati AI](https://usegati.com/docs/guide/ask-gati-ai/): The cross-suite agent: your own model key, one thread across modules, bounded tools, and approval before any write.
+- [Calendar](https://usegati.com/docs/guide/calendar/): Planned module — suite scheduling, availability, booking links, two-way Google and Microsoft sync, agendas from tasks and docs.
+- [Email](https://usegati.com/docs/guide/email/): Planned module — IMAP/SMTP conversations, Gmail and Microsoft 365 sync, shared team inboxes, templates, sequences, CRM hand-off.
+- [CRM](https://usegati.com/docs/guide/crm/): Planned module — companies, contacts, multi-pipeline deals tied to email threads, meetings, files and tasks.
+
+## MCP & agents
+
+- [MCP server](https://usegati.com/docs/mcp/): The MCP endpoint, transport, and the two credential kinds. Section manifest: https://usegati.com/docs/mcp/llms.txt
+- [Connect an MCP client](https://usegati.com/docs/mcp/connect/): API key or OAuth, then Claude Code, Claude, Cursor/VS Code, Antigravity and generic HTTP setup.
+- [Scopes](https://usegati.com/docs/mcp/scopes/): Nine scopes, the read-only preset (six scopes, 14 tools) and full access (nine scopes, 27 tools).
+- [MCP tools](https://usegati.com/docs/mcp/tools/): All 27 tools with purpose, required scope, every parameter with bounds and defaults, and an example call.
+- [Write policy](https://usegati.com/docs/mcp/write-policy/): `enabled`, `read_only` and `disabled`, the per-workspace setting and the `MCP_WRITE_POLICY` override.
+- [Security and audit](https://usegati.com/docs/mcp/security-and-audit/): Token format, expiry, revocation, workspace binding, permission enforcement, audit fields, and limits.
+
+## Self-hosting
+
+- [Self-hosting](https://usegati.com/docs/self-hosting/): Deploy the API and web bundle on your own host, and configure it. Section manifest: https://usegati.com/docs/self-hosting/llms.txt
+- [Deployment](https://usegati.com/docs/self-hosting/deployment/): Run the API and web app on your own host with Docker or bare Bun, and keep the database, media, backups and upgrades in hand.
+- [Configuration](https://usegati.com/docs/self-hosting/configuration/): Every environment variable that matters, its default, whether it is required, and worked `.env` examples.
+
+## Related
+
+- [Gati home](https://usegati.com/): The suite overview, pricing, and FAQ.
+- [Products overview](https://usegati.com/products/): All seven modules and the shared suite contracts.
+- [Source repository](https://git.aiapps.cool/ghost-n-steel/gati-app): Public source for the app and its server.
+- [App](https://app.usegati.com/): The hosted product.
+- [MCP endpoint](https://api.usegati.com/mcp/meta): Live tool and scope catalog for the MCP server.
+
+Full site index: https://usegati.com/llms.txt

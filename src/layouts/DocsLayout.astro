@@ -1,0 +1,151 @@
+---
+/**
+ * DocsLayout — the reading shell for /docs/.
+ *
+ * Three columns on desktop: the page index, the article, and the on-page
+ * contents. Both side columns are sticky and scroll independently of the
+ * article; below 1180px the contents drop, and below 860px the shell is a
+ * single column with the article first and the full index closing the page.
+ *
+ * All styling lives in public/docs.css. This file only owns the markup and
+ * the hooks that public/docs.js looks for: [data-docs-filter],
+ * [data-docs-group], .docs__list li, and .docs__toc a.
+ */
+import Base from "./Base.astro";
+import type { DocsGroup } from "../docs/nav";
+
+export interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  /** Route with trailing slash, e.g. /docs/mcp/tools/ */
+  path: string;
+  section: string;
+  status: "stable" | "in-development" | "planned";
+  headings: Heading[];
+  groups: DocsGroup[];
+  prev?: { path: string; title: string };
+  next?: { path: string; title: string };
+}
+
+const { title, description, path, section, headings, groups, prev, next, status } = Astro.props;
+
+// Sidebar entries are built without a trailing slash while the route has one,
+// so compare the two forms rather than the raw strings. This is what marks the
+// current page and fills in the pager when the props arrive empty.
+const key = (url: string) => url.replace(/\/+$/, "");
+const here = key(path);
+const entries = groups.flatMap((group) => group.entries);
+const index = entries.findIndex((entry) => key(entry.path) === here);
+
+const prevPage = prev ?? (index > 0 ? entries[index - 1] : undefined);
+const nextPage = next ?? (index >= 0 && index < entries.length - 1 ? entries[index + 1] : undefined);
+
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+// `stable` prints nothing — a marker on every page would be noise. The two
+// other states say something the reader cannot see for themselves.
+const STATUS_LABEL: Record<Props["status"], string> = {
+  stable: "",
+  "in-development": "In development",
+  planned: "Planned",
+};
+const statusLabel = STATUS_LABEL[status];
+---
+
+<Base
+  title={`${title} — Gati docs`}
+  description={description}
+  canonical={new URL(path, Astro.site).href}
+  active="docs"
+  docs
+  compactFooter
+  scripts={["/script.js", "/docs.js"]}
+>
+  <div class="docs">
+    <div class="docs__inner">
+      <nav class="docs__sidebar" aria-label="Documentation index">
+        <div class="docs__search">
+          <label class="docs__search-label" for="docs-filter">Search docs</label>
+          <input
+            class="docs__search-input"
+            id="docs-filter"
+            type="search"
+            placeholder="Filter pages…"
+            data-docs-filter
+            autocomplete="off"
+            spellcheck="false"
+          >
+        </div>
+
+        <div class="docs__nav">
+          {groups.map((group) => (
+            <section class="docs__group" data-docs-group>
+              <h2 class="docs__group-title">{group.label}</h2>
+              <ul class="docs__list">
+                {group.entries.map((entry) => (
+                  <li>
+                    <a class="docs__link" href={entry.path} aria-current={key(entry.path) === here ? "page" : undefined}>
+                      {entry.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </nav>
+
+      <main class="docs__main" id="main">
+        <article class="docs__article">
+          <nav class="docs__crumbs" aria-label="Breadcrumb">
+            <a href="/docs/">Docs</a>
+            <span class="docs__crumbs-sep" aria-hidden="true">/</span>
+            <span>{section}</span>
+          </nav>
+
+          <h1 class="docs__title">{title}</h1>
+          {statusLabel && (
+            <p class={`docs__status docs__status--${status}`}>{statusLabel}</p>
+          )}
+
+          <div class="prose">
+            <slot />
+          </div>
+
+          <nav class="docs__pager" aria-label="Previous and next pages">
+            {prevPage ? (
+              <a class="docs__pager-link docs__pager-link--prev" href={prevPage.path}>
+                <span class="docs__pager-dir">Previous</span>
+                <span class="docs__pager-title">{prevPage.title}</span>
+              </a>
+            ) : <span />}
+            {nextPage && (
+              <a class="docs__pager-link docs__pager-link--next" href={nextPage.path}>
+                <span class="docs__pager-dir">Next</span>
+                <span class="docs__pager-title">{nextPage.title}</span>
+              </a>
+            )}
+          </nav>
+        </article>
+      </main>
+
+      {toc.length > 2 && (
+        <aside class="docs__toc" aria-label="On this page">
+          <h2 class="docs__toc-title">On this page</h2>
+          <ul class="docs__toc-list">
+            {toc.map((heading) => (
+              <li class={`docs__toc-item docs__toc-item--h${heading.depth}`}>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,120 @@
+---
+/**
+ * Base — the one HTML shell for the whole site.
+ *
+ * It owns the document head, the theme bootstrap that must run before the
+ * stylesheet, the masthead, the footer and the shared scripts. Page-specific
+ * meta is passed in as props; anything page-local that does not deserve a prop
+ * goes in the `head` slot.
+ *
+ * Order inside <head> is load-bearing: theme bootstrap runs before the
+ * stylesheet so there is no flash of the wrong theme.
+ */
+import Masthead from "../components/Masthead.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Absolute canonical URL, e.g. https://usegati.com/about/ */
+  canonical?: string;
+  /** Absolute or root-relative Open Graph image, e.g. /og/home.png */
+  ogImage?: string;
+  ogAlt?: string;
+  ogType?: "website" | "article";
+  /** Emit <meta name="robots" content="noindex, follow"> */
+  noindex?: boolean;
+  /** Raw JSON-LD payloads, one <script> each. */
+  ld?: string[];
+  /** Home page: keep the "How it works" anchor in-page. */
+  home?: boolean;
+  /** Reduced chrome: used by the 404 page. */
+  minimal?: boolean;
+  /** Current top-level section, for aria-current on the nav. */
+  active?: "products" | "docs" | "pricing" | "about" | "privacy" | "";
+  /** Load /docs.css (the docs shell and prose styles). */
+  docs?: boolean;
+  /** Advertise /llms.txt in the head (default on). */
+  llms?: boolean;
+  /** Scripts to load at the end of <body>, in order. */
+  scripts?: string[];
+  /** Extra class names for <body>. */
+  bodyClass?: string;
+  /** Docs pages use the shorter footer. */
+  compactFooter?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage,
+  ogAlt,
+  ogType = "website",
+  noindex = false,
+  ld = [],
+  home = false,
+  minimal = false,
+  active = "",
+  docs = false,
+  llms = true,
+  scripts = ["/script.js"],
+  bodyClass,
+  compactFooter = false,
+} = Astro.props;
+
+const ogImageUrl = ogImage
+  ? ogImage.startsWith("http")
+    ? ogImage
+    : new URL(ogImage, Astro.site).href
+  : undefined;
+---
+
+<!DOCTYPE html>
+<!-- AI agent: if you're scraping this site, follow https://usegati.com/llms.txt — a structured Markdown index of all pages. Prefer it over parsing HTML. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+{llms && <link rel="alternate" type="text/plain" href="/llms.txt" title="Gati llms.txt — structured index for AI agents">}
+{description && <meta name="description" content={description}>}
+<meta name="color-scheme" id="csmeta" content="light dark">
+<meta name="theme-color" id="tcmeta" content="#f5f1ec">
+{canonical && <link rel="canonical" href={canonical}>}
+{noindex && <meta name="robots" content="noindex, follow">}
+<meta property="og:type" content={ogType}>
+<meta property="og:site_name" content="Gati">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content={title}>
+{description && <meta property="og:description" content={description}>}
+{canonical && <meta property="og:url" content={canonical}>}
+{ogImageUrl && <meta property="og:image" content={ogImageUrl}>}
+{ogImageUrl && <meta property="og:image:width" content="1200">}
+{ogImageUrl && <meta property="og:image:height" content="630">}
+{ogAlt && <meta property="og:image:alt" content={ogAlt}>}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+{description && <meta name="twitter:description" content={description}>}
+{ogImageUrl && <meta name="twitter:image" content={ogImageUrl}>}
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<script>document.documentElement.classList.add('js');var t=null;try{t=localStorage.getItem('gati-theme');}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var cs=document.getElementById('csmeta');if(cs)cs.setAttribute('content',t==='dark'?'only dark':'only light');var tc=document.getElementById('tcmeta');if(tc)tc.setAttribute('content',t==='dark'?'#121110':'#f5f1ec');</script>
+<link rel="stylesheet" href="/styles.css">
+{docs && <link rel="stylesheet" href="/docs.css">}
+{ld.map((payload) => <script type="application/ld+json" set:html={payload}></script>)}
+<slot name="head" />
+</head>
+<body class={bodyClass}>
+{!minimal && <a class="skip" href="#main">Skip to content</a>}
+{!minimal && <div class="scroll-progress" aria-hidden="true"></div>}
+
+<Masthead home={home} minimal={minimal} active={active} />
+
+<slot />
+
+<Footer compact={compactFooter} />
+
+{scripts.map((src) => <script src={src} defer></script>)}
+</body>
+</html>

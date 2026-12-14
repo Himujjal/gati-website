@@ -1,0 +1,31 @@
+# Gati MCP server — connect agents to a workspace | Ghost & Steel
+
+> Gati ships a Model Context Protocol server at https://api.usegati.com/mcp so an external agent (Claude Code, Claude, Cursor, VS Code, Antigravity, or any Streamable HTTP client) can read and write the same workspace a person sees: projects, tasks, chat, and drive files. Auth is OAuth 2.1 with PKCE or a workspace-scoped API key, every call is scope-checked and permission-checked, and a per-workspace write policy can make the server read-only or off. 27 tools, 9 scopes.
+
+Canonical URL: https://usegati.com/docs/mcp/
+
+## Endpoint
+
+- MCP URL: https://api.usegati.com/mcp (Streamable HTTP)
+- Issuer: https://api.usegati.com
+- Protected-resource metadata: https://api.usegati.com/.well-known/oauth-protected-resource/mcp
+- Authorization-server metadata: https://api.usegati.com/.well-known/oauth-authorization-server
+- Self-describing catalog: GET https://api.usegati.com/mcp/meta (server name, version, scopes, and all 27 tool summaries)
+
+## Pages
+
+- [MCP server](https://usegati.com/docs/mcp/): What the Gati MCP server is, the endpoint and transport, the two credential kinds (OAuth grant or API key), and an index of this section.
+- [Connect an MCP client](https://usegati.com/docs/mcp/connect/): Create a key or authorize over OAuth in Gati, then per-client setup for Claude Code, Claude, Cursor/VS Code, Antigravity and generic HTTP, with a `gati_whoami` smoke test and 401/403 troubleshooting.
+- [Scopes](https://usegati.com/docs/mcp/scopes/): All nine scopes with mode and group, the read-only preset (six scopes, 14 tools) versus full access (nine scopes, 27 tools), and how scopes combine with workspace membership and per-item permissions.
+- [MCP tools](https://usegati.com/docs/mcp/tools/): Reference for all 27 tools — purpose, required scope, every parameter with its type, bounds and default, and an example call. Covers workspace, search, projects and tasks, chat, files, and the upload/download flow.
+- [Write policy](https://usegati.com/docs/mcp/write-policy/): The `enabled`, `read_only` and `disabled` modes, the per-workspace setting and the `MCP_WRITE_POLICY` environment override, how the effective mode is computed, and how read-only changes the tool surface.
+- [Security and audit](https://usegati.com/docs/mcp/security-and-audit/): Token format and prefix, expiry and revocation, workspace binding, permission enforcement, audit log fields and outcomes, request and attachment limits, and signed download URLs.
+
+## Related
+
+- [Documentation index](https://usegati.com/docs/): The full product manual.
+- [Run Gati locally](https://usegati.com/docs/getting-started/run-locally/): Run the API and MCP server from source.
+- [Ask Gati AI](https://usegati.com/products/agent/): The in-app agent that shares this permission model.
+- [Full documentation as one file](https://usegati.com/docs/llms-full.txt): Every docs page in a single Markdown document.
+
+Full site index: https://usegati.com/llms.txt

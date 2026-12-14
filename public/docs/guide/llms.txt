@@ -1,0 +1,25 @@
+# Gati module guides — chat, tasks, files, search, AI | Ghost & Steel
+
+> How each part of the Gati suite works, written from the public source rather than from marketing copy. Where the app does not implement something the product pages describe, the guide says so and names the gap. Chat, Projects & Tasks, Files and Ask Gati AI are in the public app; Calendar, Email and CRM are sequenced later and marked planned.
+
+Canonical URL: https://usegati.com/docs/guide/
+
+## Pages
+
+- [Workspaces & roles](https://usegati.com/docs/guide/workspaces-and-roles/): Membership, the owner/admin/member ranks, invites, the personal project, My Files, the 30-day bin, and where MCP write policy sits.
+- [Chat](https://usegati.com/docs/guide/chat/): Channels, DMs, quoted replies, reactions, pins, attachments, read state, channel notification levels, task creation from a message, and offline sending.
+- [Projects & tasks](https://usegati.com/docs/guide/projects-and-tasks/): One task model as a status board or a 5-level tree list, with per-project workflows, five priority ranks, milestones, blockers and attachments.
+- [Files & docs](https://usegati.com/docs/guide/files-and-docs/): Folders, uploads, native Docs and Sheets, the permission model, upload limits, the trash, and published links.
+- [Search](https://usegati.com/docs/guide/search/): What search covers across projects, tasks, files and chat, what permissions filter, and where it stops today.
+- [Ask Gati AI](https://usegati.com/docs/guide/ask-gati-ai/): The cross-suite agent — your own model key, one thread across modules, bounded tools, and approval before any write.
+- [Calendar](https://usegati.com/docs/guide/calendar/): Planned — suite scheduling, availability, booking links, two-way Google and Microsoft sync, agendas from tasks and docs.
+- [Email](https://usegati.com/docs/guide/email/): Planned — IMAP/SMTP conversations, Gmail and Microsoft 365 sync, shared team inboxes, templates, sequences, CRM hand-off.
+- [CRM](https://usegati.com/docs/guide/crm/): Planned — companies, contacts, multi-pipeline deals tied to the email threads, meetings, files and tasks the team already uses.
+
+## Related
+
+- [Documentation index](https://usegati.com/docs/): The full product manual.
+- [MCP server](https://usegati.com/docs/mcp/): The same data, reachable from an agent.
+- [Products overview](https://usegati.com/products/): The marketing view of all seven modules.
+
+Full site index: https://usegati.com/llms.txt

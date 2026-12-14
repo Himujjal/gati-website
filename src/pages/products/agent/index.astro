@@ -1,0 +1,135 @@
+---
+import Base from "../../../layouts/Base.astro";
+---
+
+<Base
+  title={"Ask Gati AI — One cross-module BYOK agent | Ghost & Steel"}
+  description={"Ask Gati AI: one cross-suite assistant across Chat, Tasks, Files, Calendar, Email, and CRM with strict RBAC and Bring Your Own Key (BYOK)."}
+  canonical={"https://usegati.com/products/agent/"}
+  ogImage={"https://usegati.com/og/agent.png"}
+  ogAlt={"Ask Gati AI — one BYOK assistant across Chat, Tasks, Files, Calendar, Email and CRM."}
+  ld={["{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://usegati.com/#org\",\"name\":\"Gati\",\"url\":\"https://usegati.com/\",\"logo\":\"https://usegati.com/gati-mark-light.png\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"Ghost & Steel\",\"url\":\"https://ghoststeel.cc\"}},{\"@type\":\"WebSite\",\"@id\":\"https://usegati.com/#site\",\"url\":\"https://usegati.com/\",\"name\":\"Gati\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"SoftwareApplication\",\"@id\":\"https://usegati.com/products/agent/#app\",\"name\":\"Ask Gati AI\",\"applicationCategory\":\"BusinessApplication\",\"operatingSystem\":\"Web, iOS, Android\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://usegati.com/products/agent/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://usegati.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Products\",\"item\":\"https://usegati.com/products/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Ask Gati AI\",\"item\":\"https://usegati.com/products/agent/\"}]}]}"]}
+  active={"products"}
+>
+
+
+<main id="main">
+  <section class="subhero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/products/">Products</a> / <span>Ask Gati AI</span></nav>
+      <div class="subhero__grid">
+        <div>
+          <span class="eyebrow">Cross-Suite AI · BYOK</span>
+          <h1 class="display" style="margin-top:0.8rem;">One agent across<br>every module. Zero markup.</h1>
+        </div>
+        <div>
+          <p class="hero__lede">
+            Because Chat, Tasks, Files, Calendar, Email, and CRM share one permission model, Ask Gati synthesizes answers across all of them using your own provider key.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            <a class="btn btn--line" href="https://app.usegati.com/sign-up">Get started ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 4-prompt Playground -->
+      <div class="stage stage--appdemo appdemo" role="region" style="margin-top:2.25rem;" aria-label="Ask Gati AI preview">
+        <!-- Pane 4 of 4 · Ask Gati AI — a real conversation by default (like Chat):
+             seeded thread below is the no-JS view; script.js appends structured
+             replies to it and wires the approval card. Composer stays at the bottom. -->
+        <div class="appdemo__pane appdemo__pane--ai is-active" id="ad-ai">
+          <div class="appdemo__aihead">
+            <div>
+              <p class="appdemo__aititle">Gati AI</p>
+              <p class="appdemo__aisub">A space to think</p>
+            </div>
+            <button class="appdemo__ainew appdemo__ainew--head" type="button" data-ai-new><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg><span>New conversation</span></button>
+          </div>
+          <div class="appdemo__aimain" data-ai-main>
+            <div class="appdemo__aithread" data-ai-thread>
+              <div class="appdemo__aimsg appdemo__aimsg--user">Summarize what’s active across my projects</div>
+              <div class="appdemo__aimsg appdemo__aimsg--bot">
+                <p class="appdemo__ainame">Gati AI</p>
+                <p>You have <strong>8 open tasks</strong>. One is urgent, and the next few days decide whether release day on <strong>Dec 19</strong> stays comfortable.</p>
+                <p class="appdemo__aihead2">Urgent</p>
+                <ul>
+                  <li><span class="appdemo__aikey">HIMU-1</span> <strong>Prepare launch checklist</strong> — due Dec 19, tagged Release, 0 of 2 subtasks done.</li>
+                  <li><span class="appdemo__aikey">HIMU-3</span> <strong>Send customer invoice</strong> — due Dec 17. Maya said in #general that it is drafted.</li>
+                </ul>
+                <p class="appdemo__aihead2">In progress</p>
+                <ul>
+                  <li><span class="appdemo__aikey">HIMU-5</span> <strong>Update help center articles</strong> — due Dec 20.</li>
+                  <li><span class="appdemo__aikey">HIMU-4</span> <strong>Fix onboarding email sequence</strong> — due Dec 21.</li>
+                  <li><span class="appdemo__aikey">HIMU-6</span> <strong>Collect feedback from beta users and summarise open requests</strong> — due Dec 22.</li>
+                </ul>
+                <p class="appdemo__aihead2">Waiting on HIMU-1</p>
+                <ul>
+                  <li><span class="appdemo__aikey">HIMU-7</span> <strong>Write announcement post</strong> — due Dec 18.</li>
+                  <li><span class="appdemo__aikey">HIMU-8</span> <strong>Review pricing page copy</strong> — due Dec 16.</li>
+                </ul>
+                <p class="appdemo__aihead2">From #general</p>
+                <p>Maya is holding the invoice until the pricing review is done, and release day (Dec 19) is confirmed. HIMU-9 (analytics) and HIMU-10 (venue) are already done, so nothing else is outstanding there.</p>
+              </div>
+              <div class="appdemo__approve" data-approve-card>
+                <div class="appdemo__approve-head">
+                  <span class="appdemo__approve-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/><path d="M5 3v4M19 17v4M3 5h4M17 19h4"/></svg>Suggested action</span>
+                  <span class="appdemo__approve-pill" data-approve-state>Waiting for you</span>
+                </div>
+                <p class="appdemo__approve-title">Start the pricing review so the invoice can go out</p>
+                <p class="appdemo__approve-detail">Move <span class="appdemo__aikey">HIMU-8</span> Review pricing page copy from Todo to Ongoing. Maya is holding <span class="appdemo__aikey">HIMU-3</span> (due Dec 17) until this review is done, and HIMU-8 is due Dec 16.</p>
+                <div class="appdemo__approve-actions" data-approve-actions>
+                  <button class="appdemo__approve-yes" type="button" data-approve>Approve</button>
+                  <button class="appdemo__approve-no" type="button" data-decline>Decline</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="appdemo__aisuggests" aria-label="Suggested prompts">
+            <button type="button" data-ai-chip>Summarize what’s active across my projects</button>
+            <button type="button" data-ai-chip>Catch me up on recent channel messages</button>
+            <button type="button" data-ai-chip>Outline a launch plan in a new doc</button>
+            <button type="button" data-ai-chip>Help me brainstorm ideas for this week</button>
+          </div>
+          <form class="appdemo__composer appdemo__composer--ai" data-ai-form>
+            <label class="appdemo__sr" for="ad-ai-input">Ask Gati AI</label>
+            <input class="appdemo__comp-input" id="ad-ai-input" type="text" placeholder="Ask Gati AI…" autocomplete="off" data-ai-input>
+            <button class="appdemo__comp-ic" type="button" aria-label="Expand composer" data-focus-input="ad-ai-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+            <button class="appdemo__send" type="submit" aria-label="Send to Gati AI" data-ai-send disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button>
+          </form>
+        </div>
+        <!-- /Pane 4 · Ask Gati AI -->
+
+        <div class="appdemo__toast" role="status" aria-live="polite" data-toast hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">01</span> Capabilities &amp; Sovereignty</span>
+      <div class="section__head">
+        <h2 class="display">AI that respects your keys<br>and your boundaries.</h2>
+        <p class="section__intro">The cross-suite design is built around three strict commitments: zero token markup, strict RBAC adherence, and cited sources.</p>
+      </div>
+      <div class="spec-grid spec-grid--3">
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Search</span><h3>Universal “Ask Gati”</h3><p>Natural-language queries across chat history, tasks, files, and records with deep links and source citations.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Synthesis</span><h3>Structured summaries</h3><p>Turn long chat threads into decisions, action items, and CRM or Project updates.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Drafting</span><h3>Context-Aware Writing</h3><p>Draft follow-up emails, project briefs, and catch-up summaries grounded in actual workspace artifacts.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Billing</span><h3>Bring Your Own Key</h3><p>Connect your provider directly. Gati never adds a markup between you and your model provider.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Privacy</span><h3>RBAC-Bounded Retrieval</h3><p>The agent never leaks private spaces (<span class="mono">My Files</span>, <span class="mono">personal-project</span>) or restricted folders to unauthorized users.</p></article>
+        <article class="spec-card" data-reveal><span class="spec-card__kicker">Control</span><h3>Instant Revocation</h3><p>Keys remain scoped to your workspace and can be rotated or revoked with immediate effect.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface">
+    <div class="wrap">
+      <div class="pager">
+        <a class="pager__link" href="/products/crm/"><span class="pager__dir">← Previous</span><span class="pager__name">CRM</span></a>
+        <a class="pager__link" href="/pricing/" style="text-align:right;"><span class="pager__dir">Continue →</span><span class="pager__name">Pricing</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+</Base>

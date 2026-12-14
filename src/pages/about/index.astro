@@ -1,0 +1,157 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title={"About Gati — A Ghost & Steel product"}
+  description={"Gati is a Ghost & Steel product: an open-source, offline-first work suite built on Expo, Flux, and portable SQLite/PostgreSQL. Releasing Jan 1, 2027."}
+  canonical={"https://usegati.com/about/"}
+  ogImage={"https://usegati.com/og/about.png"}
+  ogAlt={"About Gati — an open-source, offline-first work suite by Ghost & Steel, releasing January 1, 2027."}
+  ld={["{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://usegati.com/#org\",\"name\":\"Gati\",\"url\":\"https://usegati.com/\",\"logo\":\"https://usegati.com/gati-mark-light.png\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"Ghost & Steel\",\"url\":\"https://ghoststeel.cc\"}},{\"@type\":\"WebSite\",\"@id\":\"https://usegati.com/#site\",\"url\":\"https://usegati.com/\",\"name\":\"Gati\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"FAQPage\",\"@id\":\"https://usegati.com/about/#faq\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"When does the open-source repository release?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The source for ghost-n-steel/gati-app is public now. You can browse the repository or open the app at app.usegati.com.\"}},{\"@type\":\"Question\",\"name\":\"Which modules ship first vs. later?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Chat, Projects & Tasks, Files (including the Container Contract for Docs, Sheets, and Slides), and Ask Gati AI come first. Email, Calendar, and CRM build sequentially on top of that foundation.\"}},{\"@type\":\"Question\",\"name\":\"How does AI pricing work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Gati uses a Bring Your Own Key (BYOK) model. You connect your own provider key directly, pay your provider directly with zero margin from Gati, and can revoke access at any time.\"}}]}]}"]}
+  active={"about"}
+>
+
+
+<main id="main">
+  <section class="subhero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>About</span></nav>
+      <div class="subhero__grid">
+        <div>
+          <span class="eyebrow">About · <a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a></span>
+          <h1 class="display" style="margin-top:0.8rem;">Gati is a<br><a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a> product.</h1>
+        </div>
+        <div>
+          <p class="hero__lede">
+            We build durable, local-first software meant to outlast hype cycles. Gati exists because small teams shouldn’t have to stitch together six disconnected subscriptions just to get work done.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            <a class="btn btn--line" href="https://app.usegati.com/sign-up">Get started ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ghost & Steel Philosophy -->
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">01</span> Philosophy</span>
+      <div class="section__head">
+        <h2 class="display">How <a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a> builds.</h2>
+        <p class="section__intro">Three engineering and product principles govern every line of Gati.</p>
+      </div>
+
+      <div class="spec-grid spec-grid--3">
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">01 · Craft Over Bloat</span>
+          <h3>Local-first speed first</h3>
+          <p>Every screen reads from a local SQLite mirror via our Flux sync engine. Routine edits apply optimistically with zero spinners and preserve offline work honestly.</p>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">02 · Honest In The Open</span>
+          <h3>No vaporware promises</h3>
+          <p>Every module is documented openly — you can inspect real progress in the source.</p>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">03 · User Sovereignty</span>
+          <h3>Open source &amp; BYOK</h3>
+          <p>Bring your own AI provider key with zero markup, run on portable SQLite or PostgreSQL, and read or fork the code yourself starting January 1, 2027.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Under the Hood -->
+  <section class="section section--surface">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">02</span> Architecture</span>
+      <div class="section__head">
+        <h2 class="display">One codebase across<br>Web, iOS, and Android.</h2>
+        <p class="section__intro">Gati is engineered as a unified cross-platform application paired with a portable backend.</p>
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Client &amp; Libraries</span>
+          <h3>Expo + Flux Sync Engine</h3>
+          <p class="m-hide">Built on Expo (iOS, Android, and web via <span class="mono">react-native-web</span>), powered by modular internal packages: <span class="mono">@flux</span> (local mirror, outbox, tail socket), <span class="mono">@ui</span>, and <span class="mono">@samanya/flux-transfer</span> for background native media transfers.</p>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Server &amp; Storage</span>
+          <h3>Elysia + Portable SQL</h3>
+          <p class="m-hide">The API server runs on Elysia over a portable <span class="mono">@server/db</span> SQL layer supporting both embedded zero-Docker SQLite for instant local runs and PostgreSQL for distributed production deployments.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Builders & FAQ -->
+  <section class="section">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">03</span> The Builders &amp; Questions</span>
+      <div class="section__head">
+        <h2 class="display">Built by <a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a>,<br>in the open.</h2>
+        <p class="section__intro">
+          Created by <strong><a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a></strong>, with contributors. Public source repository is available here: <a href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);">Source ↗</a>.
+        </p>
+      </div>
+
+      <div class="spec-grid builders">
+        <article class="spec-card builder" data-reveal>
+          <img class="builder__photo" src="/about/himujjal-upadhyaya.jpg" alt="Portrait of Himujjal Upadhyaya" width="320" height="320" loading="lazy" decoding="async">
+          <div>
+            <span class="spec-card__kicker">Ghost &amp; Steel</span>
+            <h3>Himujjal Upadhyaya</h3>
+            <span class="builder__role">Founder</span>
+            <p class="builder__links"><a href="https://himuatri.xyz" target="_blank" rel="noopener noreferrer">himuatri.xyz ↗</a></p>
+          </div>
+        </article>
+
+        <article class="spec-card builder" data-reveal>
+          <img class="builder__photo" src="/about/anuj-adhikari.jpg" alt="Portrait of Anuj Adhikari" width="200" height="200" loading="lazy" decoding="async">
+          <div>
+            <span class="spec-card__kicker">Ghost &amp; Steel</span>
+            <h3>Anuj Adhikari</h3>
+            <span class="builder__role">Founding Product Engineer</span>
+            <p class="builder__links"><a href="https://www.linkedin.com/in/bitanuj/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="faq" data-reveal>
+        <details>
+          <summary>When does the open-source repository release?</summary>
+          <p>The source for <span class="mono">ghost-n-steel/gati-app</span> is public now. You can browse the repository or open the app at <span class="mono">app.usegati.com</span>.</p>
+        </details>
+        <details>
+          <summary>Which modules ship first vs. later?</summary>
+          <p>Chat, Projects &amp; Tasks, Files (including the Container Contract for Docs, Sheets, and Slides), and Ask Gati AI come first. Email, Calendar, and CRM build sequentially on top of that foundation.</p>
+        </details>
+        <details>
+          <summary>How does AI pricing work?</summary>
+          <p>Gati uses a Bring Your Own Key (BYOK) model. You connect your own provider key directly, pay your provider directly with zero margin from Gati, and can revoke access at any time.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">Open source</span>
+      <div class="band__grid">
+        <div>
+          <h2 class="display band__title">Built in the open.</h2>
+          <p class="band__copy">Bookmark the repository or open the app today. Built with care by <a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a>.</p>
+          <div class="band__actions">
+            <a class="btn btn--accent" href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            <a class="btn btn--invert" href="/products/">Explore all modules →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</Base>

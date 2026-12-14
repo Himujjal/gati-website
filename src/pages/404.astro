@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title={"Not found — Gati"}
+  noindex
+  minimal
+>
+  <Fragment slot="head">
+    <style is:global>
+  body { display: flex; flex-direction: column; min-height: 100svh; }
+  main { flex: 1; display: flex; }
+  .subhero { flex: 1; display: flex; align-items: center; border-bottom: 0; }
+  .subhero h1 { font-size: clamp(2.4rem, 6vw, 4.25rem); }
+  .subhero__note { margin-top: 0.9rem; }
+  .nf-links { display: flex; flex-wrap: wrap; gap: 0.55rem 1.9rem; margin-top: 2.1rem; font-size: 0.95rem; }
+  .nf-links a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 3px; }
+  .nf-links a:hover { text-decoration-color: var(--ink); }
+</style>
+  </Fragment>
+
+<main>
+  <section class="subhero">
+    <div class="wrap">
+      <h1 class="display">Not found.</h1>
+      <p class="muted subhero__note">That page does not exist.</p>
+      <nav class="nf-links" aria-label="Main pages">
+        <a href="/">Home</a>
+        <a href="/products/">Products</a>
+        <a href="/docs/">Docs</a>
+        <a href="/pricing/">Pricing</a>
+        <a href="/about/">About</a>
+        <a href="https://app.usegati.com/sign-in">Log in</a>
+        <a href="/llms.txt" class="mono">llms.txt</a>
+      </nav>
+    </div>
+  </section>
+</main>
+</Base>

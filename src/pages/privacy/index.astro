@@ -1,0 +1,234 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+  title={"Privacy & cookies — usegati.com | Ghost & Steel"}
+  description={"What usegati.com stores: one first-party cookie, gati_attr (30 days), a theme preference in local storage, and no advertising trackers."}
+  canonical={"https://usegati.com/privacy/"}
+  ld={["{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://usegati.com/#org\",\"name\":\"Gati\",\"url\":\"https://usegati.com/\",\"logo\":\"https://usegati.com/gati-mark-light.png\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"Ghost & Steel\",\"url\":\"https://ghoststeel.cc\"}},{\"@type\":\"WebSite\",\"@id\":\"https://usegati.com/#site\",\"url\":\"https://usegati.com/\",\"name\":\"Gati\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"WebPage\",\"@id\":\"https://usegati.com/privacy/#page\",\"url\":\"https://usegati.com/privacy/\",\"name\":\"Privacy & cookies — usegati.com\",\"description\":\"What usegati.com does with your information: one first-party gati_attr cookie lasting 30 days, a theme preference in local storage, and no advertising trackers.\",\"isPartOf\":{\"@id\":\"https://usegati.com/#site\"},\"publisher\":{\"@id\":\"https://usegati.com/#org\"},\"datePublished\":\"2026-12-13\",\"dateModified\":\"2026-12-13\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://usegati.com/privacy/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://usegati.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Privacy\",\"item\":\"https://usegati.com/privacy/\"}]}]}"]}
+  active={"privacy"}
+>
+
+
+<main id="main">
+  <section class="subhero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Privacy</span></nav>
+      <div class="subhero__grid">
+        <div>
+          <span class="eyebrow">Privacy · usegati.com · Effective 13 December 2026</span>
+          <h1 class="display" style="margin-top:0.8rem;">One cookie.<br>Nothing hidden.</h1>
+        </div>
+        <div>
+          <p class="hero__lede">
+            This website sets a single first-party cookie so we can tell which campaigns and referrals bring people to Gati, and it remembers whether you like light or dark. That is the whole of it, described below without legal fog.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://app.usegati.com/privacy">Read the full app policy <span class="btn__arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn--line" href="mailto:privacy@usegati.com">Ask us anything</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The cookie, in three sentences -->
+  <section class="section" id="cookie">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">01</span> The cookie</span>
+      <div class="section__head">
+        <h2 class="display">One cookie, called <span class="mono">gati_attr</span>.</h2>
+        <p class="section__intro">It is first-party, it lasts 30 days, and it answers one question: where did this sign-up come from?</p>
+      </div>
+
+      <div class="spec-grid spec-grid--3">
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Who sets it</span>
+          <h3>Us, never a third party</h3>
+          <p>We write it from our own scripts on usegati.com and app.usegati.com. It is scoped to <span class="mono">.usegati.com</span> so the app can read it at sign-up, and it expires 30 days after it is written.</p>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">What is inside</span>
+          <h3>An anonymous id and the link you followed</h3>
+          <p>A random identifier — not your name, email address or account id — plus the campaign source, medium and name, any referral code, and the page you landed on.</p>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Why we keep it</span>
+          <h3>To know where sign-ups come from</h3>
+          <p>So we can see which channels actually bring people to Gati rather than guessing, and link that visit to your account when you sign up.</p>
+        </article>
+      </div>
+
+      <div class="honesty-note" data-reveal>
+        <span>No sign-in credentials. No tracking across other websites. Never sold.</span>
+        <a href="#fields">See every field it stores →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Field-by-field -->
+  <section class="section section--surface" id="fields">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">02</span> The detail</span>
+      <div class="section__head">
+        <h2 class="display">Everything it stores,<br>and how it leaves.</h2>
+        <p class="section__intro">The payload is small and fixed. There is no hidden second cookie and no analytics SDK alongside it.</p>
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Fields</span>
+          <h3>What goes in</h3>
+          <ul class="plan-list">
+            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>An anonymous identifier, generated at random in your browser</span></li>
+            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>Campaign source, medium and name — <span class="mono">utm_source</span>, <span class="mono">utm_medium</span>, <span class="mono">utm_campaign</span></span></li>
+            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>Any referral code, from <span class="mono">ref</span> in the link you followed</span></li>
+            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>The page you landed on, and when</span></li>
+            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>Your first tagged visit, kept once and never overwritten, and your most recent one</span></li>
+          </ul>
+        </article>
+
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">When, and how long</span>
+          <h3>Written on a tagged visit, gone in 30 days</h3>
+          <p>A plain visit to this site without campaign or referral parameters creates no cookie. A tagged link writes it when you arrive, and the app writes it again when the app opens and at sign-up, so the visit reaches your account. It lasts 30 days after your last tagged visit.</p>
+          <ul class="plan-list">
+            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>To clear it sooner, clear site data for usegati.com in your browser</span></li>
+            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>It holds no sign-in credentials, so clearing it never signs you out</span></li>
+            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>Sign-up buttons on this site pass the stored tags to the app, which is how the visit reaches your account</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Device storage -->
+  <section class="section" id="device">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">03</span> On your device</span>
+      <div class="section__head">
+        <h2 class="display">A theme choice,<br>an image, and a log.</h2>
+        <p class="section__intro">Three small things happen when you read this page. None of them is about building a profile of you.</p>
+      </div>
+
+      <div class="spec-grid spec-grid--3">
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Local storage</span>
+          <h3>Light or dark</h3>
+          <p>If you use the theme button, your preference is saved in your browser under <span class="mono">gati-theme</span> and read before the page paints, so the page does not flash the wrong theme. It stays on your device and is never sent to our servers.</p>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">One outside request</span>
+          <h3>The footer badge</h3>
+          <p>The "Featured on NewlyStartup" badge in the footer is an image served by newlystartup.com, so their server sees a request from your browser. No scripts, fonts or advertising pixels load from any other domain.</p>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Server logs</span>
+          <h3>One line per page</h3>
+          <p>Our web server writes a line for each request it serves — IP address, the page, the time, and your browser's user agent — to run and protect the site and to count visits. It is not combined with the cookie to profile you.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- The app -->
+  <section class="section section--surface" id="app">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">04</span> The app is different</span>
+      <div class="section__head">
+        <h2 class="display">The workspace has its own,<br>longer policy.</h2>
+        <p class="section__intro">This page covers usegati.com. Signing in to Gati means a workspace, and a workspace means a fuller document.</p>
+      </div>
+
+      <div class="spec-grid spec-grid--3">
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Accounts</span>
+          <h3>What the app holds</h3>
+          <p>Your account details and workspace content are stored on our servers and in a local copy on your devices, so the app keeps working offline and syncs when you reconnect.</p>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Permissions</span>
+          <h3>Who can see what</h3>
+          <p>Workspace content is visible to people in that workspace according to its permissions. Personal projects and personal files are restricted to you, but content is not end-to-end encrypted.</p>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">AI</span>
+          <h3>Your own provider key</h3>
+          <p>AI features send the prompt and the context your request needs to the provider whose model you choose, using your own key. The provider handles it under its own terms.</p>
+        </article>
+      </div>
+
+      <div class="spec-grid" style="margin-top:1rem;">
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Product analytics</span>
+          <h3>What the app records</h3>
+          <p>Our server records a small set of events, linked to your account, so we can see how Gati is adopted:</p>
+          <ul class="plan-list">
+            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>Sign-up started</span></li>
+            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>Sign-up completed</span></li>
+            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>Workspace created</span></li>
+            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>Invite sent</span></li>
+            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2" fill="currentColor"/></svg><span>Second member joined</span></li>
+          </ul>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Handling</span>
+          <h3>On our server, deleted in 180 days</h3>
+          <p>These events are stored on our server and linked to your account. We use no third-party analytics service, and we delete the events after 180 days.</p>
+        </article>
+      </div>
+
+      <div class="honesty-note" data-reveal>
+        <span>The same two promises apply everywhere: no selling your information, and no advertising trackers.</span>
+        <a href="https://app.usegati.com/privacy">Full policy in the app ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <span class="eyebrow"><span class="eyebrow__num">05</span> Contact</span>
+      <div class="section__head">
+        <h2 class="display">Ask us about your data.</h2>
+        <p class="section__intro">One address, a real person on the other end, and an answer within 30 days.</p>
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Privacy</span>
+          <h3>privacy@usegati.com</h3>
+          <p>Questions about this page, your information, or a request to access, correct or delete it. We aim to respond within 30 days.</p>
+        </article>
+        <article class="spec-card" data-reveal>
+          <span class="spec-card__kicker">Changes</span>
+          <h3>This page carries its date</h3>
+          <p>Effective 13 December 2026, part of the Gati Privacy Policy, version 1.0 (early preview). If anything here changes, we will post the new version with a new date.</p>
+        </article>
+      </div>
+
+      <div class="honesty-note" data-reveal>
+        <span>The terms that govern the service live with the rest of the policy.</span>
+        <a href="https://app.usegati.com/terms">Terms of Service ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">Transparency</span>
+      <div class="band__grid">
+        <div>
+          <h2 class="display band__title">Read it, then decide.</h2>
+          <p class="band__copy">The source for every module is public, the policy is short, and you can write to us at <a href="mailto:privacy@usegati.com">privacy@usegati.com</a> if something here is unclear.</p>
+          <div class="band__actions">
+            <a class="btn btn--accent" href="https://app.usegati.com/privacy">Full app policy ↗</a>
+            <a class="btn btn--invert" href="https://app.usegati.com/terms">Terms of Service ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+</Base>

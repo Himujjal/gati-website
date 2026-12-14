@@ -2,166 +2,203 @@
 
 ## What this is
 
-The static marketing site for [usegati.com](https://usegati.com) — **Gati**, a
-**Ghost & Steel** product: an open-source, offline-first work suite (Chat,
-Tasks, Files, Calendar, Email, CRM, one BYOK AI agent) releasing **January 1,
-2027** ([ghost-n-steel/gati-app](https://github.com/ghost-n-steel/gati-app)).
+The marketing site and product documentation for [usegati.com](https://usegati.com) —
+**Gati**, a **Ghost & Steel** product: an open-source, offline-first work suite
+(Chat, Tasks, Files, Calendar, Email, CRM, one BYOK AI agent) releasing
+**January 1, 2027** ([ghost-n-steel/gati-app](https://git.aiapps.cool/ghost-n-steel/gati-app)).
 
-This repo is only the marketing site. The product itself (`app.usegati.com`,
+Built with **Astro**. Marketing pages are hand-written `.astro` files; the
+documentation at `/docs/` is Markdown in a content collection. Output is plain
+static HTML — no server runtime, no client framework, no external requests in
+shipped pages.
+
+This repo is only the website. The product itself (`app.usegati.com`,
 `api.usegati.com`) lives in the gati-app repo and is not deployed from here.
 
 ## Hosting
 
 - **Host:** `gati-01` (SSH alias). Caddy `file_server` bind-mounts
-  `~/gati-deploy/website` at `/srv/website` — synced files go live immediately,
-  no CI and no container rebuild.
-- **Hosts:** `usegati.com` (this site), `app.usegati.com` (product),
-  `api.usegati.com` (API).
+  `~/gati-deploy/website` at `/srv/website` — synced build output goes live
+  immediately, no CI and no container rebuild.
+- **Hosts:** `usegati.com` (this site, including `/docs/`),
+  `app.usegati.com` (product), `api.usegati.com` (API + MCP).
+- **Docs live under `/docs/` on the same domain on purpose.** There is no
+  `docs.` subdomain and there should not be one; a separate host would split
+  the search and link graph and break the single-origin story.
 
 ## Codebase
 
-No build step, no framework, no `package.json`, no dependencies in the shipped
-pages. Plain HTML/CSS/JS served as-is.
+```
+astro.config.mjs        site URL, directory build format, Markdown pipeline
+package.json            astro + two rehype plugins; nothing ships to the browser
+src/
+  layouts/
+    Base.astro          the one HTML shell: head, theme bootstrap, chrome, scripts
+    DocsLayout.astro    the /docs/ reading shell: sidebar, TOC, prev/next
+  components/
+    Masthead.astro      primary nav + mobile drawer
+    Footer.astro        footer (marketing and compact docs variants)
+  docs/nav.ts           docs information architecture (sections, grouping)
+  content.config.ts     the `docs` collection schema
+  content/docs/**/*.md  the documentation corpus
+  pages/
+    index.astro                    home
+    about/ pricing/ privacy/       company pages
+    products/ products/<module>/   portfolio pages
+    404.astro                      styled 404 (noindex)
+    docs/[...slug].astro           one route for every Markdown page
+    sitemap.xml.ts                 generated sitemap (marketing + docs)
+public/                 copied verbatim into dist/
+  styles.css            single shared stylesheet for marketing pages + tokens
+  docs.css              docs shell and prose styles (loaded only on /docs/)
+  script.js             shared progressive-enhancement hooks
+  docs.js               sidebar filter + TOC highlighting (docs only)
+  hero-mesh.js          homepage hero mesh animation
+  llms.txt, robots.txt  AI-agent manifests and crawler policy
+  og/*.png              per-page 1200×630 Open Graph cards
+  favicon*, gati-mark-* brand assets
+  <verification>.txt/xml  search-engine ownership files
+scripts/
+  check-links.py              resolves every internal href/src against dist/
+```
 
-```
-index.html            Home: suite overview, Live Suite Stage, architecture, countdown
-about/index.html      About Gati & Ghost & Steel
-pricing/index.html    Pricing — Duo, Team, Unlimited, Lifetime
-products/index.html   Portfolio overview & shared suite contracts
-products/chat/index.html      Chat & Native Calls
-products/tasks/index.html     Projects & Tasks (Board + 5-level Tree List)
-products/files/index.html     Files, Spaces, Docs/Sheets/Slides contract
-products/calendar/index.html  Calendar
-products/email/index.html     Email
-products/crm/index.html       CRM
-products/agent/index.html     Ask Gati AI (BYOK)
-privacy/index.html            Privacy & cookies — the gati_attr cookie, local storage, no trackers
-404.html              Styled 404, served by Caddy handle_errors with a real 404 status (noindex)
-og/*.png              Per-page 1200×630 Open Graph cards (home, about, pricing, 7 modules)
-styles.css            Single shared stylesheet for every page (design tokens on :root)
-script.js             Single shared script, loaded with defer (see hooks below)
-hero-mesh.js          Homepage hero mesh animation, loaded with defer (home only)
-favicon.ico           Site icon (16/32/48px, copied from ../assets)
-favicon-32x32.png     Site icon, PNG 32px (copied from ../assets)
-gati-mark-light.png   Brand mark (light theme)  ┐ toggled by [data-theme]
-gati-mark-dark.png    Brand mark (dark theme)   ┘ (.mark--light / .mark--dark)
-llms.txt              Root AI-agent manifest: Markdown index of every page
-<dir>/llms.txt        Per-page manifests for about, pricing, products, products/*
-robots.txt            Crawler policy — allow all, point AI agents at llms.txt, declare the sitemap
-sitemap.xml           Canonical URLs for search crawlers (hand-maintained, no lastmod)
-deploy.sh             Dev-only: deploy to gati-01 + git backup (not published)
-indexnow.sh           Dev-only: push changed URLs to IndexNow during deploy (not published)
-6a8591f5417ffa29546c19c920e4adc0.txt   IndexNow key file, served at /<key>.txt (published)
-run.sh                Dev-only: local server with live reload (not published)
-stats.ts              Dev-only: terminal traffic dashboard for usegati.com (not published)
-stats-fixtures/       Dev-only: synthetic Caddy log + series for stats.ts tests (not published)
-AGENTS.md             This file (not published)
-production-report.md  Production + SEO readiness report for stakeholders (not published)
-seo-keyword-guide.md  Keyword map, traps, 90-day plan, AI-search rules (not published)
-SEO-REGISTRATION.md  Search-engine registration checklist + verification tokens (not published)
-LAUNCH-RUNBOOK.md     Reusable launch process: accounts, DNS/mail, production, SEO (not published)
-README.md             Human-facing summary (not published)
-```
+`dist/` is build output and is never committed. `.astro/` is type-generation
+output and is never committed either.
 
 ## AI-agent surfaces — read before editing
 
-- **Every page has a hand-written Markdown manifest** (`llms.txt` at the root
-  and one per section). They are read by real crawlers — Meta-ExternalAgent,
-  ElevenLabs, OAI-SearchBot and assorted agents hit them daily — so keep the
-  facts in them truthful and in sync with the HTML. Adding a page or section
-  means adding its manifest and its line in the root `llms.txt` index.
+- **`public/llms.txt` is a published file.** It indexes every page and section
+  for crawlers. Adding a page or docs section means adding a line to the root
+  manifest and, for a new section, a per-section manifest
+  (`public/docs/<section>/llms.txt`). Keep the facts truthful and in sync with
+  the HTML — real crawlers (Meta-ExternalAgent, ElevenLabs, OAI-SearchBot and
+  others) fetch these daily.
 - **Link text in a manifest must be a page name, never the URL.** A line like
   `- [https://usegati.com/pricing/llms.txt](https://usegati.com/pricing/llms.txt)`
-  makes naive extractors request the bracket contents literally
-  (`/pricing/llms.txt](https://usegati.com/pricing/llms.txt`). Use
+  makes naive extractors request the bracket contents literally. Use
   `- [Pricing](https://usegati.com/pricing/llms.txt)`.
-- **`robots.txt` and `sitemap.xml` are published files, not dev files.** Both
-  must stay out of the `deploy.sh` exclude list. `robots.txt` is the
-  conventional place agents look first, so it is what points them at
-  `llms.txt`; add new public pages to `sitemap.xml` by hand.
+- **`robots.txt` and `sitemap.xml` are published, not dev files.** `robots.txt`
+  is the conventional first stop for agents, which is how they find
+  `llms.txt`. `sitemap.xml` is generated by `src/pages/sitemap.xml.ts`; never
+  hand-edit `dist/`. Do not add a `public/sitemap.xml` — it would shadow the
+  generated route.
 - **Document URLs must 404, never fall back to the homepage.** Caddy's
-  `try_files` only falls back to `/index.html` for extensionless paths (see
-  the `@hasExt` handle in `~/gati-deploy/Caddyfile` on gati-01). Before that
-  rule existed, `/robots.txt` and `/sitemap.xml` returned the homepage HTML
-  with HTTP 200 — a soft 404, which is why OAI-SearchBot never found the
-  manifests. Do not reintroduce a blanket fallback.
+  `try_files` only falls back to `/index.html` for extensionless paths (the
+  `@hasExt` handle in `~/gati-deploy/Caddyfile`). Before that rule existed,
+  `/robots.txt` returned the homepage HTML with HTTP 200 — a soft 404. Do not
+  reintroduce a blanket fallback.
 - **Edit the remote `Caddyfile` in place — never with `sed -i`, `mv`, or an
   editor that writes a temp file and renames.** `~/gati-deploy/Caddyfile` is
   bind-mounted as a *single file* into the `gati-caddy-1` container, so the
-  container holds the original inode; replacing the inode leaves Caddy serving
-  the old config while the host file looks correct (symptoms: a persistent
-  `Caddyfile input is not formatted` warning, or edits with no effect). Copy to
-  a temp file, edit that, then `cp` it back (truncates the same inode) and
+  container holds the original inode. Copy to a temp file, edit that, then
+  `cp` it back (truncates the same inode) and
   `docker exec gati-caddy-1 caddy reload --config /etc/caddy/Caddyfile`. After
-  any inode change, `docker restart gati-caddy-1` so the mount re-binds, and
-  compare `sha256sum` on both sides to confirm.
-- **`index.html` advertises the manifest twice:** the AI-agent HTML comment on
-  line 2 and `<link rel="alternate" type="text/plain" href="/llms.txt">` in
-  `<head>`. Keep both when editing the head.
+  any inode change, `docker restart gati-caddy-1` and compare `sha256sum` on
+  both sides.
+- **`Base.astro` advertises the manifest twice:** the AI-agent HTML comment on
+  the first line of the document and `<link rel="alternate" type="text/plain"
+  href="/llms.txt">` in `<head>`. Keep both.
 
-## Page conventions — read before editing
+## Page conventions
 
 - **Paths are absolute and root-relative** (`/styles.css`, `/script.js`,
-  `/products/chat/`, …) and every section is a folder with an `index.html`
-  served at a trailing-slash URL. The site must be served from the repo root;
-  opening files via `file://` breaks asset and nav links.
-- **No templating or includes.** The masthead (desktop nav dropdown + mobile
-  drawer), footer, and head block are hand-duplicated in all 11 HTML pages.
-  A nav/footer/head change means editing every page consistently.
-- **Theme bootstrap stays first in `<head>`:** a tiny inline script adds
-  class `js` and applies the saved `gati-theme` from `localStorage` before the
+  `/products/chat/`, …). Every page is a folder served at a trailing-slash URL
+  (`trailingSlash: "always"` + `build.format: "directory"`). The site must be
+  served from `dist/`; opening files via `file://` breaks asset and nav links.
+- **Use `Base.astro` for every page.** It owns `<head>`, the theme bootstrap,
+  the masthead, the footer and the shared scripts. Pass `title` and
+  `description` at minimum; `canonical`, `ogImage`, `ogAlt` and `ld` (raw
+  JSON-LD strings) when the page warrants them. Page-local `<style>` goes in
+  the `head` slot and needs `is:global` if it targets markup outside the page's
+  own scoped elements.
+- **Theme bootstrap stays first in `<head>`.** A tiny inline script adds class
+  `js` and applies the saved `gati-theme` from `localStorage` before the
   stylesheet loads, so there is no flash of the wrong theme. `data-theme` on
-  `<html>` + the toggle button (`[data-theme-toggle]`) in `script.js` drive
-  light/dark; the light/dark brand marks swap with it.
+  `<html>` plus `[data-theme-toggle]` in `script.js` drive light/dark; the
+  light/dark brand marks swap with it.
 - **`script.js` hooks (progressive enhancement, works without JS where
   sensible):** `[data-dropdown]`, `[data-burger]`/`[data-drawer]`, scroll
   progress + sticky masthead, `[data-reveal]` (IntersectionObserver, respects
-  `prefers-reduced-motion`), `[data-tabs]` tab switchers with optional
-  autoplay (`data-autoplay`), and `[data-countdown]` (`mini`/`full`) counting
-  down to Jan 1, 2027 UTC (`Date.UTC(2027, 0, 1)` in `script.js`).
-- **Keep it dependency-free:** no external requests, fonts, trackers, or
-  frameworks in shipped pages (the footer's NewlyStartup badge is the one
-  existing exception). Match the warm neutral monochrome tokens in
-  `styles.css` rather than introducing new colors/fonts.
+  `prefers-reduced-motion`), `[data-tabs]` tab switchers with optional autoplay
+  (`data-autoplay`), and `[data-countdown]` (`mini`/`full`) counting down to
+  Jan 1, 2027 UTC.
+- **Keep the shipped pages dependency-free:** no external requests, fonts,
+  trackers, or frameworks (the footer's NewlyStartup badge is the one existing
+  exception). Match the warm neutral monochrome tokens in `public/styles.css`
+  rather than introducing new colors or fonts.
+- **Navigation, footer and head are components now.** A nav change means
+  editing `src/components/Masthead.astro` once — not eleven files.
+
+## Documentation
+
+- **One Markdown file is one page.** The path is the route: `mcp/tools.md` →
+  `/docs/mcp/tools/`, and `index.md` → the folder's own page (`mcp/index.md` →
+  `/docs/mcp/`). `src/pages/docs/[...slug].astro` builds every route; there is
+  no per-page Astro file.
+- **Frontmatter is required and strict** (`src/content.config.ts`):
+
+  ```yaml
+  ---
+  title: "MCP tools"
+  description: "One sentence, under 155 characters — used for meta description."
+  section: "MCP"        # must match a section id in src/docs/nav.ts
+  order: 40             # sorts inside the section
+  status: stable        # stable | in-development | planned
+  updated: 2026-12-13   # optional
+  ---
+  ```
+
+- **A new section** means: add it to `DOCS_SECTIONS` in `src/docs/nav.ts` (in
+  reading order), use that exact string in the pages' `section`, and add a
+  manifest at `public/docs/<section>/llms.txt`.
+- **Write facts, not marketing.** Every claim in the docs should be traceable to
+  the gati-app source (`src/features/**`, `documentation/**`, `.env.example`)
+  or to a marketing page. Modules that are not in the public app yet
+  (Calendar, Email, CRM) say so at the top with `status: planned` plus a
+  blockquote — never imply they ship.
+- **Plain Markdown only.** No MDX components, no raw HTML. Callouts are
+  blockquotes with a bold lead-in: `> **Note.** …`. GFM tables and task lists
+  are on; headings get `id`s via `rehype-slug` plus an appended
+  `.heading-anchor` link, so the in-page TOC works automatically.
+- **Code highlighting** uses dual Shiki themes (`github-light`/`github-dark`);
+  `docs.css` switches them on `[data-theme]`. Do not add a client highlighter.
 
 ## Run locally
 
 ```sh
-./run.sh              # http://127.0.0.1:3000, browser opens, live reload
+./run.sh              # http://127.0.0.1:4321, Astro dev server + HMR
 PORT=4000 ./run.sh    # different port
+bun run build         # static build into dist/
+bun run preview       # serve the built output
 ```
 
-`run.sh` is one `bunx live-server` command (see its header comment for why —
-Bun has no folder-serving command, and `bun --hot` HMR only covers bundled
-HTML imports, which fail on this site's absolute asset paths). live-server
-injects a reload client: CSS changes hot-inject, HTML/JS changes reload the
-page. The first run downloads live-server into Bun's cache (needs network
-once); it adds nothing to this repo. Stop with Ctrl-C.
-
-Fallback if `bunx live-server` is unavailable: any static server rooted at
-this directory works, minus reload — e.g. `bunx serve .` (no live reload).
+`run.sh` installs dependencies on first run and then hands off to
+`astro dev`. Markdown changes reload without a rebuild; `styles.css` edits are
+served straight from `public/`.
 
 ## Deploy
 
 ```sh
-./deploy.sh --dry-run            # preview rsync and git backup
-./deploy.sh                      # rsync to gati-01, verify HTTP 200, commit & push main
+./deploy.sh --dry-run            # preview build, rsync and git backup
+./deploy.sh                      # build, rsync dist/ to gati-01, verify, commit & push
 ./deploy.sh -m "Update copy"     # custom backup commit message
+./deploy.sh --no-build           # reuse the existing dist/
 ./deploy.sh --no-push            # deploy without committing/pushing
 ```
 
-`deploy.sh` rsyncs this directory to `gati-01:~/gati-deploy/website` (live
-immediately via the Caddy bind mount), verifies `https://usegati.com` returns
-200, then commits any changes and pushes to `origin/main` as a backup.
-Overrides: `GATI_DEPLOY_HOST`, `REMOTE_DIR`, `SITE_URL`, `GIT_REMOTE`,
-`GIT_BRANCH` (see `deploy.sh --help`).
+`deploy.sh` runs `bun install --frozen-lockfile && bun run build`, rsyncs
+`dist/` to `gati-01:~/gati-deploy/website` (live immediately via the Caddy bind
+mount), verifies `https://usegati.com` and `https://usegati.com/docs/` both
+return 200, submits changed URLs to IndexNow, then commits and pushes
+`origin/main` as a backup. Overrides: `GATI_DEPLOY_HOST`, `REMOTE_DIR`,
+`SITE_URL`, `GIT_REMOTE`, `GIT_BRANCH` (see `deploy.sh --help`).
 
-Internal files are **excluded from rsync and must never be published**:
-`.git*`, `README.md`, `AGENTS.md`, `deploy.sh`, `run.sh`, `stats.ts`,
-`stats-fixtures/`, `*.log`, `*.bak`, `*.tmp`. If you add a new internal/dev
-file, add it to the exclude list in `deploy.sh` too.
+Only `dist/` is published. Source, Markdown, `scripts/`, `node_modules/`,
+`AGENTS.md`, `deploy.sh`, `run.sh`, `stats.ts` and the internal reports never
+reach the host — the rsync source is the build output, so there is no exclude
+list to keep in sync.
 
-## Internal tool: stats
+## Internal tools
 
 ```sh
 bun stats.ts           # traffic dashboard for usegati.com (SSH to gati-01)
@@ -169,11 +206,21 @@ bun stats.ts --help    # options: --days, --from/--to, --json, --host, …
 bun stats.ts --log stats-fixtures/caddy-access.sample.jsonl \
              --stats stats-fixtures/gati-stats.sample.json   # offline, no SSH
 bun stats-fixtures/check.ts   # offline assertions on the AI vs. human split
+python3 scripts/check-links.py    # every internal link resolves in dist/
 ```
 
-Queries the server's analytics store and Caddy access log over a single SSH
-call and separates real browsers from bots/scanners, and from AI/LLM agents
-(known AI user agents + `llms.txt` manifest fetches + visitors arriving from
-AI answers). Zero dependencies. `--log` / `--stats` point at local files
-instead of SSH, which is how the classifier is tested against
-`stats-fixtures/`.
+`stats.ts` queries the server's analytics store and Caddy access log over a
+single SSH call and separates real browsers from bots/scanners, and from
+AI/LLM agents (known AI user agents + `llms.txt` manifest fetches + visitors
+arriving from AI answers). Zero dependencies.
+
+`scripts/check-links.py` walks the built site and fails if any root-relative
+`href`/`src` does not resolve to a file in `dist/`. Run it after adding pages or
+docs; it is what catches a cross-link to a page that was renamed.
+
+## Spelling
+
+The company/project name is spelled **staffinity** elsewhere in the org, but
+this site is **Gati** by **Ghost & Steel**. Never write "staffiness" or any
+misspelling of Gati, and copy the exact strings `Gati`, `Ghost & Steel`,
+`usegati.com`.
