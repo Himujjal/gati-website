@@ -98,6 +98,19 @@ const statusLabel = STATUS_LABEL[status];
             </section>
           ))}
         </div>
+
+        {/* Release notes live outside the filterable index: they are a
+            different kind of page (dated entries, not manual chapters), so
+            they sit at the foot of the sidebar where the filter cannot
+            hide them. */}
+        <section class="docs__group">
+          <h2 class="docs__group-title">Release notes</h2>
+          <ul class="docs__list">
+            <li>
+              <a class="docs__link" href="/changelog/">Changelog <span aria-hidden="true">→</span></a>
+            </li>
+          </ul>
+        </section>
       </nav>
 
       <main class="docs__main" id="main">

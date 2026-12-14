@@ -526,14 +526,15 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
 @media (max-width: 399px) {
   .brand__sub { display: none; }
 }
-/* Tight desktop band: the full nav appears at 860px, so the lockup and nav
-   links shrink slightly (subtitle stays visible, just smaller) instead of
-   the row crowding or a nav label wrapping to two lines. */
-@media (min-width: 860px) and (max-width: 1023px) {
+/* Tight desktop band: the full nav appears at 1100px, so the lockup and the
+   nav links shrink slightly (subtitle stays visible, just smaller) instead of
+   the row crowding or a nav label wrapping. The row carries two menus, three
+   links and three actions, which needs ~1010px at full size — hence the band
+   exists at all, and why the bar stays a drawer below 1100px. */
+@media (min-width: 1100px) and (max-width: 1199px) {
   .brand { gap: 0.45rem; }
   .brand__sub { font-size: 0.625rem; letter-spacing: 0.1em; padding-left: 0.5rem; }
   .masthead__inner { gap: 0.75rem; }
-  .nav__link, .nav__trigger { padding-inline: 0.55rem; }
 }
 
 .nav {
@@ -542,7 +543,7 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   gap: 0.25rem;
   font-size: 0.88rem;
 }
-@media (min-width: 860px) {
+@media (min-width: 1100px) {
   .nav { display: flex; }
 }
 
@@ -570,13 +571,22 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-/* Active page: weight + underline (not a colour wash) */
-.nav__link[aria-current="page"] {
+/* Active page: weight + underline (not a colour wash). A dropdown trigger
+   carries aria-current="true" when the page lives inside its menu. */
+.nav__link[aria-current="page"],
+.nav__trigger[aria-current] {
   color: var(--nav-fg);
   background: transparent;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* The band's tighter nav type. Declared after the base rules so it actually
+   wins: a media query adds no specificity, only source order. */
+@media (min-width: 1100px) and (max-width: 1199px) {
+  .nav { font-size: 0.84rem; }
+  .nav__link, .nav__trigger { padding-inline: 0.45rem; }
 }
 
 .nav__chev {
@@ -590,15 +600,19 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
 
 .nav-drop { position: relative; }
 
+/* The panel hangs from the trigger's left edge rather than centring on it.
+   With two menus in the row, centring would push the Product panel past the
+   left gutter of a 1100px window; left-anchored also reads as deliberate —
+   the panel starts under its own label. */
 .nav-drop__menu {
   position: absolute;
   /* Visual separation only — the invisible ::before bridge below spans
      this gap (plus 2px of tolerance) so the pointer never crosses dead
      space when moving from the trigger down into the panel. */
   top: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%) translateY(6px);
-  width: min(560px, 90vw);
+  left: 0;
+  transform: translateY(6px);
+  width: min(560px, calc(100vw - 2rem));
   padding: 0.75rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--rule);
@@ -608,6 +622,14 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.18s var(--ease), transform 0.18s var(--ease), visibility 0.18s;
+}
+.nav-drop__menu--product { width: min(620px, calc(100vw - 2rem)); }
+.nav-drop__menu--resources { width: min(520px, calc(100vw - 2rem)); }
+/* Tight desktop band: shrink both panels so neither walks off the right
+   edge while the nav is still sharing the row with the brand and actions. */
+@media (min-width: 1100px) and (max-width: 1199px) {
+  .nav-drop__menu--product { width: min(560px, calc(100vw - 2rem)); }
+  .nav-drop__menu--resources { width: min(470px, calc(100vw - 2rem)); }
 }
 /* Invisible hover bridge: covers the 10px visual gap above the panel
    (top:-12px / height:12px = 10px gap + 2px tolerance) across the full
@@ -628,7 +650,7 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
 }
 .nav-drop.is-open .nav-drop__menu::before,
 :root:not(.dropdown-ready) .nav-drop:focus-within .nav-drop__menu::before {
@@ -643,11 +665,34 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
   }
   :root:not(.dropdown-ready) .nav-drop:hover .nav-drop__menu::before {
     pointer-events: auto;
   }
+}
+
+/* --- Panel body: labelled blocks ----------------------------------------
+   Both menus share one anatomy: small uppercase label, then rows. The
+   Product menu stacks a "Modules" grid over a full-width "Suite" row; the
+   Resources menu runs two labelled link columns. Hairlines separate the
+   blocks so the panel reads as a small page rather than a list of links. */
+.nav-drop__block + .nav-drop__block {
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--rule);
+}
+
+.nav-drop__label {
+  margin: 0 0 0.4rem;
+  padding-inline: 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
 
 .nav-drop__grid {
@@ -666,6 +711,7 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   transition: background-color 0.15s var(--ease);
 }
 .nav-drop__item:hover { background: var(--surface-2); }
+.nav-drop__text { display: block; min-width: 0; }
 .nav-drop__title {
   display: block;
   font-size: 0.87rem;
@@ -676,9 +722,41 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
 .nav-drop__desc {
   display: block;
   font-size: 0.75rem;
+  line-height: 1.35;
   color: var(--ink-2);
   margin-top: 0.12rem;
+  text-wrap: pretty;
 }
+.nav-drop__arrow {
+  color: var(--ink-3);
+  font-size: 0.9em;
+}
+
+/* Resources: two labelled columns of plain links. */
+.nav-drop__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1.25rem;
+}
+.nav-drop__list {
+  display: grid;
+  gap: 0.05rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-drop__link {
+  display: block;
+  padding: 0.34rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.855rem;
+  line-height: 1.4;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 0.15s var(--ease);
+}
+.nav-drop__link:hover,
+.nav-drop__link:focus-visible { background: var(--surface-2); }
 .nav-drop__foot {
   margin-top: 0.55rem;
   padding-top: 0.55rem;
@@ -784,7 +862,7 @@ body:has(.hero--centered) .masthead.is-scrolled:not(.is-past-hero),
   transition: color 0.18s var(--ease), opacity 0.18s var(--ease);
 }
 .burger:hover { opacity: 0.72; }
-@media (min-width: 860px) {
+@media (min-width: 1100px) {
   .burger { display: none; }
 }
 
@@ -3751,6 +3829,656 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
   font-weight: 600;
   letter-spacing: -0.015em;
   margin-top: 0.25rem;
+}
+
+/* ---------- Prose pages (Markdown-backed marketing pages) ----------
+   The shared shell for src/content/pages/*.md and the changelog entries:
+   page header, reading column, on-page contents, prose and the release-note
+   ledger. Everything is scoped to .page or .log, so no rule here reaches the
+   docs shell (.docs/.prose in docs.css) or a hand-built page, and nothing
+   introduces a colour, font, radius or shadow that styles.css does not
+   already define. */
+
+.page {
+  /* Masthead row (62px) + its 1px border: the sticky offset, same figure
+     the docs shell uses. */
+  --page-top: 63px;
+}
+
+.page__head {
+  position: relative;
+  padding-block: clamp(2.25rem, 5vw, 3.9rem) clamp(1.9rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--rule);
+  /* Tonal warm wash from the existing tokens — no hue of its own. */
+  background: linear-gradient(180deg, var(--surface-2) 0%, var(--bg) 82%);
+  overflow: hidden;
+}
+/* The header copy keeps a readable measure even when the body is wide. */
+.page__head-inner > * { max-width: 46rem; }
+
+.page__head .page__back,
+.page__eyebrow,
+.page__title,
+.page__lede,
+.page__links,
+.log__tags--entry {
+  animation: rise 0.44s var(--ease) both;
+}
+.page__eyebrow { animation-delay: 0.04s; margin-bottom: 0.85rem; }
+.page__title { animation-delay: 0.1s; }
+.page__lede { animation-delay: 0.16s; }
+.page__links,
+.log__tags--entry { animation-delay: 0.22s; }
+
+.page__back {
+  /* Block-level + shrink-to-fit: it owns its own line above the eyebrow. */
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.42rem;
+  margin-bottom: 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  text-decoration: none;
+  transition: color 0.14s var(--ease);
+}
+.page__back:hover { color: var(--ink); }
+
+.page__title {
+  text-wrap: balance;
+}
+
+.page__lede {
+  margin-top: 1.05rem;
+  font-size: clamp(1.02rem, 1.5vw, 1.16rem);
+  line-height: 1.62;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* Quiet inline row under the lede: feed, roadmap, docs. */
+.page__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.15rem;
+  margin-top: 1.2rem;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+.page__links a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+  transition: color 0.14s var(--ease), text-decoration-color 0.14s var(--ease);
+}
+.page__links a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+/* --- Reading column ------------------------------------------------------ */
+
+.page__body {
+  display: grid;
+  /* One column, fluid: the reading measure is capped on the article itself,
+     so a phone never inherits a 72ch column it cannot fit. */
+  grid-template-columns: minmax(0, 1fr);
+  /* Start, not centre: the article's left edge has to sit on the same line
+     as the page header above it. The on-page column then lands in the right
+     third of the container, where the eye expects a margin note. */
+  justify-content: start;
+  gap: clamp(2rem, 4vw, 3.25rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+}
+@media (min-width: 1120px) {
+  .page__body--toc { grid-template-columns: minmax(0, 72ch) 200px; }
+}
+.page__body--wide { grid-template-columns: minmax(0, 1fr); }
+
+.page__article {
+  min-width: 0;
+  max-width: 72ch;
+}
+.page__body--wide .page__article { max-width: none; }
+
+.page__foot {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--rule);
+}
+/* A slot that rendered nothing (no date, no pager) must not leave its rule
+   behind as a stray hairline. */
+.page__foot:not(:has(*)) { display: none; }
+
+.page__updated {
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+/* Prev / next release note. Deliberately the same shape as the docs pager. */
+.page__pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.page__pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+}
+.page__pager-link:hover {
+  border-color: var(--rule);
+  background: var(--surface);
+}
+.page__pager-link--next {
+  align-items: flex-end;
+  text-align: right;
+}
+.page__pager-dir {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.page__pager-link--prev .page__pager-dir::before { content: "← "; }
+.page__pager-link--next .page__pager-dir::after { content: " →"; }
+.page__pager-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  text-wrap: pretty;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.16s var(--ease);
+}
+.page__pager-link:hover .page__pager-title { text-decoration-color: var(--ink); }
+.page__pager-date {
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+
+/* --- On this page -------------------------------------------------------- */
+
+.page__toc {
+  position: sticky;
+  top: calc(var(--page-top) + 1.75rem);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - var(--page-top) - 4.5rem);
+  min-width: 0;
+}
+@media (max-width: 1119px) {
+  .page__toc { display: none; }
+}
+
+.page__toc-title {
+  flex: none;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.page__toc-list {
+  display: grid;
+  gap: 0.25rem;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--rule);
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+  overscroll-behavior: contain;
+}
+.page__toc-list a {
+  display: block;
+  padding: 0.2rem 0 0.2rem 0.7rem;
+  margin-left: -1px;
+  border-left: 1px solid transparent;
+  font-size: 0.815rem;
+  line-height: 1.42;
+  color: var(--ink-2);
+  text-decoration: none;
+  text-wrap: pretty;
+  transition: color 0.14s var(--ease), border-color 0.14s var(--ease);
+}
+.page__toc-list a:hover { color: var(--ink); }
+.page__toc-item--h3 a {
+  padding-left: 1.45rem;
+  font-size: 0.79rem;
+  color: var(--ink-3);
+}
+
+/* --- Prose ---------------------------------------------------------------
+   The docs reading styles, restated for the marketing sheet so these pages
+   need no second stylesheet. Scoped under .page: /docs/ keeps loading
+   docs.css, which owns the same look for the manual. */
+
+.page .prose {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.page .prose > * + * { margin-top: 1.05rem; }
+/* The first block sits flush with the top of the reading column so it lines
+   up with the "On this page" label in the margin. */
+.page .prose > :first-child { margin-top: 0; }
+.page .prose > h2 + *,
+.page .prose > h3 + *,
+.page .prose > h4 + * { margin-top: 0.9rem; }
+
+.page .prose p { text-wrap: pretty; }
+
+/* The page title lives in the layout header; a leading H1 in the Markdown is
+   the same title and is dropped rather than shown twice. */
+.page .prose > h1:first-child { display: none; }
+
+.page .prose h2,
+.page .prose h3,
+.page .prose h4 {
+  position: relative;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--page-top) + 1.75rem);
+}
+.page .prose h2 {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: 1.42rem;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  line-height: 1.22;
+}
+.page .prose h3 {
+  margin-top: 2.1rem;
+  font-size: 1.06rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+}
+.page .prose h4 {
+  margin-top: 1.7rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+/* Anchor link appended by rehype-autolink-headings. Quiet until wanted. */
+.page .prose .heading-anchor {
+  margin-left: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  font-weight: 400;
+  color: var(--ink-3);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s var(--ease), color 0.15s var(--ease);
+}
+.page .prose .heading-anchor::before { content: "#"; }
+.page .prose h2:hover .heading-anchor,
+.page .prose h3:hover .heading-anchor,
+.page .prose h4:hover .heading-anchor,
+.page .prose .heading-anchor:focus-visible { opacity: 1; }
+.page .prose .heading-anchor:hover { color: var(--ink); }
+
+.page .prose a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.14s var(--ease);
+}
+.page .prose a:hover,
+.page .prose a:focus-visible { text-decoration-color: var(--ink); }
+
+.page .prose strong { font-weight: 600; color: var(--ink); }
+.page .prose small { font-size: 0.86em; color: var(--ink-2); }
+
+.page .prose code {
+  font-family: var(--font-mono);
+  font-size: 0.855em;
+  padding: 0.13em 0.34em;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.page .prose hr {
+  margin: 2.75rem 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.page .prose img {
+  max-width: 100%;
+  height: auto;
+  margin: 1.6rem 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+}
+
+.page .prose kbd {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--rule-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.page .prose ul,
+.page .prose ol { padding-left: 1.3rem; }
+.page .prose ul { list-style: disc; }
+.page .prose ol { list-style: decimal; }
+.page .prose ul ul { list-style: circle; }
+.page .prose ul ul ul { list-style: square; }
+.page .prose li::marker { color: var(--ink-3); }
+.page .prose li + li { margin-top: 0.4rem; }
+.page .prose li > ul,
+.page .prose li > ol { margin-top: 0.4rem; }
+.page .prose li > p + p { margin-top: 0.6rem; }
+
+/* GFM task lists */
+.page .prose li.task-list-item {
+  list-style: none;
+  margin-left: -1.3rem;
+}
+.page .prose li.task-list-item input[type="checkbox"] {
+  margin-right: 0.5rem;
+  accent-color: var(--ink);
+}
+
+/* Callouts: a blockquote with a bold lead-in ("**Note.** …"). */
+.page .prose blockquote {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.05rem;
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--ink-3);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.62;
+}
+.page .prose blockquote > * + * { margin-top: 0.7rem; }
+.page .prose blockquote strong:first-child { letter-spacing: 0.01em; }
+.page .prose blockquote code { background: var(--surface-2); }
+
+/* Tables: their own scroll box, so a wide reference table stays inside the
+   article instead of widening the page. */
+.page .prose table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 1.35rem;
+  margin-bottom: 1.35rem;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+.page .prose th,
+.page .prose td {
+  padding: 0.62rem 0.85rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+.page .prose thead th {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-2);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.page .prose tbody tr:last-child td { border-bottom: 0; }
+.page .prose tbody tr:hover td {
+  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+}
+.page .prose td code,
+.page .prose th code {
+  font-size: 0.86em;
+  padding: 0.08em 0.3em;
+  white-space: nowrap;
+  background: var(--surface-2);
+}
+.page .prose thead th code { background: transparent; padding: 0; }
+.page .prose table > * { min-width: 100%; }
+
+/* Code blocks */
+.page .prose pre {
+  margin-top: 1.35rem;
+  margin-bottom: 1.35rem;
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  line-height: 1.62;
+  tab-size: 2;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+.page .prose pre code {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  white-space: pre;
+}
+.page .prose pre code span { background: none; }
+
+/* Shiki prints a light-theme background inline; the surface always comes
+   from our tokens, and dark swaps each token to its --shiki-dark value. */
+.page .prose .astro-code {
+  background-color: var(--surface) !important;
+}
+:root[data-theme="dark"] .page .prose .astro-code span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .page .prose .astro-code span {
+    color: var(--shiki-dark) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+}
+
+/* Footnotes */
+.page .prose .footnotes {
+  margin-top: 2.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.page .prose .footnotes ol { padding-left: 1.2rem; }
+.page .prose .footnotes li + li { margin-top: 0.5rem; }
+
+/* --- Release-note ledger ------------------------------------------------ */
+
+.log {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.log__row + .log__row { border-top: 1px solid var(--rule); }
+
+.log__link {
+  display: grid;
+  grid-template-columns: 4.4rem minmax(0, 1fr);
+  gap: 0.4rem 1.25rem;
+  margin-inline: -0.75rem;
+  padding: 1.3rem 0.75rem;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  transition: background-color 0.16s var(--ease);
+}
+.log__link:hover { background: var(--surface); }
+
+.log__date {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+.log__day {
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.log__year {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.log__main { min-width: 0; }
+.log__title {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.35;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.16s var(--ease);
+}
+.log__link:hover .log__title { text-decoration-color: var(--ink); }
+.log__summary {
+  display: block;
+  margin-top: 0.32rem;
+  max-width: 56ch;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.log__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.log__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+@media (min-width: 900px) {
+  .log__link {
+    grid-template-columns: 4.4rem minmax(0, 1fr) minmax(0, 14rem);
+    align-items: start;
+  }
+  .log__tags { justify-content: flex-end; margin-top: 0; }
+}
+
+/* Tags under the lede on an entry page: left-aligned with the header copy,
+   never pushed to the margin the way the index rows are. */
+.log__tags.log__tags--entry {
+  justify-content: flex-start;
+  margin-top: 1.1rem;
+}
+.log__tags--entry .log__tag { background: var(--bg); }
+
+/* Nothing published yet: a plain card that says so. */
+.log__empty {
+  margin-block: clamp(2.5rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.5rem, 4vw, 2.4rem);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.log__empty-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+.log__empty-text {
+  margin-top: 0.6rem;
+  max-width: 56ch;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink-2);
+}
+.log__empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.35rem;
 }
 
 /* ---------- Footer ---------- */

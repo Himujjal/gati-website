@@ -26,12 +26,25 @@
 - [Gati documentation](https://usegati.com/docs/): The product manual — getting started, a guide per module, the MCP server reference, and self-hosting. Section manifest: https://usegati.com/docs/llms.txt · full corpus as one file: https://usegati.com/docs/llms-full.txt · every page as Markdown at `/docs/<path>.md`.
 - [MCP server](https://usegati.com/docs/mcp/): The MCP endpoint at https://api.usegati.com/mcp, OAuth 2.1 or API-key auth, nine scopes, 27 tools, and the per-workspace write policy. Section manifest: https://usegati.com/docs/mcp/llms.txt
 
+## Changelog
+
+- [Changelog](https://usegati.com/changelog/): Release notes for Gati in reverse chronological order, one entry per shipped change, each tagged with the modules it touches. Machine-readable feed: https://usegati.com/changelog/feed.xml · section manifest: https://usegati.com/changelog/llms.txt
+
 ## Company
 
 - [Gati — One work suite instead of six](https://usegati.com/): Home page — suite overview, a live app preview (Chat, Tasks, Files, Ask Gati AI), why one shared database, use cases, pricing summary, open-source section, FAQ, and countdown to the January 1, 2027 release.
 - [About Gati — A Ghost & Steel product](https://usegati.com/about/): About Ghost & Steel's philosophy (local-first speed, openness, user sovereignty with open source and BYOK), architecture (Expo across Web, iOS, and Android; Flux sync engine; Elysia server over portable SQLite/PostgreSQL), the builders, and FAQ.
 - [Pricing — Gati workspaces](https://usegati.com/pricing/): Per-workspace pricing — Duo (free), Team, Unlimited, and Lifetime — with monthly and annual billing, a savings calculator, and a feature comparison against buying separate tools.
 - [Privacy & cookies — usegati.com](https://usegati.com/privacy/): What this website does with your information — one first-party gati_attr cookie lasting 30 days that records the campaign or referral that brought you here, a light/dark theme preference in local storage, no advertising trackers, and a pointer to the fuller app policy and terms.
+
+## Learn & compare
+
+- [Alternatives](https://usegati.com/alternatives/): What Gati replaces — the separate tools teams usually buy for chat, tasks, files, calendar, email, and CRM — and how to compare a per-user-per-tool stack against one workspace priced per workspace, including where the separate tools still win.
+- [Offline-first](https://usegati.com/offline-first/): How the offline-first bar works across the suite — every screen renders from a local SQLite mirror via the Flux sync engine, edits write to the mirror immediately and replay through an outbox, and each item shows its sync state.
+- [Self-hosting](https://usegati.com/self-hosted/): Run the Gati API and web app on your own host with Docker or bare Bun, keep the database, media, and backups in hand, and choose embedded SQLite for a single machine or PostgreSQL for a distributed setup.
+- [Security](https://usegati.com/security/): How access and data are protected — workspace roles plus Files restricted access, permissions enforced on the server for every request, secrets encrypted at rest with AES-256-GCM, scoped and revocable MCP credentials, and a per-call audit log.
+- [Roadmap](https://usegati.com/roadmap/): The module sequencing behind the January 1, 2027 release — Chat, Projects & Tasks, Files and Ask Gati AI first, then Email, then Calendar, then CRM on that foundation.
+- [Glossary](https://usegati.com/glossary/): The vocabulary the suite uses in one place — workspace, personal project, My Files (shared root folder), the workspace bin, Flux, the local mirror, the outbox, BYOK, and MCP scopes.
 
 ## Pricing plans
 
@@ -84,3 +97,10 @@ page name; the URL is the manifest, not the HTML page.
 - [Email](https://usegati.com/products/email/llms.txt): Email — IMAP/SMTP client and shared team inboxes.
 - [CRM (Customers)](https://usegati.com/products/crm/llms.txt): CRM (Customers) — pipelines tied to email and tasks.
 - [Ask Gati AI](https://usegati.com/products/agent/llms.txt): Ask Gati AI — cross-suite BYOK agent.
+- [Changelog](https://usegati.com/changelog/llms.txt): Changelog — release notes, newest first, with the RSS feed.
+- [Alternatives](https://usegati.com/alternatives/llms.txt): Alternatives — what Gati replaces and how to compare it.
+- [Offline-first](https://usegati.com/offline-first/llms.txt): Offline-first — local mirror, optimistic writes, outbox, sync state.
+- [Self-hosting](https://usegati.com/self-hosted/llms.txt): Self-hosting — run the API and web app on your own host.
+- [Security](https://usegati.com/security/llms.txt): Security — auth, encryption, permissions, MCP tokens, and audit.
+- [Roadmap](https://usegati.com/roadmap/llms.txt): Roadmap — module sequencing to the January 1, 2027 release.
+- [Glossary](https://usegati.com/glossary/llms.txt): Glossary — the suite's shared vocabulary.

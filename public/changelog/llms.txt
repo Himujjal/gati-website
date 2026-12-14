@@ -1,0 +1,28 @@
+# Gati changelog — release notes | Ghost & Steel
+
+> Release notes for Gati, newest first: one entry per shipped change, tagged with the modules it touches. Gati is an open-source, offline-first work suite by Ghost & Steel, releasing January 1, 2027.
+
+Canonical URL: https://usegati.com/changelog/
+
+## How to read this
+
+- The changelog HTML is at `https://usegati.com/changelog/`, with one page per entry at `https://usegati.com/changelog/<id>/`.
+- This manifest is the machine-readable summary of the section. The `.md` twin of a non-docs page does not exist yet, so read the HTML pages listed here rather than guessing a `.md` path.
+- Subscribe instead of scraping: the RSS 2.0 feed is https://usegati.com/changelog/feed.xml
+- The full site index is https://usegati.com/llms.txt
+
+## What is in here
+
+- Entries are ordered by date, newest first. Each entry has a title, a date, a one-paragraph summary, and a list of the modules it changes.
+- Entries before January 1, 2027 describe work merged to the public source of `ghost-n-steel/gati-app`. A module that is not in the public app yet (Calendar, Email, CRM) is marked as planned wherever it appears.
+- The feed carries the title, the canonical entry link, the date, the summary, and one category per module. It is built from entry metadata and does not require reading the HTML body.
+- The changelog is not a roadmap. Planned sequencing lives at https://usegati.com/roadmap/ , and the manual at https://usegati.com/docs/ explains how each shipped behaviour works.
+
+## Related
+
+- [Roadmap](https://usegati.com/roadmap/): Module sequencing behind the January 1, 2027 release.
+- [Gati documentation](https://usegati.com/docs/): The product manual, including the module guides.
+- [Gati home](https://usegati.com/): The suite overview and pricing.
+- [Source repository](https://git.aiapps.cool/ghost-n-steel/gati-app): Public source for the app and its server.
+
+Full site index: https://usegati.com/llms.txt

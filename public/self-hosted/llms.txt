@@ -1,0 +1,31 @@
+# Self-hosting Gati — run it on your own host | Ghost & Steel
+
+> Run the Gati API and web app on your own host: embedded SQLite for a single machine with zero Docker, or PostgreSQL for a distributed setup, with the database, media, and backups in your hands. Gati is an open-source, offline-first work suite by Ghost & Steel, releasing January 1, 2027.
+
+Canonical URL: https://usegati.com/self-hosted/
+
+## How to read this
+
+- The page HTML is at `https://usegati.com/self-hosted/`.
+- This manifest is the machine-readable summary of that page. The `.md` twin of a non-docs page does not exist yet, so read the HTML page listed here rather than guessing a `.md` path.
+- The step-by-step version is the docs section at https://usegati.com/docs/self-hosting/ , whose pages are also raw Markdown at `/docs/self-hosting/<path>.md`.
+- The full site index is https://usegati.com/llms.txt
+
+## What the page covers
+
+- What you are deploying: the Elysia API server and the web app bundle, from the public source at https://git.aiapps.cool/ghost-n-steel/gati-app .
+- Two storage choices behind one portable `@server/db` layer: embedded SQLite for a fast single-machine run with no Docker, and PostgreSQL for larger or distributed setups.
+- Two deployment shapes: Docker images, or running the API and web bundle with bare Bun.
+- What stays yours: the database, the media store, and the backups — plus the upgrade path between releases.
+- The configuration surface: the environment variables that matter, their defaults, which are required, and worked `.env` examples, documented at https://usegati.com/docs/self-hosting/configuration/ .
+- Why this is possible at all: the suite is open source, so self-hosting is a supported option rather than a hosted-only product. The hosted option remains https://app.usegati.com/ .
+
+## Related
+
+- [Self-hosting docs](https://usegati.com/docs/self-hosting/): Deployment and configuration, page by page.
+- [Deployment](https://usegati.com/docs/self-hosting/deployment/): Docker or bare Bun, and keeping the database and backups.
+- [Configuration](https://usegati.com/docs/self-hosting/configuration/): Every environment variable that matters.
+- [Security](https://usegati.com/security/): Auth, permissions, encryption, and MCP tokens.
+- [About Gati — A Ghost & Steel product](https://usegati.com/about/): Architecture and the portable server.
+
+Full site index: https://usegati.com/llms.txt

@@ -1,0 +1,87 @@
+---
+/**
+ * /changelog/ — the release-note index.
+ *
+ * Newest first, one row per entry: date, title, summary, and the areas the
+ * change touched. Rows are the link (the whole row is clickable), so the
+ * list reads as a ledger rather than a set of buttons. An empty state keeps
+ * the page honest while the collection is still being written.
+ */
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+const entries = (await getCollection("changelog")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime() || b.id.localeCompare(a.id),
+);
+
+/* Frontmatter dates are UTC midnight; format in UTC so the printed day
+   never slips backwards in the Americas. */
+const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+const dayMonth = (date: Date) =>
+  date.toLocaleDateString("en-GB", { day: "2-digit", month: "short", timeZone: "UTC" });
+const yearOf = (date: Date) => String(date.getUTCFullYear());
+---
+
+<Base
+  title="Changelog — Gati"
+  description="Every shipped change to Gati, the open-source offline-first work suite by Ghost & Steel — newest first, with an RSS feed."
+  canonical="https://usegati.com/changelog/"
+  active="changelog"
+>
+  <main id="main" class="page">
+    <header class="page__head">
+      <div class="wrap page__head-inner">
+        <p class="eyebrow page__eyebrow">Release notes</p>
+        <h1 class="display page__title">Changelog</h1>
+        <p class="page__lede">
+          Every change that ships, newest first. Entries before January 1, 2027 describe work merged to the public source.
+        </p>
+        <p class="page__links">
+          <a href="/changelog/feed.xml">RSS feed <span aria-hidden="true">↗</span></a>
+          <a href="/roadmap/">Roadmap</a>
+          <a href="/docs/">Docs</a>
+        </p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      {entries.length > 0 ? (
+        <ol class="log" aria-label="Release notes">
+          {entries.map((entry) => (
+            <li class="log__row">
+              <a class="log__link" href={`/changelog/${entry.id}/`}>
+                <time class="log__date" datetime={isoDate(entry.data.date)}>
+                  <span class="log__day">{dayMonth(entry.data.date)}</span>
+                  <span class="log__year">{yearOf(entry.data.date)}</span>
+                </time>
+                <span class="log__main">
+                  <span class="log__title">{entry.data.title}</span>
+                  <span class="log__summary">{entry.data.summary}</span>
+                </span>
+                {entry.data.areas.length > 0 && (
+                  <span class="log__tags">
+                    {entry.data.areas.map((area) => (
+                      <span class="log__tag">{area}</span>
+                    ))}
+                  </span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <div class="log__empty">
+          <p class="log__empty-title">No release notes yet.</p>
+          <p class="log__empty-text">
+            The first entries land with the open-source release on January 1, 2027.
+            Until then, the roadmap says what is being built and in what order.
+          </p>
+          <div class="log__empty-actions">
+            <a class="btn btn--line" href="/roadmap/">Roadmap <span aria-hidden="true">→</span></a>
+            <a class="btn btn--line" href="/changelog/feed.xml">RSS feed <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      )}
+    </div>
+  </main>
+</Base>

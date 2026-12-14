@@ -26,4 +26,41 @@ const docs = defineCollection({
   }),
 });
 
-export const collections = { docs };
+/**
+ * Marketing and editorial pages outside the `/docs/` manual.
+ *
+ * The file name is the id and therefore the route: `alternatives.md` becomes
+ * `/alternatives/`. Keep one page per file so the route stays predictable.
+ * `wide` opts a page out of the reading measure when it needs a full-width
+ * layout.
+ */
+const pages = defineCollection({
+  loader: glob({ base: "./src/content/pages", pattern: "**/*.md" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    eyebrow: z.string().optional(),
+    updated: z.coerce.date().optional(),
+    wide: z.boolean().default(false),
+  }),
+});
+
+/**
+ * Release notes.
+ *
+ * The file name is the id and therefore the route:
+ * `2026-12-14-foo.md` becomes `/changelog/2026-12-14-foo/`. Prefix entries with
+ * the release date (`YYYY-MM-DD-`) so lexical sort matches chronological sort;
+ * the feed sorts on the frontmatter `date` regardless.
+ */
+const changelog = defineCollection({
+  loader: glob({ base: "./src/content/changelog", pattern: "**/*.md" }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string(),
+    areas: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { docs, pages, changelog };

@@ -1,0 +1,40 @@
+# Glossary — the Gati vocabulary | Ghost & Steel
+
+> The words Gati uses in one place — workspace, personal project, My Files (shared root folder), the workspace bin, Flux, the local mirror, the outbox, BYOK, and MCP scopes — so a page, a manual entry, and the product mean the same thing.
+
+Canonical URL: https://usegati.com/glossary/
+
+## How to read this
+
+- The page HTML is at `https://usegati.com/glossary/`.
+- This manifest is the machine-readable summary of that page. The `.md` twin of a non-docs page does not exist yet, so read the HTML page listed here rather than guessing a `.md` path.
+- The full site index is https://usegati.com/llms.txt
+
+## Terms the page defines
+
+- Workspace — the top-level container for a team: its members, modules, billing, and settings.
+- Roles — workspace ranks of owner, admin, and member, separate from a module's own roles.
+- Restricted — a Files mode on a folder or file that narrows access to its owner plus people granted on it or on descendants below it.
+- Editor and viewer — Files roles: every active member is an editor by default, and viewer grants only apply inside a restricted subtree; there is no commenter role.
+- Personal project and My Files — a personal project is readable only by its owner, with no admin exception; My Files is an ordinary shared root folder, not private.
+- Workspace bin — deleted tasks and milestones with `purgeAfter` set to delete plus 30 days; restore and purge are separate, permanent delete is admin/owner only, and Files trash is separate.
+- Flux — the sync engine that keeps the local mirror and the server in step.
+- Local mirror — the on-device SQLite copy every screen reads from, so the interface does not wait on a request.
+- Outbox — the queue of local writes that replay to the server once connectivity returns.
+- Sync state — the per-item indicator of whether a record is local-only, syncing, or confirmed.
+- Offline-first — the suite-wide contract that a screen renders, and a routine edit lands, without a network.
+- BYOK — bring your own key: AI provider credentials supplied by the customer, stored encrypted, and revocable.
+- MCP — the Model Context Protocol endpoint at https://api.usegati.com/mcp that lets external agents act as a signed-in user.
+- Scopes — the nine permissions an MCP credential carries, with a six-scope read-only preset and a nine-scope full-access preset.
+- Write policy — the per-workspace setting (`enabled`, `read_only`, `disabled`) deciding whether agents may change data.
+- Module names — Chat, Projects & Tasks, Files (with Docs and Sheets), Calendar, Email, CRM, and Ask Gati AI.
+
+## Related
+
+- [Gati documentation](https://usegati.com/docs/): The manual that uses these terms in context.
+- [Workspaces & roles](https://usegati.com/docs/guide/workspaces-and-roles/): The permission model in detail.
+- [Scopes](https://usegati.com/docs/mcp/scopes/): The nine MCP scopes.
+- [Offline-first](https://usegati.com/offline-first/): The mirror, the outbox, and sync state.
+- [Gati home](https://usegati.com/): The suite overview.
+
+Full site index: https://usegati.com/llms.txt

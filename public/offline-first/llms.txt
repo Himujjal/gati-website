@@ -1,0 +1,31 @@
+# Offline-first — the local mirror and sync | Gati
+
+> How Gati stays usable without a network: every screen renders from a local SQLite mirror synced by the Flux sync engine, routine edits write to the mirror immediately, and each item shows its own sync state. Gati is an open-source, offline-first work suite by Ghost & Steel, releasing January 1, 2027.
+
+Canonical URL: https://usegati.com/offline-first/
+
+## How to read this
+
+- The page HTML is at `https://usegati.com/offline-first/`.
+- This manifest is the machine-readable summary of that page. The `.md` twin of a non-docs page does not exist yet, so read the HTML page listed here rather than guessing a `.md` path.
+- The implementation-level version of this page is the docs guide at https://usegati.com/docs/getting-started/offline-and-sync/ , which is also raw Markdown at `https://usegati.com/docs/getting-started/offline-and-sync.md`.
+- The full site index is https://usegati.com/llms.txt
+
+## What the page covers
+
+- The local mirror: every screen reads from a SQLite database held on the device, so navigation and search do not wait on a request.
+- Optimistic writes: a routine edit lands in the mirror straight away and the interface reflects it, rather than showing a spinner and blocking.
+- The outbox: writes that cannot reach the server yet queue locally and replay in order once connectivity returns, so a dropped connection does not lose work.
+- Sync state per item: each record shows whether it is local-only, syncing, or confirmed, instead of one vague global "offline" badge.
+- Conflict handling: what happens when two devices change the same record, and which side wins.
+- Coverage: the offline-first bar is a suite-wide contract, not a feature of one module — Chat, Projects & Tasks, Files, and Ask Gati AI come first, with Email, Calendar, and CRM sequenced on that foundation.
+- One codebase: Web, iOS, and Android run from a single Expo codebase, so the sync behaviour is the same on every client.
+
+## Related
+
+- [Gati documentation](https://usegati.com/docs/): The product manual, including the offline and sync guide.
+- [Projects & Tasks](https://usegati.com/products/tasks/): Boards and the nested task tree, with optimistic writes to the mirror.
+- [About Gati — A Ghost & Steel product](https://usegati.com/about/): Architecture, the Flux sync engine, and the portable server.
+- [Gati home](https://usegati.com/): The suite overview.
+
+Full site index: https://usegati.com/llms.txt

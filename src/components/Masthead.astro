@@ -6,16 +6,86 @@
  * `home` switches the in-page "How it works" anchor to a cross-page one,
  * `minimal` renders the reduced bar used by the 404 page, and `active`
  * marks the current section for assistive tech.
+ *
+ * The desktop row is two mega menus plus three plain links. Both menus are
+ * the same [data-dropdown] panel: a trigger, a labelled body and a foot row.
+ * public/script.js drives every instance it finds, so adding a third would
+ * need no JS change. "How it works" and "FAQ" live in the footer and the
+ * mobile drawer only — the desktop row is reserved for the five destinations
+ * a first-time visitor actually needs.
  */
 interface Props {
   home?: boolean;
   minimal?: boolean;
-  active?: "products" | "docs" | "pricing" | "about" | "privacy" | "";
+  active?:
+    | "product"
+    /** Legacy: the module pages still pass this. Treated as "product". */
+    | "products"
+    | "resources"
+    | "docs"
+    | "pricing"
+    | "about"
+    | "privacy"
+    | "changelog"
+    | "roadmap"
+    | "glossary"
+    | "alternatives"
+    | "offline-first"
+    | "self-hosted"
+    | "security"
+    | "";
 }
 
 const { home = false, minimal = false, active = "" } = Astro.props;
 const howItWorks = home ? "#how-it-works" : "/#how-it-works";
+
+const productActive = active === "product" || active === "products";
+/* Everything the Resources menu offers, so the trigger can carry
+   aria-current when the visitor is already inside one of those pages. */
+const RESOURCE_SECTIONS = [
+  "resources",
+  "roadmap",
+  "glossary",
+  "alternatives",
+  "offline-first",
+  "self-hosted",
+  "security",
+];
+const resourcesActive = RESOURCE_SECTIONS.includes(active);
 const isDocs = active === "docs";
+const isPricing = active === "pricing";
+const isChangelog = active === "changelog";
+
+const modules = [
+  { href: "/products/chat/", title: "Chat", desc: "Channels, direct messages and threads" },
+  { href: "/products/tasks/", title: "Projects & Tasks", desc: "Fast boards & 5-level trees" },
+  { href: "/products/files/", title: "Files & Docs", desc: "Spaces, Drive, Docs, Sheets, Slides" },
+  { href: "/products/agent/", title: "Ask Gati AI", desc: "Cross-suite BYOK agent" },
+  { href: "/products/calendar/", title: "Calendar", desc: "Suite scheduling & booking links" },
+  { href: "/products/email/", title: "Email", desc: "IMAP/SMTP & shared team inboxes" },
+  { href: "/products/crm/", title: "Customers", desc: "Pipelines tied to email & tasks" },
+];
+
+const resourceColumns = [
+  {
+    label: "Documentation",
+    links: [
+      { href: "/docs/", title: "Docs" },
+      { href: "/changelog/", title: "Changelog" },
+      { href: "/roadmap/", title: "Roadmap" },
+      { href: "/glossary/", title: "Glossary" },
+    ],
+  },
+  {
+    label: "Learn & compare",
+    links: [
+      { href: "/alternatives/", title: "Alternatives" },
+      { href: "/offline-first/", title: "Offline-first" },
+      { href: "/self-hosted/", title: "Self-hosting" },
+      { href: "/security/", title: "Security" },
+    ],
+  },
+];
 ---
 
 <header class="masthead">
@@ -30,37 +100,42 @@ const isDocs = active === "docs";
     {!minimal && (
       <nav class="nav" aria-label="Primary">
         <div class="nav-drop" data-dropdown>
-          <button class="nav__trigger" type="button" aria-expanded="false" aria-haspopup="true" data-dropdown-toggle>
-            Products
+          <button
+            class="nav__trigger"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-current={productActive ? "true" : undefined}
+            data-dropdown-toggle
+          >
+            Product
             <svg class="nav__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
           </button>
-          <div class="nav-drop__menu" role="menu">
-            <div class="nav-drop__grid">
-              <a class="nav-drop__item" href="/products/chat/" role="menuitem">
-                <div><span class="nav-drop__title">Chat</span><span class="nav-drop__desc">Channels, direct messages and threads</span></div>
-              </a>
-              <a class="nav-drop__item" href="/products/tasks/" role="menuitem">
-                <div><span class="nav-drop__title">Projects &amp; Tasks</span><span class="nav-drop__desc">Fast boards &amp; 5-level trees</span></div>
-              </a>
-              <a class="nav-drop__item" href="/products/files/" role="menuitem">
-                <div><span class="nav-drop__title">Files &amp; Docs</span><span class="nav-drop__desc">Spaces, Drive, Docs, Sheets, Slides</span></div>
-              </a>
-              <a class="nav-drop__item" href="/products/agent/" role="menuitem">
-                <div><span class="nav-drop__title">Ask Gati AI</span><span class="nav-drop__desc">Cross-suite BYOK agent</span></div>
-              </a>
-              <a class="nav-drop__item" href="/products/calendar/" role="menuitem">
-                <div><span class="nav-drop__title">Calendar</span><span class="nav-drop__desc">Suite scheduling &amp; booking links</span></div>
-              </a>
-              <a class="nav-drop__item" href="/products/email/" role="menuitem">
-                <div><span class="nav-drop__title">Email</span><span class="nav-drop__desc">IMAP/SMTP &amp; shared team inboxes</span></div>
-              </a>
-              <a class="nav-drop__item" href="/products/crm/" role="menuitem">
-                <div><span class="nav-drop__title">Customers</span><span class="nav-drop__desc">Pipelines tied to email &amp; tasks</span></div>
-              </a>
-              <a class="nav-drop__item" href="/products/" role="menuitem">
-                <div><span class="nav-drop__title">All Products →</span><span class="nav-drop__desc">Suite roadmap &amp; shared contracts</span></div>
+          <div class="nav-drop__menu nav-drop__menu--product" role="menu" aria-label="Product">
+            <div class="nav-drop__block" role="none">
+              <p class="nav-drop__label">Modules</p>
+              <div class="nav-drop__grid" role="none">
+                {modules.map((item) => (
+                  <a class="nav-drop__item" href={item.href} role="menuitem">
+                    <span class="nav-drop__text">
+                      <span class="nav-drop__title">{item.title}</span>
+                      <span class="nav-drop__desc">{item.desc}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div class="nav-drop__block nav-drop__block--suite" role="none">
+              <p class="nav-drop__label">Suite</p>
+              <a class="nav-drop__item nav-drop__item--wide" href="/products/" role="menuitem">
+                <span class="nav-drop__text">
+                  <span class="nav-drop__title">All products <span class="nav-drop__arrow" aria-hidden="true">→</span></span>
+                  <span class="nav-drop__desc">The whole suite, its roadmap and the contracts the modules share</span>
+                </span>
               </a>
             </div>
+
             <div class="nav-drop__foot">
               <span>Open-source release · Jan 1, 2027</span>
               <a href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a>
@@ -68,10 +143,44 @@ const isDocs = active === "docs";
           </div>
         </div>
 
-        <a class="nav__link" href="/docs/" aria-current={isDocs ? "true" : undefined}>Docs</a>
-        <a class="nav__link" href={howItWorks}>How it works</a>
-        <a class="nav__link" href="/#pricing">Pricing</a>
-        <a class="nav__link" href="/#faq">FAQ</a>
+        <div class="nav-drop" data-dropdown>
+          <button
+            class="nav__trigger"
+            type="button"
+            aria-expanded="false"
+            aria-haspopup="true"
+            aria-current={resourcesActive ? "true" : undefined}
+            data-dropdown-toggle
+          >
+            Resources
+            <svg class="nav__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
+          </button>
+          <div class="nav-drop__menu nav-drop__menu--resources" role="menu" aria-label="Resources">
+            <div class="nav-drop__columns" role="none">
+              {resourceColumns.map((column) => (
+                <div class="nav-drop__column" role="none">
+                  <p class="nav-drop__label">{column.label}</p>
+                  <ul class="nav-drop__list" role="none">
+                    {column.links.map((link) => (
+                      <li role="none">
+                        <a class="nav-drop__link" href={link.href} role="menuitem">{link.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <div class="nav-drop__foot nav-drop__foot--links">
+              <a href="/about/">About Gati</a>
+              <a href="/#how-it-works">How it works</a>
+            </div>
+          </div>
+        </div>
+
+        <a class="nav__link" href="/pricing/" aria-current={isPricing ? "page" : undefined}>Pricing</a>
+        <a class="nav__link" href="/changelog/" aria-current={isChangelog ? "page" : undefined}>Changelog</a>
+        <a class="nav__link" href="/docs/" aria-current={isDocs ? "page" : undefined}>Docs</a>
       </nav>
     )}
 
@@ -102,7 +211,7 @@ const isDocs = active === "docs";
   {!minimal && (
     <div class="mobile-drawer" id="mobile-drawer" data-drawer>
       <div class="mobile-drawer__group">
-        <span class="mobile-drawer__label">Products</span>
+        <span class="mobile-drawer__label">Product</span>
         <a href="/products/"><span>All Products Overview</span><span>→</span></a>
         <a href="/products/chat/"><span>Chat</span></a>
         <a href="/products/tasks/"><span>Projects &amp; Tasks</span></a>
@@ -113,17 +222,22 @@ const isDocs = active === "docs";
         <a href="/products/agent/"><span>Ask Gati AI (BYOK)</span></a>
       </div>
       <div class="mobile-drawer__group">
-        <span class="mobile-drawer__label">Documentation</span>
-        <a href="/docs/"><span>All docs</span><span>→</span></a>
-        <a href="/docs/getting-started/what-is-gati/"><span>What is Gati</span><span>→</span></a>
-        <a href="/docs/mcp/"><span>MCP &amp; API</span><span>→</span></a>
-        <a href="/docs/self-hosting/deployment/"><span>Self-hosting</span><span>→</span></a>
+        <span class="mobile-drawer__label">Resources</span>
+        <a href="/docs/"><span>Docs</span><span>→</span></a>
+        <a href="/changelog/"><span>Changelog</span><span>→</span></a>
+        <a href="/roadmap/"><span>Roadmap</span><span>→</span></a>
+        <a href="/glossary/"><span>Glossary</span><span>→</span></a>
+        <a href="/alternatives/"><span>Alternatives</span><span>→</span></a>
+        <a href="/offline-first/"><span>Offline-first</span><span>→</span></a>
+        <a href="/self-hosted/"><span>Self-hosting</span><span>→</span></a>
+        <a href="/security/"><span>Security</span><span>→</span></a>
       </div>
       <div class="mobile-drawer__group">
         <span class="mobile-drawer__label">Company</span>
         <a href={howItWorks}><span>How it works</span><span>→</span></a>
-        <a href="/#pricing"><span>Pricing</span><span>→</span></a>
+        <a href="/pricing/"><span>Pricing</span><span>→</span></a>
         <a href="/#faq"><span>FAQ</span><span>→</span></a>
+        <a href="/about/"><span>About</span><span>→</span></a>
         <a href="/privacy/"><span>Privacy</span><span>→</span></a>
         <a href="https://app.usegati.com/terms"><span>Terms</span><span>↗</span></a>
       </div>

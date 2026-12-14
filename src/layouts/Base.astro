@@ -31,7 +31,23 @@ interface Props {
   /** Reduced chrome: used by the 404 page. */
   minimal?: boolean;
   /** Current top-level section, for aria-current on the nav. */
-  active?: "products" | "docs" | "pricing" | "about" | "privacy" | "";
+  active?:
+    | "product"
+    /** Legacy: the module pages still pass this. Treated as "product". */
+    | "products"
+    | "resources"
+    | "docs"
+    | "pricing"
+    | "about"
+    | "privacy"
+    | "changelog"
+    | "roadmap"
+    | "glossary"
+    | "alternatives"
+    | "offline-first"
+    | "self-hosted"
+    | "security"
+    | "";
   /** Load /docs.css (the docs shell and prose styles). */
   docs?: boolean;
   /** Advertise /llms.txt in the head (default on). */
@@ -78,6 +94,9 @@ const ogImageUrl = ogImage
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 {llms && <link rel="alternate" type="text/plain" href="/llms.txt" title="Gati llms.txt — structured index for AI agents">}
+{/* Feed autodiscovery: readable from any page, so a reader can subscribe
+    without first finding /changelog/ and its subscribe links. */}
+<link rel="alternate" type="application/rss+xml" title="Gati changelog" href="/changelog/feed.xml">
 {description && <meta name="description" content={description}>}
 <meta name="color-scheme" id="csmeta" content="light dark">
 <meta name="theme-color" id="tcmeta" content="#f5f1ec">

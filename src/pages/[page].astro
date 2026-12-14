@@ -1,0 +1,50 @@
+---
+/**
+ * One route per Markdown file in the `pages` collection.
+ *
+ * The file name is the slug, so `src/content/pages/alternatives.md` builds
+ * `/alternatives/`. Presentation only: the layout, the header and the body
+ * chrome come from ProsePage; the words come from the Markdown.
+ */
+import { getCollection, render } from "astro:content";
+import ProsePage from "../layouts/ProsePage.astro";
+
+/** Pages that have a masthead section id; anything else gets "". */
+const SECTIONS = [
+  "alternatives",
+  "offline-first",
+  "self-hosted",
+  "security",
+  "roadmap",
+  "glossary",
+] as const;
+type PageSection = (typeof SECTIONS)[number] | "";
+const isSection = (id: string): id is (typeof SECTIONS)[number] =>
+  (SECTIONS as readonly string[]).includes(id);
+
+export async function getStaticPaths() {
+  const pages = await getCollection("pages");
+  return pages.map((page) => ({
+    params: { page: page.id.replace(/\/$/, "") },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+const path = `/${page.id.replace(/\/$/, "")}/`;
+const section: PageSection = isSection(page.id) ? page.id : "";
+---
+
+<ProsePage
+  title={page.data.title}
+  description={page.data.description}
+  eyebrow={page.data.eyebrow}
+  updated={page.data.updated}
+  wide={page.data.wide}
+  headings={headings}
+  section={section}
+  path={path}
+>
+  <Content />
+</ProsePage>

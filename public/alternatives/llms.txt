@@ -1,0 +1,28 @@
+# Alternatives to a six-subscription stack | Gati
+
+> What Gati replaces: the separate tools teams usually buy for chat, tasks, files, calendar, email, and CRM. Gati is one open-source, offline-first work suite by Ghost & Steel, priced per workspace and releasing January 1, 2027.
+
+Canonical URL: https://usegati.com/alternatives/
+
+## How to read this
+
+- The page HTML is at `https://usegati.com/alternatives/`.
+- This manifest is the machine-readable summary of that page. The `.md` twin of a non-docs page does not exist yet, so read the HTML page listed here rather than guessing a `.md` path.
+- The full site index is https://usegati.com/llms.txt
+
+## What the page covers
+
+- Which job each separate tool does — team chat, project and task tracking, files and documents, calendar, shared email, and CRM — and where Gati has a module for the same job (Chat, Projects & Tasks, Files, Sheets and Docs, Calendar, Email, CRM).
+- The pricing shape difference: separate tools bill per user per tool, so cost grows with team size and with every tool added; Gati bills per workspace, with Duo free for up to 2 users, Team at $25/month (or $20/mo billed yearly) for up to 25, Unlimited at $100/month (or $80/mo billed yearly), and a $2,500 one-time Lifetime plan.
+- Where separate tools still win, stated plainly: they ship today while Gati releases January 1, 2027; each is deeper on its single job, and Gati's Email, Calendar, and CRM come later in the sequence; and they have marketplaces and third-party integrations Gati does not have yet.
+- Where one workspace wins: one flat price per workspace, all modules under one login, cross-module AI, offline-first across the whole suite, one workspace identity and access rules, portable open-source SQLite or PostgreSQL storage, and one shared record across modules.
+- How to run the comparison yourself — pick the tools your team actually uses, then compare their list prices at annual billing against a single Gati plan.
+
+## Related
+
+- [Pricing — Gati workspaces](https://usegati.com/pricing/): Plans, billing, and the savings calculator.
+- [Products overview](https://usegati.com/products/): All seven modules and the shared suite contracts.
+- [Offline-first](https://usegati.com/offline-first/): What "offline-first" means across the suite.
+- [Gati home](https://usegati.com/): The suite overview and FAQ.
+
+Full site index: https://usegati.com/llms.txt

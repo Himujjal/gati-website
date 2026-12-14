@@ -1,0 +1,33 @@
+# Security — access, permissions, and audit | Gati
+
+> How Gati protects workspace data: workspace roles with Files restricted folders, permissions enforced on the server for every request, secrets encrypted at rest, scoped and revocable MCP credentials, and an audit row for every agent call. Gati is an open-source, offline-first work suite by Ghost & Steel, releasing January 1, 2027.
+
+Canonical URL: https://usegati.com/security/
+
+## How to read this
+
+- The page HTML is at `https://usegati.com/security/`.
+- This manifest is the machine-readable summary of that page. The `.md` twin of a non-docs page does not exist yet, so read the HTML page listed here rather than guessing a `.md` path.
+- The MCP-specific detail lives in the manual at https://usegati.com/docs/mcp/security-and-audit/ , also raw Markdown at `https://usegati.com/docs/mcp/security-and-audit.md`.
+- The full site index is https://usegati.com/llms.txt
+
+## What the page covers
+
+- Workspace roles: owner, admin, and member. In Files every active member is an editor by default; a folder or file set to Restricted narrows access to its owner plus people granted on it or on descendants below it. There is no commenter role.
+- Personal project and My Files: a personal project is readable only by its owner, with no admin exception; My Files is an ordinary shared root folder, not private. The workspace owner is protected owner of every Files root.
+- Server-side enforcement: a request that fails the permission check never returns data. "Not found" and "access denied" are deliberately the same answer, so IDs cannot be probed.
+- Encrypted secrets at rest: TOTP secrets and saved AI model credentials are encrypted with AES-256-GCM under configured keys, and a key lost with the database leaves columns unreadable by design.
+- Bring your own key: AI provider keys are stored encrypted, never displayed again after entry, and removable immediately — that removal is the revoke path.
+- MCP credentials: prefixed API keys and OAuth tokens, stored only as SHA-256 hashes, expiring on a chosen schedule or on rotation, revocable per credential, and optionally bound to one workspace.
+- Audit: every MCP `tools/call` writes one row — the user it ran as, the credential, the tool, the outcome, and the duration — kept 90 days by default, with `denied` separated from `error`.
+- What the server never does: return another user's data because a scope allows a feature, persist a plaintext token, accept a token in a query string, or keep a server-side MCP session.
+
+## Related
+
+- [Security and audit (MCP)](https://usegati.com/docs/mcp/security-and-audit/): Token formats, expiry, workspace binding, and audit fields.
+- [Scopes](https://usegati.com/docs/mcp/scopes/): The nine scopes and the read-only preset.
+- [Write policy](https://usegati.com/docs/mcp/write-policy/): Per-workspace control over whether agents may write.
+- [Workspaces & roles](https://usegati.com/docs/guide/workspaces-and-roles/): Membership ranks, invites, and the personal project.
+- [Self-hosting](https://usegati.com/self-hosted/): Keeping the database, media, and backups yourself.
+
+Full site index: https://usegati.com/llms.txt

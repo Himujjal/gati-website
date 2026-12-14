@@ -65,8 +65,11 @@
   }
 
   /* ---------- 2. Dropdown & Mobile Navigation ---------- */
-  var drop = document.querySelector("[data-dropdown]");
-  var dropBtn = drop ? drop.querySelector("[data-dropdown-toggle]") : null;
+  /* One controller per [data-dropdown]: the masthead now carries two mega
+     menus (Product, Resources), and every handler below is scoped to its
+     own panel. Opening one closes the other, so the row can never show two
+     panels at once. */
+  var dropEls = Array.prototype.slice.call(document.querySelectorAll("[data-dropdown]"));
   /* Close-intent delay: leaving the trigger/panel schedules a close
      200ms later instead of slamming shut; re-entering (pointer or focus)
      before the timer fires cancels it. The panel also has an invisible
@@ -75,38 +78,52 @@
      brief diagonal excursions. Hover/focus tracking means the menu
      stays open while either the pointer OR keyboard focus is inside. */
   var DROP_CLOSE_DELAY = 200;
-  var dropCloseTimer = null;
-  var dropHoverInside = false;
-  var dropFocusInside = false;
-  var suppressFocusOpen = false;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  function cancelDropClose() {
-    if (dropCloseTimer) {
-      clearTimeout(dropCloseTimer);
-      dropCloseTimer = null;
+  var dropControllers = [];
+
+  function closeDrops(except) {
+    dropControllers.forEach(function (controller) {
+      if (controller.drop !== except) controller.set(false);
+    });
+  }
+
+  dropEls.forEach(function (drop) {
+    var dropBtn = drop.querySelector("[data-dropdown-toggle]");
+    if (!dropBtn) return;
+
+    var dropCloseTimer = null;
+    var dropHoverInside = false;
+    var dropFocusInside = false;
+    var suppressFocusOpen = false;
+
+    function cancelDropClose() {
+      if (dropCloseTimer) {
+        clearTimeout(dropCloseTimer);
+        dropCloseTimer = null;
+      }
     }
-  }
-  function setDrop(open) {
-    if (!drop || !dropBtn) return;
-    cancelDropClose();
-    drop.classList.toggle("is-open", open);
-    dropBtn.setAttribute("aria-expanded", String(open));
-  }
-  function scheduleDropClose() {
-    cancelDropClose();
-    if (dropHoverInside || dropFocusInside) return;
-    dropCloseTimer = setTimeout(function () {
-      dropCloseTimer = null;
-      if (!dropHoverInside && !dropFocusInside) setDrop(false);
-    }, DROP_CLOSE_DELAY);
-  }
-  if (drop && dropBtn) {
-    /* JS now owns the dropdown: CSS drops its hover-only opening
-       (no-JS fallback) in favour of the handlers below. */
-    root.classList.add("dropdown-ready");
+    function setDrop(open) {
+      cancelDropClose();
+      drop.classList.toggle("is-open", open);
+      dropBtn.setAttribute("aria-expanded", String(open));
+    }
+    function scheduleDropClose() {
+      cancelDropClose();
+      if (dropHoverInside || dropFocusInside) return;
+      dropCloseTimer = setTimeout(function () {
+        dropCloseTimer = null;
+        if (!dropHoverInside && !dropFocusInside) setDrop(false);
+      }, DROP_CLOSE_DELAY);
+    }
+
+    var controller = { drop: drop, set: setDrop };
+    dropControllers.push(controller);
+
     dropBtn.addEventListener("click", function (e) {
       e.stopPropagation();
-      setDrop(!drop.classList.contains("is-open"));
+      var open = !drop.classList.contains("is-open");
+      closeDrops(drop);
+      setDrop(open);
     });
     document.addEventListener("click", function (e) {
       if (!drop.contains(e.target)) setDrop(false);
@@ -124,6 +141,7 @@
     drop.addEventListener("pointerenter", function () {
       if (!finePointer) return;
       dropHoverInside = true;
+      closeDrops(drop);
       setDrop(true);
     });
     drop.addEventListener("pointerleave", function () {
@@ -144,6 +162,7 @@
     drop.addEventListener("focusin", function () {
       dropFocusInside = true;
       if (suppressFocusOpen) return;
+      closeDrops(drop);
       setDrop(true);
     });
     drop.addEventListener("focusout", function (e) {
@@ -164,6 +183,12 @@
       dropBtn.focus();
       suppressFocusOpen = false;
     });
+  });
+
+  if (dropControllers.length) {
+    /* JS now owns the dropdowns: CSS drops its hover-only opening
+       (no-JS fallback) in favour of the handlers above. */
+    root.classList.add("dropdown-ready");
   }
 
   var burger = document.querySelector("[data-burger]");
@@ -177,9 +202,9 @@
     burger.addEventListener("click", function (e) {
       e.stopPropagation();
       var open = !drawer.classList.contains("is-open");
-      /* Only one menu at a time: opening the drawer retires the
-         Products dropdown, and vice versa (see the dropdown handlers). */
-      if (open) setDrop(false);
+      /* Only one menu at a time: opening the drawer retires any open
+         dropdown, and vice versa (see the dropdown handlers). */
+      if (open) closeDrops();
       setDrawer(open);
     });
     /* Any item inside the drawer — nav link, in-page anchor, or CTA —
@@ -199,14 +224,14 @@
     });
   }
 
-  /* Crossing the 860px breakpoint swaps one menu for the other (desktop
-     Products dropdown above, burger drawer below). Clear whichever menu
-     is now out of reach so a rotated phone or resized window never lands
-     on a panel that is already open but has no visible trigger. */
-  var desktopNavQuery = window.matchMedia("(min-width: 860px)");
+  /* Crossing the 1100px breakpoint swaps one menu for the other (desktop
+     dropdowns above, burger drawer below). Clear whichever menu is now out
+     of reach so a rotated phone or resized window never lands on a panel
+     that is already open but has no visible trigger. */
+  var desktopNavQuery = window.matchMedia("(min-width: 1100px)");
   function syncMenusToViewport() {
     if (desktopNavQuery.matches) setDrawer(false);
-    else setDrop(false);
+    else closeDrops();
   }
   if (typeof desktopNavQuery.addEventListener === "function") {
     desktopNavQuery.addEventListener("change", syncMenusToViewport);
@@ -227,7 +252,7 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      setDrop(false);
+      closeDrops();
       setDrawer(false);
     }
   });

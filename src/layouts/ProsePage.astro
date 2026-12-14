@@ -1,0 +1,147 @@
+---
+/**
+ * ProsePage — the shared shell for the Markdown-backed marketing pages.
+ *
+ * Six editorial pages (alternatives, offline-first, self-hosted, security,
+ * roadmap, glossary) and every changelog entry render through this layout.
+ * It is deliberately not the docs shell: no sidebar, no filter, no pager — a
+ * page header with an eyebrow, the title and one-sentence lede, then the
+ * Markdown body at a ~72ch reading measure, with a sticky "On this page"
+ * column once the page has more than two subheadings.
+ *
+ * `section` is the id the masthead uses for aria-current; `path` is the
+ * canonical route with its trailing slash. The `meta` slot sits under the
+ * lede (dates, tags) and the `foot` slot closes the article (prev/next).
+ * All styling lives in public/styles.css under `.page`.
+ */
+import Base from "./Base.astro";
+
+export interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  eyebrow?: string;
+  updated?: Date;
+  /** Drop the reading measure so the body can use the full container. */
+  wide?: boolean;
+  headings?: Heading[];
+  /** Masthead section id, e.g. "alternatives" or "changelog". */
+  section?:
+    | "product"
+    | "products"
+    | "resources"
+    | "docs"
+    | "pricing"
+    | "about"
+    | "privacy"
+    | "changelog"
+    | "roadmap"
+    | "glossary"
+    | "alternatives"
+    | "offline-first"
+    | "self-hosted"
+    | "security"
+    | "";
+  /** Route with a trailing slash, used for the canonical URL. */
+  path?: string;
+  /** Optional "← Label" link above the eyebrow. */
+  back?: { href: string; label: string };
+}
+
+const {
+  title,
+  description,
+  eyebrow,
+  updated,
+  wide = false,
+  headings = [],
+  section = "",
+  path,
+  back,
+} = Astro.props;
+
+/* Dates arrive as UTC midnight from frontmatter, so format them in UTC —
+   a local-timezone format would print the day before in the Americas. */
+const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+const longDate = (date: Date) =>
+  date.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const showToc = !wide && toc.length > 2;
+const hasFoot = Boolean(updated) || Astro.slots.has("foot");
+
+const bodyClass = [
+  "page__body",
+  showToc ? "page__body--toc" : "",
+  wide ? "page__body--wide" : "",
+]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<Base
+  title={`${title} — Gati`}
+  description={description}
+  canonical={path ? new URL(path, Astro.site).href : undefined}
+  active={section}
+>
+  <main id="main" class="page">
+    <header class="page__head">
+      <div class="wrap page__head-inner">
+        {back && (
+          <a class="page__back" href={back.href}>
+            <span aria-hidden="true">←</span> {back.label}
+          </a>
+        )}
+        <p class="eyebrow page__eyebrow">{eyebrow ?? "Gati"}</p>
+        <h1 class="display page__title">{title}</h1>
+        <p class="page__lede">{description}</p>
+        <slot name="meta" />
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class={bodyClass}>
+        <article class="page__article">
+          <div class="prose">
+            <slot />
+          </div>
+
+          {hasFoot && (
+            <footer class="page__foot">
+              {updated && (
+                <p class="page__updated">
+                  Last updated <time datetime={isoDate(updated)}>{longDate(updated)}</time>
+                </p>
+              )}
+              <slot name="foot" />
+            </footer>
+          )}
+        </article>
+
+        {showToc && (
+          <aside class="page__toc" aria-label="On this page">
+            <p class="page__toc-title">On this page</p>
+            <ul class="page__toc-list">
+              {toc.map((heading) => (
+                <li class={`page__toc-item page__toc-item--h${heading.depth}`}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+      </div>
+    </div>
+  </main>
+</Base>

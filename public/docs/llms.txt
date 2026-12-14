@@ -58,5 +58,6 @@ Canonical URL: https://usegati.com/docs/
 - [Source repository](https://git.aiapps.cool/ghost-n-steel/gati-app): Public source for the app and its server.
 - [App](https://app.usegati.com/): The hosted product.
 - [MCP endpoint](https://api.usegati.com/mcp/meta): Live tool and scope catalog for the MCP server.
+- [Release notes](https://usegati.com/changelog/): Shipped changes, newest first, with an RSS feed at https://usegati.com/changelog/feed.xml
 
 Full site index: https://usegati.com/llms.txt

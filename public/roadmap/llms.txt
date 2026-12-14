@@ -1,0 +1,31 @@
+# Roadmap — the Gati module sequence | Ghost & Steel
+
+> The order Gati is being built in: Chat, Projects & Tasks, Files and Ask Gati AI first, then Email, then Calendar, then CRM on that foundation. Gati releases January 1, 2027.
+
+Canonical URL: https://usegati.com/roadmap/
+
+## How to read this
+
+- The page HTML is at `https://usegati.com/roadmap/`.
+- This manifest is the machine-readable summary of that page. The `.md` twin of a non-docs page does not exist yet, so read the HTML page listed here rather than guessing a `.md` path.
+- Shipped work is recorded in the changelog at https://usegati.com/changelog/ , with a feed at https://usegati.com/changelog/feed.xml .
+- The full site index is https://usegati.com/llms.txt
+
+## What the page covers
+
+- Why there is an order: the first modules establish the parts everything else reuses — workspace identity, the label vocabulary, the 30-day recycle bin, and offline sync through the local mirror.
+- Phase 1 — Chat, Projects & Tasks, Files (including Docs and Sheets), and Ask Gati AI. These are the foundation modules.
+- Phase 2 — Email: an IMAP/SMTP client with Gmail and Microsoft 365 sync and shared team inboxes.
+- Phase 3 — Calendar: suite scheduling, availability, and booking links, built beside tasks and CRM records.
+- Phase 4 — CRM: companies, contacts, multi-pipeline deals, and reports on top of Email and Calendar.
+- How to read the status of a module: the product pages and the manual state that Calendar, Email, and CRM are not in the public app yet, and the docs mark them as planned rather than shipping.
+- The release date: January 1, 2027, with the source repository public now at https://git.aiapps.cool/ghost-n-steel/gati-app .
+
+## Related
+
+- [Changelog](https://usegati.com/changelog/): What has actually shipped, newest first.
+- [Products overview](https://usegati.com/products/): All seven modules and the recommended sequencing.
+- [Gati documentation](https://usegati.com/docs/): The manual, including the guides for shipped modules.
+- [Gati home](https://usegati.com/): The suite overview and countdown to release.
+
+Full site index: https://usegati.com/llms.txt
