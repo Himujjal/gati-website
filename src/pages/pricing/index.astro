@@ -1,5 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
+import PricingCard from "../../components/ui/PricingCard.astro";
+import { pricingPlans } from "../../data/pricing";
 ---
 
 <Base
@@ -7,7 +9,7 @@ import Base from "../../layouts/Base.astro";
   description={"Gati pricing: Duo free for up to 2 users, Team and Unlimited paid plans, Lifetime ($2,500 one-time)."}
   canonical={"https://usegati.com/pricing/"}
   ogImage={"https://usegati.com/og/pricing.png"}
-  ogAlt={"Gati pricing — Duo free, Team $25/mo, Unlimited $100/mo, Lifetime $2,500 one-time."}
+  ogAlt={"Gati pricing — Duo free, Team $25/mo ($20/mo billed yearly), Unlimited $100/mo ($80/mo billed yearly), Lifetime $2,500 one-time."}
   ld={["{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://usegati.com/#org\",\"name\":\"Gati\",\"url\":\"https://usegati.com/\",\"logo\":\"https://usegati.com/gati-mark-light.png\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"Ghost & Steel\",\"url\":\"https://ghoststeel.cc\"}},{\"@type\":\"WebSite\",\"@id\":\"https://usegati.com/#site\",\"url\":\"https://usegati.com/\",\"name\":\"Gati\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"SoftwareApplication\",\"@id\":\"https://usegati.com/#app\",\"name\":\"Gati\",\"applicationCategory\":\"BusinessApplication\",\"operatingSystem\":\"Web, iOS, Android\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"},\"offers\":{\"@type\":\"AggregateOffer\",\"priceCurrency\":\"USD\",\"lowPrice\":\"0\",\"highPrice\":\"2500\",\"offerCount\":6,\"offers\":[{\"@type\":\"Offer\",\"name\":\"Duo\",\"price\":\"0\",\"priceCurrency\":\"USD\"},{\"@type\":\"Offer\",\"name\":\"Team — monthly\",\"price\":\"25\",\"priceCurrency\":\"USD\"},{\"@type\":\"Offer\",\"name\":\"Team — yearly\",\"price\":\"20\",\"priceCurrency\":\"USD\"},{\"@type\":\"Offer\",\"name\":\"Unlimited — monthly\",\"price\":\"100\",\"priceCurrency\":\"USD\"},{\"@type\":\"Offer\",\"name\":\"Unlimited — yearly\",\"price\":\"80\",\"priceCurrency\":\"USD\"},{\"@type\":\"Offer\",\"name\":\"Lifetime\",\"price\":\"2500\",\"priceCurrency\":\"USD\"}]}},{\"@type\":\"BreadcrumbList\",\"@id\":\"https://usegati.com/pricing/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://usegati.com/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Pricing\",\"item\":\"https://usegati.com/pricing/\"}]},{\"@type\":\"FAQPage\",\"@id\":\"https://usegati.com/pricing/#faq\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"What happens to my data if I stop paying?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Duo is free for 2 users, so a small workspace keeps working without paying. Storage is portable SQLite or PostgreSQL; Lifetime is $2,500 one-time.\"}},{\"@type\":\"Question\",\"name\":\"Is it really cheaper at a small team size, or only at 10+?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Duo is free for 2 users. Above that, Team is $25/mo for up to 25 people — less than two seats of the four-tool stack at $45.24/user.\"}},{\"@type\":\"Question\",\"name\":\"Do I have to use your AI?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"No. AI is optional and BYOK: you bring your own provider key and pay them directly, with no markup from us. Duo works with no AI at all.\"}},{\"@type\":\"Question\",\"name\":\"Can I self-host or take the source?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Source is public now; read, fork, or run it. Local runs use embedded SQLite, larger setups PostgreSQL.\"}}]}]}"]}
   active={"pricing"}
 >
@@ -19,15 +21,15 @@ import Base from "../../layouts/Base.astro";
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Pricing</span></nav>
       <div class="subhero__grid">
         <div>
-          <span class="eyebrow">Pricing · Gati workspaces</span>
+          <span class="eyebrow">Plans &amp; billing</span>
           <h1 class="display" style="margin-top:0.8rem;">Simple pricing for<br>Gati workspaces.</h1>
         </div>
         <div>
           <p class="hero__lede">
-            Start free with Duo. Move to Team or Unlimited when you need more users, storage, or AI actions. Limits below are per workspace.
+            Begin with Duo for free, then scale to Team or Unlimited as your workspace grows. Every limit below is per workspace.
           </p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="https://app.usegati.com/sign-up">Start free <span class="btn__arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn--primary" href="https://app.usegati.com/sign-up">Get started <span class="btn__arrow" aria-hidden="true">↗</span></a>
             <a class="btn btn--line" href="#savings">Compare the cost →</a>
           </div>
         </div>
@@ -39,8 +41,8 @@ import Base from "../../layouts/Base.astro";
     <div class="wrap">
       <span class="eyebrow"><span class="eyebrow__num">01</span> Plans</span>
       <div class="section__head">
-        <h2 class="display">Three plans, per workspace.</h2>
-        <p class="section__intro">Switch between monthly and annual billing — annual is paid once a year.</p>
+        <h2 class="display">Three plans, plus Lifetime.</h2>
+        <p class="section__intro">Switch between monthly and annual billing, or lock in Lifetime with a single payment.</p>
       </div>
 
       <div class="plan-toggle" role="group" aria-label="Billing period" data-plan-toggle>
@@ -49,44 +51,9 @@ import Base from "../../layouts/Base.astro";
       </div>
 
       <div class="spec-grid spec-grid--3">
-        <article class="spec-card plan-card" data-reveal>
-          <span class="spec-card__kicker">Duo · Free</span>
-          <h3>Duo</h3>
-          <div class="plan-price"><span class="plan-price__amount">Free</span></div>
-          <ul class="plan-list">
-            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><strong>Up to 2 users</strong> (per workspace)</li>
-            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><strong>1 GB storage</strong></li>
-            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 4l1.5 4.5L17 10l-4.5 1.5L11 16l-1.5-4.5L5 10l4.5-1.5Z"/><circle cx="18.5" cy="5" r="1" fill="currentColor" stroke="none"/><circle cx="19" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="5" cy="18.5" r="1" fill="currentColor" stroke="none"/></svg><strong>AI: BYOK only</strong></li>
-            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Chat, Tasks, Docs, Sheets, Files, Calendar</li>
-          </ul>
-          <div class="plan-actions"><a class="btn btn--primary" href="https://app.usegati.com/sign-up">Start free <span class="btn__arrow" aria-hidden="true">↗</span></a></div>
-        </article>
-
-        <article class="spec-card plan-card" data-reveal>
-          <span class="spec-card__kicker">Team · Paid</span>
-          <h3>Team</h3>
-          <div class="plan-price"><span class="plan-price__amount" data-amount-monthly="$25" data-amount-annual="$20">$20</span><span class="plan-price__per" data-per-monthly="/ month, billed monthly" data-per-annual="/mo, billed yearly ($240)">/mo, billed yearly ($240)</span></div>
-          <ul class="plan-list">
-            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><strong>Up to 25 users</strong> (per workspace)</li>
-            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><strong>50 GB storage</strong></li>
-            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 4l1.5 4.5L17 10l-4.5 1.5L11 16l-1.5-4.5L5 10l4.5-1.5Z"/><circle cx="18.5" cy="5" r="1" fill="currentColor" stroke="none"/><circle cx="19" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="5" cy="18.5" r="1" fill="currentColor" stroke="none"/></svg><strong>3,000 AI actions/mo</strong></li>
-            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>All Core modules + upcoming Loom, Notes &amp; Dictation</li>
-          </ul>
-          <div class="plan-actions"><a class="btn btn--primary" href="https://app.usegati.com/sign-up">Choose Team <span class="btn__arrow" aria-hidden="true">↗</span></a></div>
-        </article>
-
-        <article class="spec-card plan-card" data-reveal>
-          <span class="spec-card__kicker">Unlimited · Paid</span>
-          <h3>Unlimited</h3>
-          <div class="plan-price"><span class="plan-price__amount" data-amount-monthly="$100" data-amount-annual="$80">$80</span><span class="plan-price__per" data-per-monthly="/ month, billed monthly" data-per-annual="/mo, billed yearly ($960)">/mo, billed yearly ($960)</span></div>
-          <ul class="plan-list">
-            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8 4 4 0 0 0 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8 4 4 0 0 0-6 4Z"/></svg><strong>Unlimited users</strong> (per workspace)</li>
-            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg><strong>250 GB storage</strong></li>
-            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 4l1.5 4.5L17 10l-4.5 1.5L11 16l-1.5-4.5L5 10l4.5-1.5Z"/><circle cx="18.5" cy="5" r="1" fill="currentColor" stroke="none"/><circle cx="19" cy="17.5" r="1" fill="currentColor" stroke="none"/><circle cx="5" cy="18.5" r="1" fill="currentColor" stroke="none"/></svg><strong>Unlimited AI</strong></li>
-            <li><svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>All Core modules + upcoming Loom, Notes &amp; Dictation</li>
-          </ul>
-          <div class="plan-actions"><a class="btn btn--primary" href="https://app.usegati.com/sign-up">Choose Unlimited <span class="btn__arrow" aria-hidden="true">↗</span></a></div>
-        </article>
+        {pricingPlans.map((plan) => (
+          <PricingCard {...plan} data-reveal />
+        ))}
       </div>
 
       <div class="honesty-note plan-strip" data-reveal>
@@ -167,8 +134,8 @@ import Base from "../../layouts/Base.astro";
     <div class="wrap">
       <span class="eyebrow"><span class="eyebrow__num">03</span> Gati vs. the stack</span>
       <div class="section__head">
-        <h2 class="display">What the stack costs,<br>and where it still wins.</h2>
-        <p class="section__intro">Same four jobs, priced two ways. Then the parts of this comparison that do not go Gati’s way.</p>
+        <h2 class="display">What each tool costs,<br>and where the stack still wins.</h2>
+        <p class="section__intro">Per-user list prices behind the default stack — and an honest look at where separate tools still have the edge.</p>
       </div>
 
       <div class="table-wrap" data-reveal>
@@ -182,8 +149,6 @@ import Base from "../../layouts/Base.astro";
             <tr><th scope="row">Asana Starter</th><td class="num">10.99</td><td class="num">1,318.80</td></tr>
             <tr><th scope="row">Google Workspace Starter</th><td class="num">7.00</td><td class="num">840.00</td></tr>
             <tr><th scope="row">HubSpot Starter</th><td class="num">20.00</td><td class="num">2,400.00</td></tr>
-            <tr class="ledger__total"><th scope="row">Total</th><td class="num">45.24</td><td class="num">5,428.80</td></tr>
-            <tr class="ledger__gati"><th scope="row">Gati Team</th><td class="num">20.00<span class="ledger__aside">per workspace, not per user</span></td><td class="num">240.00</td></tr>
           </tbody>
         </table>
       </div>
@@ -204,7 +169,7 @@ import Base from "../../layouts/Base.astro";
         <div class="ledger-panel">
           <h3 class="ledger-panel__title">Where one workspace wins</h3>
           <ul class="ledger-list ledger-list--gati">
-            <li><strong>One price per workspace, not per seat per tool.</strong> 10 people: $240/yr against $5,428.80.</li>
+            <li><strong>One price per workspace, not per seat per tool.</strong> Your whole team shares one flat bill instead of multiplying by headcount.</li>
             <li><strong>One shared record.</strong> A chat decision becomes a task with the file attached.</li>
             <li><strong>One AI across every module, on your own key.</strong> No per-tool AI add-ons.</li>
             <li><strong>Offline-first across the whole suite.</strong> Every screen reads a local SQLite mirror.</li>
@@ -239,13 +204,13 @@ import Base from "../../layouts/Base.astro";
 
   <section class="band">
     <div class="wrap">
-      <span class="eyebrow">Start free</span>
+      <span class="eyebrow">Duo</span>
       <div class="band__grid">
         <div>
           <h2 class="display band__title">Start with Duo.</h2>
-          <p class="band__copy">Duo is free for up to 2 users, with 1 GB of storage and BYOK-only AI. Upgrade to Team or Unlimited when your workspace needs more.</p>
+          <p class="band__copy">Free for two people with local-first sync and BYOK AI. Upgrade only when your team outgrows it.</p>
           <div class="band__actions">
-            <a class="btn btn--accent" href="https://app.usegati.com/sign-up">Start free ↗</a>
+            <a class="btn btn--accent" href="https://app.usegati.com/sign-up">Get started ↗</a>
             <a class="btn btn--invert" href="/products/">Explore all modules →</a>
           </div>
         </div>

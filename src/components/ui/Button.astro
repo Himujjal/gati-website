@@ -1,0 +1,209 @@
+---
+/**
+ * Button — Polymorphic action button (`<a>` when `href` is set, `<button>` otherwise).
+ * Borderless-by-default tonal design with swift hover glide and directional arrow cue.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+export interface Props extends Omit<HTMLAttributes<"a">, "type"> {
+  /** Destination URL; renders `<button>` when omitted. */
+  href?: string;
+  /** Visual hierarchy variant. */
+  variant?: "primary" | "secondary" | "ghost" | "quiet";
+  /** Size scale preset. */
+  size?: "sm" | "md" | "lg";
+  /** Emphasised rounded-rectangle radius (legacy `pill` name kept for compatibility). */
+  pill?: boolean;
+  /** Optional trailing directional arrow cue. */
+  arrow?: "right" | "up-right" | "down" | "none";
+  /** Adds `target="_blank" rel="noopener noreferrer"` on anchor links. */
+  external?: boolean;
+  /** Native button type when rendered without `href`. */
+  type?: "button" | "submit" | "reset";
+  /** Additional class names. */
+  class?: string;
+}
+
+const {
+  href,
+  variant = "primary",
+  size = "md",
+  pill = false,
+  arrow = "none",
+  external = false,
+  type = "button",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const arrowGlyph =
+  arrow === "right" ? "→" : arrow === "up-right" ? "↗" : arrow === "down" ? "↓" : "";
+---
+
+{href ? (
+  <a
+    href={href}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    class:list={[
+      "ui-btn",
+      `ui-btn--${variant}`,
+      `ui-btn--${size}`,
+      pill && "ui-btn--pill",
+      arrow !== "none" && `ui-btn--arrow-${arrow}`,
+      className,
+    ]}
+    {...rest}
+  >
+    <span class="ui-btn__label"><slot /></span>
+    {arrow !== "none" && (
+      <span class="ui-btn__arrow" aria-hidden="true">{arrowGlyph}</span>
+    )}
+  </a>
+) : (
+  <button
+    type={type}
+    class:list={[
+      "ui-btn",
+      `ui-btn--${variant}`,
+      `ui-btn--${size}`,
+      pill && "ui-btn--pill",
+      arrow !== "none" && `ui-btn--arrow-${arrow}`,
+      className,
+    ]}
+    {...(rest as Record<string, unknown>)}
+  >
+    <span class="ui-btn__label"><slot /></span>
+    {arrow !== "none" && (
+      <span class="ui-btn__arrow" aria-hidden="true">{arrowGlyph}</span>
+    )}
+  </button>
+)}
+
+<style>
+  .ui-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.48rem;
+    font-family: inherit;
+    font-weight: 500;
+    line-height: 1;
+    border: 0;
+    border-radius: var(--ui-radius-md);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      transform var(--ui-duration-fast) var(--ui-ease),
+      background-color var(--ui-duration-fast) var(--ui-ease),
+      color var(--ui-duration-fast) var(--ui-ease),
+      box-shadow var(--ui-duration) var(--ui-ease),
+      opacity var(--ui-duration-fast) var(--ui-ease);
+  }
+
+  .ui-btn:focus-visible {
+    outline: 2px solid var(--ui-ring);
+    outline-offset: 3px;
+  }
+
+  .ui-btn:active {
+    transform: translateY(0) scale(0.985);
+    opacity: 0.92;
+  }
+
+  .ui-btn--sm {
+    padding: 0.54rem 0.95rem;
+    font-size: 0.82rem;
+  }
+
+  .ui-btn--md {
+    padding: 0.74rem 1.25rem;
+    font-size: 0.875rem;
+  }
+
+  .ui-btn--lg {
+    padding: 0.88rem 1.65rem;
+    font-size: 0.95rem;
+  }
+
+  .ui-btn--pill {
+    border-radius: var(--ui-radius-md);
+  }
+
+  /* Variants (borderless tonal surfaces) */
+  .ui-btn--primary {
+    background: var(--ui-primary);
+    color: var(--ui-primary-fg);
+    box-shadow: var(--ui-shadow-sm);
+  }
+  .ui-btn--primary:hover {
+    background: var(--ui-primary-hover);
+    color: var(--ui-primary-fg);
+    transform: translateY(-1px);
+    box-shadow: var(--ui-shadow-hover-sm);
+  }
+
+  .ui-btn--secondary {
+    background: var(--ui-surface);
+    color: var(--ui-fg);
+    box-shadow: var(--ui-shadow-sm);
+  }
+  .ui-btn--secondary:hover {
+    background: var(--ui-surface-hover);
+    color: var(--ui-fg);
+    transform: translateY(-1px);
+    box-shadow: var(--ui-shadow-hover-sm);
+  }
+
+  .ui-btn--ghost {
+    background: transparent;
+    color: var(--ui-fg);
+  }
+  .ui-btn--ghost:hover {
+    background: var(--ui-surface-hover);
+    transform: translateY(-1px);
+  }
+
+  .ui-btn--quiet {
+    background: var(--ui-surface-muted);
+    color: var(--ui-fg-muted);
+  }
+  .ui-btn--quiet:hover {
+    background: var(--ui-surface-hover);
+    color: var(--ui-fg);
+    transform: translateY(-1px);
+  }
+
+  /* Directional arrow cue */
+  .ui-btn__arrow {
+    display: inline-block;
+    font-size: 0.92em;
+    opacity: 0.72;
+    transition:
+      transform var(--ui-duration-fast) var(--ui-ease),
+      opacity var(--ui-duration-fast) var(--ui-ease);
+  }
+
+  .ui-btn:hover .ui-btn__arrow {
+    opacity: 1;
+  }
+  .ui-btn--arrow-right:hover .ui-btn__arrow {
+    transform: translateX(3px);
+  }
+  .ui-btn--arrow-up-right:hover .ui-btn__arrow {
+    transform: translate(2px, -2px);
+  }
+  .ui-btn--arrow-down:hover .ui-btn__arrow {
+    transform: translateY(2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-btn,
+    .ui-btn__arrow {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>

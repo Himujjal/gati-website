@@ -1,0 +1,49 @@
+---
+/**
+ * SectionHeader — Editorial section header with optional numeric index,
+ * display heading (via `title` prop or `title` slot), and intro copy.
+ */
+export interface Props {
+  /** Optional two-digit section index, e.g. `"01"`. */
+  index?: string;
+  /** Short uppercase eyebrow label. */
+  eyebrow?: string;
+  /** Default heading text (used when no `title` slot is provided). */
+  title?: string;
+  /** `id` attribute placed on the `<h2>` for section `aria-labelledby`. */
+  titleId?: string;
+  /** Supporting intro paragraph aligned beside the heading on wide screens. */
+  description?: string;
+  /** Enables scroll reveal entrance (`data-ui-reveal`). */
+  reveal?: boolean;
+  /** Additional class names. */
+  class?: string;
+}
+
+const {
+  index,
+  eyebrow,
+  title,
+  titleId,
+  description,
+  reveal = false,
+  class: className,
+} = Astro.props;
+
+const hasTitleSlot = Astro.slots.has("title");
+---
+
+<header class:list={["ui-sec-head", className]}>
+  {(index || eyebrow) && (
+    <span class="eyebrow ui-sec-head__eyebrow" data-ui-reveal={reveal ? "" : undefined}>
+      {index && <span class="eyebrow__num">{index}</span>}
+      {eyebrow}
+    </span>
+  )}
+  <div class="section__head ui-sec-head__row" data-ui-reveal={reveal ? "" : undefined}>
+    <h2 class="display" id={titleId}>
+      {hasTitleSlot ? <slot name="title" /> : title}
+    </h2>
+    {description && <p class="section__intro">{description}</p>}
+  </div>
+</header>

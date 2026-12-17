@@ -1,604 +1,808 @@
 /* ==========================================================================
-   Gati — hero MeshGradient background (home page only, decorative)
+   Gati — Subtle Onboarding Gradient Pools + Short Silk Wisps (home page only)
    --------------------------------------------------------------------------
-   Adapted from Paper Shaders MeshGradient:
-     Upstream : https://github.com/paper-design/shaders
-                (@paper-design/shaders v0.0.84, commit
-                 0b37965274993bdc37217cdb70bbbed6360a3b40)
-     Source   : packages/shaders/src/shaders/mesh-gradient.ts and
-                packages/shaders/src/shader-utils.ts (declarePI, rotation2,
-                proceduralHash21) at the pinned commit above.
-     Changes  : TypeScript removed; upstream sizing/rotation uniforms dropped
-                in favour of a minimal fullscreen-triangle vertex shader;
-                rendering loop, theme palettes, and all perf/fallback guards
-                are Gati's own. Fragment-shader logic is upstream's, with
-                u_grainOverlay/u_grainMixer held at 0 for this use, plus
-                Gati additions: centred distortion for this port's 0..1 UV
-                (upstream assumed centred UV), an always-on ambient flow
-                field (u_flowTime, whole-hero travelling waves — the mesh
-                flows with no pointer at all), and pointer disruption
-                (u_pointer* local bulge/rings/highlight near the cursor
-                that relax back into the flow; pointer is never required
-                for motion). All Gati motion is no-op/static under
-                reduced motion.
-
-   Copyright 2026 Paper
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
+   Single-loop dual-canvas animation uniting `gati-app` onboarding/auth
+   (`auth-canvas.web.tsx`) with a soft pointer glass halo:
+     1. Layer A (WebGL2 `[data-airstream-field]`):
+        - Mild drifting warm/cool onboarding radial gradient pools & pointer
+          sunlight-through-glass aura (read from CSS `--ui-airstream-*`).
+        - Premultiplied bottom gradient transparency (`alpha: true`).
+     2. Layer B (2D Canvas `[data-airstream-ribbons]`):
+        - 130 short, whisper-subtle silk wisps aligned to the ~26.4° upward-
+          right trajectory, parting smoothly around `<GatiWing>` & cursor,
+          gently responding to hovered app-demo pillar tabs (`Chat/Tasks/Files/AI`),
+          paired with feathered click ripples and a 2% matte grain tile.
+   Zero external dependencies. Theme-reactive & `prefers-reduced-motion` safe.
    ========================================================================== */
 (function () {
   "use strict";
 
-  var canvas = document.querySelector(".hero__mesh");
-  var hero = canvas ? canvas.closest(".hero--centered") : null;
-  if (!canvas || !hero) return;
+  var container = document.querySelector("[data-ui-airstream]");
+  var glCanvas = container
+    ? container.querySelector("[data-airstream-field]")
+    : document.querySelector(".hero__mesh");
+  var ribbonCanvas = container
+    ? container.querySelector("[data-airstream-ribbons]")
+    : null;
+  var hero = glCanvas ? glCanvas.closest(".hero--centered") : null;
+  if (!hero || (!glCanvas && !ribbonCanvas)) return;
 
+  var markEl = hero.querySelector(".hero__mark");
+  var titleEl = hero.querySelector("#hero-title");
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
-  /* Theme colours, hardcoded from styles.css tokens (hex + alpha):
-     light :root        — --surface #ffffff, --surface-3 #e2ddd5,
-                          --rule #d3cec6, --rule-strong #b8b2a8,
-                          --ink-3 #767470, --ink-2 #626260. No light pool
-                          sits near the cream background colours: every
-                          pool must read as visible shading over the CSS
-                          gradient (deepest pool displays ~165 vs bg ~235).
-     dark  [data-theme] — --surface #1e1d1b, --surface-2 #282724,
-                          --surface-3 #33312e, --rule-strong #4a4742,
-                          --ink-3 #83807b, --ink-2 #9c9a95
-     Five pools per theme with a wider tonal spread and higher alphas than
-     a faint wash, so neighbouring pools stay distinct (the pointer wave
-     reads by shifting pool boundaries). Still monochrome, soft-edged.
-     Order interleaves the extremes so every pool earns its place. */
-  var THEMES = {
-    light: [
-      [255, 255, 255, 0.95],
-      [184, 178, 168, 0.85],
-      [118, 116, 112, 0.52],
-      [ 98,  98,  96, 0.52],
-      [211, 206, 198, 0.85]
-    ],
-    dark: [
-      [156, 154, 149, 0.54],
-      [ 30,  29,  27, 0.96],
-      [ 74,  71,  66, 0.70],
-      [131, 128, 123, 0.52],
-      [ 51,  49,  46, 0.75]
-    ]
-  };
-  /* Soft pool the wave highlights at the cursor (premultiplied mix target
-     in the shader): a deeper taupe on the light hero, a lifted warm grey
-     on the dark hero — contrast against the surrounding mesh in both. */
-  var HIGHLIGHTS = {
-    light: [184, 178, 168, 0.85],
-    dark:  [156, 154, 149, 0.60]
-  };
-  /* Ambient-flow amplitude per theme: light flow must read against the
-     cream background (raised from 1.0 — at 1.0 the light motion was
-     effectively invisible in a real browser); dark pools sit closer
-     together in value, so the same displacement reads fainter — more. */
-  var FLOW_BOOST = { light: 1.35, dark: 1.75 };
-  /* Pointer influence: spot centres lean toward the cursor (u_mouse,
-     MOUSE_MAX in UV units, faded in/out with pointer strength). The wave
-     itself lives in the shader (u_pointer* uniforms) — see FRAG. */
-  var MOUSE_MAX = 0.09;
-  var SPEED = 0.3;             /* spot drift (upstream example is 0.2) */
-  var DISTORTION = 0.55;       /* centred now — less needed than before */
-  var SWIRL = 0.22;
-  var MAX_DPR = 1.5;
-  var MAX_PIXELS = 2400000;    /* soft gradient: downscaling is invisible */
-  /* Ambient-flow clock wrap: 2π·100 seconds. Every flow frequency in the
-     shader is a whole number of cycles per wrap, so wrapping is seamless. */
-  var FLOW_WRAP = 628.3185307179587;
-  var FRAME_MS = 1000 / 30;    /* slow gradient: 30fps is indistinguishable */
-  var MAX_COLORS = 10;         /* upstream meshGradientMeta.maxColorCount */
+  var MAX_DPR = 2.0;
+  var MAX_PIXELS = 2600000;
+  var RIBBON_ANGLE = -0.46;   /* 2D top-down upward-right ~26.4 deg */
+  var RIBBON_COUNT = 130;
+  var TRAIL_POINTS = 12;
 
-  /* ---- Fragment shader: upstream MeshGradient logic (see header) ---- */
-  var FRAG = [
-    "#version 300 es",
-    "precision mediump float;",
-    "uniform float u_time;",
-    "uniform vec4 u_colors[" + MAX_COLORS + "];",
-    "uniform float u_colorsCount;",
-    "uniform float u_distortion;",
-    "uniform float u_swirl;",
-    "uniform vec2 u_mouse;",
-    "uniform vec2 u_pointer;",
-    "uniform float u_pointerStrength;",
-    "uniform float u_pointerWave;",
-    "uniform vec2 u_pointerVel;",
-    "uniform float u_flowTime;",
-    "uniform float u_aspect;",
-    "uniform vec4 u_highlight;",
-    "uniform float u_flowBoost;",
-    "uniform float u_grainMixer;",
-    "uniform float u_grainOverlay;",
-    "in vec2 v_objectUV;",
-    "out vec4 fragColor;",
-    "#define TWO_PI 6.28318530718",
-    "#define PI 3.14159265358979323846",
-    "vec2 rotate(vec2 uv, float th) {",
-    "  return mat2(cos(th), sin(th), -sin(th), cos(th)) * uv;",
-    "}",
-    "float hash21(vec2 p) {",
-    "  p = fract(p * vec2(0.3183099, 0.3678794)) + 0.1;",
-    "  p += dot(p, p + 19.19);",
-    "  return fract(p.x * p.y);",
-    "}",
-    "float valueNoise(vec2 st) {",
-    "  vec2 i = floor(st);",
-    "  vec2 f = fract(st);",
-    "  float a = hash21(i);",
-    "  float b = hash21(i + vec2(1.0, 0.0));",
-    "  float c = hash21(i + vec2(0.0, 1.0));",
-    "  float d = hash21(i + vec2(1.0, 1.0));",
-    "  vec2 u = f * f * (3.0 - 2.0 * f);",
-    "  float x1 = mix(a, b, u.x);",
-    "  float x2 = mix(c, d, u.x);",
-    "  return mix(x1, x2, u.y);",
-    "}",
-    "float noise(vec2 n, vec2 seedOffset) { return valueNoise(n + seedOffset); }",
-    "vec2 getPosition(int i, float t) {",
-    "  float a = float(i) * .37;",
-    "  float b = .6 + fract(float(i) / 3.) * .9;",
-    "  float c = .8 + fract(float(i + 1) / 4.);",
-    "  float x = sin(t * b + a);",
-    "  float y = cos(t * c + a * 1.5);",
-    "  return .5 + .5 * vec2(x, y);",
-    "}",
-    "void main() {",
-    "  vec2 uv = v_objectUV;",
-    "  uv += .5;",
-    "  vec2 grainUV = uv * 1000.;",
-    "  float mixerGrain = 0.;",
-    "  if (u_grainMixer > 0.) {",
-    "    mixerGrain = .4 * u_grainMixer * (noise(grainUV, vec2(0.)) - .5);",
-    "  }",
-    "  const float firstFrameOffset = 41.5;",
-    "  float t = .5 * (u_time + firstFrameOffset);",
-    "  /* Gati: centred radius/distortion for this port's 0..1 UV. Upstream",
-    "     assumed centred (-.5...5) UV; with 0..1 UV its length(uv-.5) after",
-    "     the +.5 shift measured distance from one corner, so distortion",
-    "     (and swirl) anchored to that corner and died across the rest of",
-    "     the hero. nUV restores plain 0..1 coordinates throughout. */",
-    "  vec2 nUV = uv - vec2(.5);",
-    "  float radius = smoothstep(0., 1., length(nUV - vec2(.5)) * .7071);",
-    "  float center = 1. - radius;",
-    "  for (float i = 1.; i <= 2.; i++) {",
-    "    nUV = uv - vec2(.5);",
-    "    uv.x += u_distortion * center / i * sin(t + i * .4 * smoothstep(.0, 1., nUV.y)) * cos(.2 * t + i * 2.4 * smoothstep(.0, 1., nUV.y));",
-    "    nUV.x = uv.x - .5;",
-    "    uv.y += u_distortion * center / i * cos(t + i * 2. * smoothstep(.0, 1., nUV.x));",
-    "  }",
-    "  vec2 uvRotated = uv;",
-    "  uvRotated -= vec2(.5);",
-    "  float angle = 3. * u_swirl * radius;",
-    "  uvRotated = rotate(uvRotated, -angle);",
-    "  uvRotated += vec2(.5);",
-    "  /* Gati ambient flow + pointer disruption. Flow (always on while",
-    "     playing): a slow churn plus two travelling waves and a fine ripple",
-    "     displace the field across the WHOLE hero in aspect-corrected",
-    "     coordinates, with only a gentle symmetric edge fade, driven by",
-    "     u_flowTime — a clock that always advances, pointer or not, so the",
-    "     mesh flows at rest and under touch. Disruption (pointer only): a",
-    "     local bulge and agitation rings near the cursor, stronger with",
-    "     movement speed (u_pointerWave), exponentially local, relaxing",
-    "     back into the ambient flow as the cursor rests or leaves. */",
-    "  vec2 corr = vec2(u_aspect, 1.);",
-    "  float ft = u_flowTime;",
-    "  vec2 heroCentre = vec2(.5);",
-    "  float churn = (.05 * sin(ft * .21) + .03 * sin(ft * .13 + 1.3)) * u_flowBoost;",
-    "  uvRotated = heroCentre + rotate((uvRotated - heroCentre) * corr, churn) / corr;",
-    "  vec2 p = uvRotated * corr;",
-    "  float edgeFade = min(min(uvRotated.x, 1. - uvRotated.x), min(uvRotated.y, 1. - uvRotated.y));",
-    "  edgeFade = smoothstep(0., .16, edgeFade);",
-    "  float w1 = sin((p.x * .9 + p.y * .35) * 6.2831 - ft * .85);",
-    "  float w2 = sin((p.x * -.55 + p.y * 1.05) * 6.2831 + ft * .62);",
-    "  float w3 = sin((p.x * 1.7 - p.y * 1.2) * 6.2831 - ft * 1.25);",
-    "  vec2 flowCorr = (vec2(.94, .34) * w1 * .020 + vec2(.42, .91) * w2 * .016 + vec2(.7, -.7) * w3 * .006) * edgeFade * u_flowBoost;",
-    "  uvRotated += flowCorr / corr;",
-    "  float pointerGlow = 0.;",
-    "  if (u_pointerStrength > 0.002) {",
-    "    vec2 waveCenter = u_pointer - u_pointerVel * 0.045;",
-    "    vec2 delta = (uvRotated - waveCenter) * corr;",
-    "    float d = length(delta);",
-    "    pointerGlow = exp(-d * d * 14.);",
-    "    vec2 dir = d > 0.0001 ? (delta / d) / corr : vec2(0.);",
-    "    float ring = sin(d * 34. - ft * 7.) * exp(-d * 3.2);",
-    "    float stir = sin(d * 20. + ft * 3.5) * exp(-d * 2.2);",
-    "    float amp = (0.010 + 0.040 * u_pointerWave) * u_pointerStrength;",
-    "    uvRotated += dir * (ring * amp * .7 + stir * amp * .5 + pointerGlow * .020 * u_pointerStrength);",
-    "  }",
-    "  vec3 color = vec3(0.);",
-    "  float opacity = 0.;",
-    "  float totalWeight = 0.;",
-    "  for (int i = 0; i < " + MAX_COLORS + "; i++) {",
-    "    if (i >= int(u_colorsCount)) break;",
-    "    vec2 pos = getPosition(i, t) + mixerGrain + u_mouse;",
-    "    vec3 colorFraction = u_colors[i].rgb * u_colors[i].a;",
-    "    float opacityFraction = u_colors[i].a;",
-    "    float dist = length(uvRotated - pos);",
-    "    dist = pow(dist, 3.5);",
-    "    float weight = 1. / (dist + 1e-3);",
-    "    color += colorFraction * weight;",
-    "    opacity += opacityFraction * weight;",
-    "    totalWeight += weight;",
-    "  }",
-    "  color /= max(1e-4, totalWeight);",
-    "  opacity /= max(1e-4, totalWeight);",
-    "  if (u_grainOverlay > 0.) {",
-    "    float grainOverlay = valueNoise(rotate(grainUV, 1.) + vec2(3.));",
-    "    grainOverlay = mix(grainOverlay, valueNoise(rotate(grainUV, 2.) + vec2(-1.)), .5);",
-    "    grainOverlay = pow(grainOverlay, 1.3);",
-    "    float grainOverlayV = grainOverlay * 2. - 1.;",
-    "    vec3 grainOverlayColor = vec3(step(0., grainOverlayV));",
-    "    float grainOverlayStrength = (u_grainOverlay <= 1. ? u_grainOverlay : sqrt(u_grainOverlay)) * abs(grainOverlayV);",
-    "    grainOverlayStrength = pow(grainOverlayStrength, .8);",
-    "    color = mix(color, grainOverlayColor, min(1., .35 * grainOverlayStrength));",
-    "    opacity += .5 * grainOverlayStrength;",
-    "  }",
-    "  opacity = clamp(opacity, 0., 1.);",
-    "  /* Gati: travelling flow shading — the ambient waves gently",
-    "     lighten/darken the field as they pass, so the flow reads even",
-    "     where neighbouring pools are close in value (notably light mode",
-    "     against cream). Same waves/phase as the displacement above. */",
-    "  color *= 1.0 + (w1 * .6 + w3 * .4) * edgeFade * .08 * u_flowBoost;",
-    "  /* Gati: pool of highlighted mesh at the cursor (premultiplied",
-    "     mix, matching the spot weighting above). */",
-    "  if (pointerGlow > 0.001) {",
-    "    float hAmt = clamp(pointerGlow * u_pointerStrength * 0.60, 0., 0.60);",
-    "    color = mix(color, u_highlight.rgb * u_highlight.a, hAmt);",
-    "    opacity = mix(opacity, u_highlight.a, hAmt);",
-    "  }",
-    "  fragColor = vec4(color, opacity);",
-    "}"
-  ].join("\n");
-
-  /* Minimal fullscreen-triangle vertex shader (Gati addition — replaces
-     upstream's sizing-uniform vertex, unneeded when the canvas exactly
-     fills the hero). v_objectUV is plain 0..1 canvas UV. */
-  var VERT = [
-    "#version 300 es",
-    "layout(location = 0) in vec2 a_pos;",
-    "out vec2 v_objectUV;",
-    "void main() {",
-    "  v_objectUV = a_pos * 0.5 + 0.5;",
-    "  gl_Position = vec4(a_pos, 0.0, 1.0);",
-    "}"
-  ].join("\n");
-
-  var gl = null;
-  var program = null;
-  var U = {};
-  var ok = false;
-
-  function fail() {
-    ok = false;
-    canvas.classList.remove("is-live"); /* stays hidden; CSS gradient carries */
+  function isDarkTheme() {
+    var attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return darkQuery.matches;
   }
 
-  function compile(type, src) {
-    var sh = gl.createShader(type);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      gl.deleteShader(sh);
+  function parseCssColor(str, fallbackRgb) {
+    if (!str) return fallbackRgb;
+    var s = str.trim();
+    if (s.charAt(0) === "#") {
+      var h = s.slice(1);
+      if (h.length === 3) {
+        return [
+          parseInt(h.charAt(0) + h.charAt(0), 16),
+          parseInt(h.charAt(1) + h.charAt(1), 16),
+          parseInt(h.charAt(2) + h.charAt(2), 16)
+        ];
+      }
+      if (h.length >= 6) {
+        return [
+          parseInt(h.slice(0, 2), 16),
+          parseInt(h.slice(2, 4), 16),
+          parseInt(h.slice(4, 6), 16)
+        ];
+      }
+    }
+    var m = s.match(/rgba?\((\d+)[\s,]+(\d+)[\s,]+(\d+)/i);
+    if (m) return [Number(m[1]), Number(m[2]), Number(m[3])];
+    return fallbackRgb;
+  }
+
+  function rgbaStr(rgb, a) {
+    return "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + Math.max(0, Math.min(1, a)).toFixed(4) + ")";
+  }
+
+  function isInteractiveTarget(target) {
+    if (!target || typeof target.closest !== "function") return false;
+    return Boolean(target.closest("a, button, input, textarea, select, label, [role='tab'], [role='button']"));
+  }
+
+  function pillarBlendTargets(pillar) {
+    if (pillar === "chat") return { waveAmp: 1, parallelBias: 0, layerLock: 0, radialPull: 0 };
+    if (pillar === "projects") return { waveAmp: 0, parallelBias: 1, layerLock: 0, radialPull: 0 };
+    if (pillar === "files") return { waveAmp: 0, parallelBias: 0, layerLock: 1, radialPull: 0 };
+    if (pillar === "ai") return { waveAmp: 0, parallelBias: 0, layerLock: 0, radialPull: 1 };
+    return { waveAmp: 0, parallelBias: 0, layerLock: 0, radialPull: 0 };
+  }
+
+  /* ── WebGL2 Setup (Layer A) ──────────────────────────────────────────────── */
+  var VERT_SRC = [
+    "#version 300 es",
+    "precision highp float;",
+    "const vec2 POS[3] = vec2[3](",
+    "  vec2(-1.0, -1.0),",
+    "  vec2( 3.0, -1.0),",
+    "  vec2(-1.0,  3.0)",
+    ");",
+    "out vec2 v_uv;",
+    "void main() {",
+    "  vec2 p = POS[gl_VertexID];",
+    "  v_uv = p * 0.5 + 0.5;",
+    "  gl_Position = vec4(p, 0.0, 1.0);",
+    "}"
+  ].join("\n");
+
+  var FRAG_SRC = [
+    "#version 300 es",
+    "precision highp float;",
+    "",
+    "in vec2 v_uv;",
+    "out vec4 fragColor;",
+    "",
+    "uniform vec2  u_res;",
+    "uniform float u_time;",
+    "uniform float u_theme;",
+    "uniform vec2  u_mouse;",
+    "uniform float u_hover;",
+    "uniform vec2  u_focal;",
+    "uniform vec3  u_warm;",
+    "uniform vec3  u_cool;",
+    "",
+    "float hash12(vec2 p) {",
+    "  vec3 p3 = fract(vec3(p.xyx) * 0.1031);",
+    "  p3 += dot(p3, p3.yzx + 33.33);",
+    "  return fract((p3.x + p3.y) * p3.z);",
+    "}",
+    "",
+    "void main() {",
+    "  float aspect = u_res.x / max(u_res.y, 1.0);",
+    "  vec2 uv = v_uv;",
+    "",
+    "  /* ── Mild drifting onboarding gradient pools ────────────────────────── */",
+    "  float maxSpan = max(aspect, 1.0);",
+    "  vec2 p1 = vec2(0.24 * aspect + sin(u_time * 0.22) * 0.045 * aspect, 0.68 - cos(u_time * 0.18) * 0.038);",
+    "  float d1 = length(vec2(uv.x * aspect, uv.y) - p1) / (0.62 * maxSpan);",
+    "  float w1 = pow(clamp(1.0 - d1, 0.0, 1.0), 2.1);",
+    "",
+    "  vec2 p2 = vec2(0.78 * aspect + cos(u_time * 0.19) * 0.040 * aspect, 0.32 - sin(u_time * 0.24) * 0.034);",
+    "  float d2 = length(vec2(uv.x * aspect, uv.y) - p2) / (0.58 * maxSpan);",
+    "  float w2 = pow(clamp(1.0 - d2, 0.0, 1.0), 2.0);",
+    "",
+    "  vec2 p3 = vec2(u_focal.x * aspect + sin(u_time * 0.30) * 0.015, u_focal.y - cos(u_time * 0.26) * 0.015);",
+    "  float d3 = length(vec2(uv.x * aspect, uv.y) - p3) / (0.44 * maxSpan);",
+    "  float w3 = pow(clamp(1.0 - d3, 0.0, 1.0), 2.2);",
+    "",
+    "  float dPtr = length(vec2(uv.x * aspect, uv.y) - vec2(u_mouse.x * aspect, u_mouse.y)) / 0.26;",
+    "  float wPtr = pow(clamp(1.0 - dPtr, 0.0, 1.0), 2.2) * u_hover;",
+    "",
+    "  /* Light ground + mild onboarding pools */",
+    "  vec3 lBg   = vec3(0.9608, 0.9451, 0.9255); /* #f5f1ec */",
+    "  vec3 lCard = vec3(1.0000, 1.0000, 1.0000);",
+    "",
+    "  vec3 lightCol = lBg;",
+    "  lightCol = mix(lightCol, u_warm, w1 * 0.072);",
+    "  lightCol = mix(lightCol, u_cool, w2 * 0.036);",
+    "  lightCol = mix(lightCol, lCard,  w3 * 0.42);",
+    "  lightCol = mix(lightCol, lCard,  wPtr * 0.22);",
+    "",
+    "  /* Softened Dark ground + quiet onboarding pools */",
+    "  vec3 dBg   = vec3(0.0863, 0.0824, 0.0745); /* #161513 */",
+    "  vec3 dSec  = vec3(0.1490, 0.1451, 0.1294); /* #262521 */",
+    "  vec3 dAsh  = vec3(0.6078, 0.5882, 0.5569); /* #9b968e */",
+    "",
+    "  vec3 darkCol = dBg;",
+    "  darkCol = mix(darkCol, dAsh,  w1 * 0.050);",
+    "  darkCol = mix(darkCol, dSec,  w2 * 0.38);",
+    "  darkCol = mix(darkCol, dAsh,  w3 * 0.045);",
+    "  darkCol = mix(darkCol, dAsh,  wPtr * 0.038);",
+    "",
+    "  vec3 col = mix(lightCol, darkCol, u_theme);",
+    "  float endAlpha = smoothstep(0.0, 0.26, uv.y);",
+    "",
+    "  float dither = (hash12(gl_FragCoord.xy + fract(u_time) * 17.3) - 0.5) / 255.0;",
+    "  vec3 outRgb = clamp(col + dither, 0.0, 1.0);",
+    "  fragColor = vec4(outRgb * endAlpha, endAlpha);",
+    "}"
+  ].join("\n");
+
+  function compileShader(glCtx, type, source) {
+    var shader = glCtx.createShader(type);
+    if (!shader) return null;
+    glCtx.shaderSource(shader, source);
+    glCtx.compileShader(shader);
+    if (!glCtx.getShaderParameter(shader, glCtx.COMPILE_STATUS)) {
+      console.warn("[hero-mesh] Shader compile error:", glCtx.getShaderInfoLog(shader));
+      glCtx.deleteShader(shader);
       return null;
     }
-    return sh;
+    return shader;
   }
 
-  function initGL() {
-    try {
-      gl = canvas.getContext("webgl2", {
-        alpha: true, antialias: false, depth: false, stencil: false,
-        powerPreference: "low-power", preserveDrawingBuffer: false
-      });
-    } catch (e) { gl = null; }
-    if (!gl) return false;
-
-    var vs = compile(gl.VERTEX_SHADER, VERT);
-    var fs = compile(gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return false;
-
-    program = gl.createProgram();
-    gl.attachShader(program, vs);
-    gl.attachShader(program, fs);
-    gl.linkProgram(program);
-    gl.deleteShader(vs);
-    gl.deleteShader(fs);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
-
-    ["u_time", "u_colors[0]", "u_colorsCount", "u_distortion", "u_swirl",
-     "u_grainMixer", "u_grainOverlay", "u_mouse", "u_pointer",
-     "u_pointerStrength", "u_pointerWave", "u_pointerVel", "u_flowTime",
-     "u_aspect", "u_highlight", "u_flowBoost"].forEach(function (name) {
-      U[name] = gl.getUniformLocation(program, name);
-    });
-
-    var buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    gl.useProgram(program);
-    return true;
+  function createProgram(glCtx, vsSrc, fsSrc) {
+    var vs = compileShader(glCtx, glCtx.VERTEX_SHADER, vsSrc);
+    var fs = compileShader(glCtx, glCtx.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) {
+      if (vs) gl.deleteShader(vs);
+      if (fs) gl.deleteShader(fs);
+      return null;
+    }
+    var prog = glCtx.createProgram();
+    if (!prog) return null;
+    glCtx.attachShader(prog, vs);
+    glCtx.attachShader(prog, fs);
+    glCtx.linkProgram(prog);
+    glCtx.deleteShader(vs);
+    glCtx.deleteShader(fs);
+    if (!glCtx.getProgramParameter(prog, glCtx.LINK_STATUS)) {
+      console.warn("[hero-mesh] Program link error:", glCtx.getProgramInfoLog(prog));
+      glCtx.deleteProgram(prog);
+      return null;
+    }
+    return prog;
   }
 
-  function currentTheme() {
-    var t = document.documentElement.getAttribute("data-theme");
-    if (t === "light" || t === "dark") return t;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  var gl = glCanvas
+    ? glCanvas.getContext("webgl2", {
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        preserveDrawingBuffer: true,
+        powerPreference: "high-performance"
+      })
+    : null;
+
+  var program = gl ? createProgram(gl, VERT_SRC, FRAG_SRC) : null;
+  var vao = program ? gl.createVertexArray() : null;
+  var uLoc = program
+    ? {
+        res: gl.getUniformLocation(program, "u_res"),
+        time: gl.getUniformLocation(program, "u_time"),
+        theme: gl.getUniformLocation(program, "u_theme"),
+        mouse: gl.getUniformLocation(program, "u_mouse"),
+        hover: gl.getUniformLocation(program, "u_hover"),
+        focal: gl.getUniformLocation(program, "u_focal"),
+        warm: gl.getUniformLocation(program, "u_warm"),
+        cool: gl.getUniformLocation(program, "u_cool")
+      }
+    : null;
+
+  /* ── 2D Ribbon Context + Matte Grain (Layer B) ──────────────────────────── */
+  var rCtx = ribbonCanvas ? ribbonCanvas.getContext("2d") : null;
+
+  function createMatteGrainPattern(ctx2d, grainRgb, isDark) {
+    var tile = document.createElement("canvas");
+    tile.width = 128;
+    tile.height = 128;
+    var tctx = tile.getContext("2d");
+    if (!tctx) return null;
+    for (var i = 0; i < 420; i++) {
+      var gx = Math.floor(Math.random() * 128);
+      var gy = Math.floor(Math.random() * 128);
+      var a = isDark ? 0.006 + Math.random() * 0.008 : 0.009 + Math.random() * 0.011;
+      tctx.fillStyle = rgbaStr(grainRgb, a);
+      tctx.fillRect(gx, gy, 1, 1);
+    }
+    return ctx2d.createPattern(tile, "repeat");
   }
 
-  function applyColors() {
-    if (!ok) return;
-    var cols = THEMES[currentTheme()] || THEMES.light;
-    var data = new Float32Array(MAX_COLORS * 4);
-    cols.forEach(function (c, i) {
-      data[i * 4] = c[0] / 255;
-      data[i * 4 + 1] = c[1] / 255;
-      data[i * 4 + 2] = c[2] / 255;
-      data[i * 4 + 3] = c[3];
-    });
-    gl.uniform4fv(U["u_colors[0]"], data);
-    gl.uniform1f(U.u_colorsCount, cols.length);
-    gl.uniform1f(U.u_distortion, DISTORTION);
-    gl.uniform1f(U.u_swirl, SWIRL);
-    gl.uniform1f(U.u_grainMixer, 0);
-    gl.uniform1f(U.u_grainOverlay, 0);
-    var hl = HIGHLIGHTS[currentTheme()] || HIGHLIGHTS.light;
-    gl.uniform4f(U.u_highlight, hl[0] / 255, hl[1] / 255, hl[2] / 255, hl[3]);
-    gl.uniform1f(U.u_flowBoost, FLOW_BOOST[currentTheme()] || 1);
-    setAspect();
+  function createSilkRibbon(w, h, scatter) {
+    var x = scatter ? Math.random() * w : -40 - Math.random() * 80;
+    var y = scatter ? Math.random() * h : Math.random() * (h + 160) - 40;
+    return {
+      x: x,
+      y: y,
+      xs: [x],
+      ys: [y],
+      speed: 1.3 + Math.random() * 1.8,
+      width: 0.65 + Math.random() * 0.85,
+      alpha: 0.14 + Math.random() * 0.28,
+      phaseOffset: Math.random() * Math.PI * 2,
+      accent: Math.random() < 0.25
+    };
   }
 
-  /* Hero aspect (width/height) keeps flow waves and rings round. */
-  function setAspect() {
-    if (!ok) return;
-    var w = hero.clientWidth, h = hero.clientHeight;
-    if (!w || !h) return;
-    gl.uniform1f(U.u_aspect, Math.max(0.5, Math.min(3, w / h)));
+  var ribbons = [];
+  var ripples = [];
+  var baseCos = Math.cos(RIBBON_ANGLE);
+  var baseSin = Math.sin(RIBBON_ANGLE);
+  var grainDarkMode = null;
+  var grainPattern = null;
+
+  /* ── Shared Runtime State ────────────────────────────────────────────────── */
+  var state = {
+    cssW: 0,
+    cssH: 0,
+    glW: 0,
+    glH: 0,
+    dpr: 1,
+    time: 0.0,
+    theme: isDarkTheme() ? 1.0 : 0.0,
+    targetTheme: isDarkTheme() ? 1.0 : 0.0,
+    mouseX: 0.5,
+    mouseY: 0.5,
+    targetMouseX: 0.5,
+    targetMouseY: 0.5,
+    hover: 0.0,
+    targetHover: 0.0,
+    focalX: 0.5,
+    focalY: 0.72,
+    focalCssX: 0,
+    focalCssY: 0,
+    titleCssY: 0,
+    titleHalfW: 220,
+    activePillar: null,
+    waveBlend: 0,
+    parallelBlend: 0,
+    layerBlend: 0,
+    radialBlend: 0,
+    warmRgb: [251, 191, 36],
+    coolRgb: [37, 99, 235],
+    visible: true,
+    rafId: 0,
+    lastTs: 0,
+    frames: 0,
+    liveMarked: false
+  };
+
+  function syncCssTokens() {
+    var target = container || hero;
+    var cs = window.getComputedStyle(target);
+    state.warmRgb = parseCssColor(cs.getPropertyValue("--ui-airstream-warm"), [251, 191, 36]);
+    state.coolRgb = parseCssColor(cs.getPropertyValue("--ui-airstream-cool"), [37, 99, 235]);
   }
 
   function resize() {
-    var w = hero.clientWidth, h = hero.clientHeight;
-    if (!w || !h) return;
+    var rect = hero.getBoundingClientRect();
+    var cssW = Math.max(1, Math.round(rect.width));
+    var cssH = Math.max(1, Math.round(rect.height));
     var dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-    var cw = Math.round(w * dpr), ch = Math.round(h * dpr);
-    var pixels = cw * ch;
-    if (pixels > MAX_PIXELS) {
-      var scale = Math.sqrt(MAX_PIXELS / pixels);
-      cw = Math.max(1, Math.floor(cw * scale));
-      ch = Math.max(1, Math.floor(ch * scale));
+
+    state.cssW = cssW;
+    state.cssH = cssH;
+    state.dpr = dpr;
+
+    if (glCanvas) {
+      var pxW = Math.round(cssW * dpr);
+      var pxH = Math.round(cssH * dpr);
+      if (pxW * pxH > MAX_PIXELS) {
+        var scale = Math.sqrt(MAX_PIXELS / (pxW * pxH));
+        pxW = Math.max(1, Math.round(pxW * scale));
+        pxH = Math.max(1, Math.round(pxH * scale));
+      }
+      if (glCanvas.width !== pxW || glCanvas.height !== pxH) {
+        glCanvas.width = pxW;
+        glCanvas.height = pxH;
+      }
+      state.glW = pxW;
+      state.glH = pxH;
     }
-    if (canvas.width !== cw || canvas.height !== ch) {
-      canvas.width = cw;
-      canvas.height = ch;
-    }
-    if (ok) {
-      gl.viewport(0, 0, cw, ch);
-      setAspect();
-    }
-  }
 
-  function draw(time) {
-    if (!ok) return;
-    gl.uniform1f(U.u_time, time);
-    gl.uniform2f(U.u_mouse, mouse.x, mouse.y);
-    gl.uniform2f(U.u_pointer, pointerUV.x, pointerUV.y);
-    gl.uniform1f(U.u_pointerStrength, pointerStrength);
-    gl.uniform1f(U.u_pointerWave, pointerWave);
-    gl.uniform2f(U.u_pointerVel,
-      Math.max(-2, Math.min(2, pointerVel.x)),
-      Math.max(-2, Math.min(2, pointerVel.y)));
-    gl.uniform1f(U.u_flowTime, flowTime);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    canvas.classList.add("is-live");
-  }
-
-  /* ---- Play/pause plumbing: IO + visibility + FRAME_MS pacing ---- */
-  var raf = 0, lastDraw = 0, elapsed = 0;
-  var inView = true;
-
-  /* Pointer disruption only: raw pointer is stored on pointermove and
-     converted to a UV target once per drawn frame (one rect read per
-     frame). pointerUV chases it with a ~120ms time constant, pointerVel
-     tracks its smoothed velocity (UV/sec), pointerStrength fades in on
-     entry and decays more slowly on exit, and pointerWave (movement
-     energy) rises quickly with speed then settles over ~0.5s when the
-     cursor rests — the disruption relaxes back into the ambient flow
-     (flowTime, advanced unconditionally in frame()) rather than the
-     mesh going still. All constants are time constants (tau), applied
-     frame-rate independently. Inactive pointer holds the last UV;
-     strength/wave/velocity ease to 0 and the flow continues without it. */
-  var pointer = { x: 0, y: 0, active: false };
-  var pointerFresh = false; /* snap on (re-)entry instead of sweeping in */
-  var pointerUV = { x: 0.5, y: 0.5 };
-  var pointerVel = { x: 0, y: 0 };
-  var pointerStrength = 0;
-  var pointerWave = 0;
-  var flowTime = 0; /* ambient-flow clock (real seconds, FLOW_WRAP-cycled);
-                       advances every drawn frame, pointer or not */
-  var mouse = { x: 0, y: 0 }; /* legacy spot lean, derived from pointerUV */
-
-  function chase(current, target, dt, tau) {
-    return current + (target - current) * (1 - Math.exp(-dt / tau));
-  }
-
-  function updatePointer(dt) {
-    var tx = pointerUV.x, ty = pointerUV.y;
-    if (pointer.active) {
-      var r = hero.getBoundingClientRect();
-      if (r.width && r.height) {
-        tx = Math.max(0, Math.min(1, (pointer.x - r.left) / r.width));
-        ty = 1 - Math.max(0, Math.min(1, (pointer.y - r.top) / r.height));
+    if (ribbonCanvas) {
+      var rW = Math.max(1, Math.floor(cssW * dpr));
+      var rH = Math.max(1, Math.floor(cssH * dpr));
+      if (ribbonCanvas.width !== rW || ribbonCanvas.height !== rH) {
+        ribbonCanvas.width = rW;
+        ribbonCanvas.height = rH;
       }
     }
-    if (pointerFresh) {
-      pointerUV.x = tx;
-      pointerUV.y = ty;
-      pointerVel.x = 0;
-      pointerVel.y = 0;
-      pointerFresh = false;
-    } else if (dt > 0) {
-      var px = pointerUV.x, py = pointerUV.y;
-      pointerUV.x = chase(px, tx, dt, 0.12);
-      pointerUV.y = chase(py, ty, dt, 0.12);
-      pointerVel.x = chase(pointerVel.x, (pointerUV.x - px) / dt, dt, 0.16);
-      pointerVel.y = chase(pointerVel.y, (pointerUV.y - py) / dt, dt, 0.16);
+
+    if (markEl) {
+      var mr = markEl.getBoundingClientRect();
+      state.focalCssX = (mr.left - rect.left) + mr.width * 0.5;
+      state.focalCssY = (mr.top - rect.top) + mr.height * 0.5;
+      state.focalX = Math.max(0.1, Math.min(0.9, state.focalCssX / cssW));
+      state.focalY = Math.max(0.1, Math.min(0.95, 1.0 - state.focalCssY / cssH));
+    } else {
+      state.focalCssX = cssW * 0.5;
+      state.focalCssY = cssH * 0.24;
+      state.focalX = 0.5;
+      state.focalY = 0.76;
     }
-    var targetStrength =
-      (pointer.active && !reduceMotion.matches) ? 1 : 0;
-    pointerStrength = chase(pointerStrength, targetStrength, dt,
-      targetStrength > pointerStrength ? 0.22 : 0.45);
-    if (pointerStrength < 0.001 && !targetStrength) pointerStrength = 0;
-    var speed = Math.sqrt(
-      pointerVel.x * pointerVel.x + pointerVel.y * pointerVel.y);
-    var targetWave = pointer.active ? Math.min(1, speed / 1.1) : 0;
-    pointerWave = chase(pointerWave, targetWave, dt,
-      targetWave > pointerWave ? 0.12 : 0.55);
-    /* Spot lean follows the same smoothed cursor, faded by strength. */
-    mouse.x = (pointerUV.x - 0.5) * 2 * MOUSE_MAX * pointerStrength;
-    mouse.y = (pointerUV.y - 0.5) * 2 * MOUSE_MAX * pointerStrength;
+
+    if (titleEl) {
+      var tr = titleEl.getBoundingClientRect();
+      state.titleCssY = (tr.top - rect.top) + tr.height * 0.5;
+      state.titleHalfW = Math.max(160, tr.width * 0.54);
+    } else {
+      state.titleCssY = cssH * 0.34;
+      state.titleHalfW = 220;
+    }
+
+    if (!ribbons.length && rCtx) {
+      for (var i = 0; i < RIBBON_COUNT; i++) {
+        ribbons.push(createSilkRibbon(cssW, cssH, true));
+      }
+      /* Pre-warm ribbon trails so full tapered tails render from frame 1 */
+      for (var wStep = 0; wStep < 14; wStep++) {
+        renderRibbons(0.016, true, true);
+      }
+    }
+
+    syncCssTokens();
   }
 
-  function frame(now) {
-    raf = requestAnimationFrame(frame);
-    if (now - lastDraw < FRAME_MS) return;
-    /* Real time since the last drawn frame. (Previously measured from the
-       previous animation tick, which discarded the skipped tick's time
-       and ran every ambient clock at half speed.) */
-    var dt = Math.max(0.001, Math.min(0.1, (now - lastDraw) / 1000));
-    lastDraw = now;
-    elapsed += dt * SPEED;
-    flowTime += dt; /* ambient flow: unconditional, pointer or not */
-    if (flowTime > FLOW_WRAP) flowTime -= FLOW_WRAP;
-    updatePointer(dt);
-    draw(elapsed);
+  function renderWebGL() {
+    if (!gl || !program || state.glW <= 0 || state.glH <= 0) return;
+    gl.viewport(0, 0, state.glW, state.glH);
+    gl.clearColor(0.0, 0.0, 0.0, 0.0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(program);
+    gl.bindVertexArray(vao);
+    gl.uniform2f(uLoc.res, state.glW, state.glH);
+    gl.uniform1f(uLoc.time, state.time);
+    gl.uniform1f(uLoc.theme, state.theme);
+    gl.uniform2f(uLoc.mouse, state.mouseX, state.mouseY);
+    gl.uniform1f(uLoc.hover, state.hover);
+    gl.uniform2f(uLoc.focal, state.focalX, state.focalY);
+    gl.uniform3f(uLoc.warm, state.warmRgb[0] / 255, state.warmRgb[1] / 255, state.warmRgb[2] / 255);
+    gl.uniform3f(uLoc.cool, state.coolRgb[0] / 255, state.coolRgb[1] / 255, state.coolRgb[2] / 255);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.bindVertexArray(null);
   }
 
-  function sync() {
-    var shouldPlay = ok && inView && !document.hidden && !reduceMotion.matches;
-    if (shouldPlay && !raf) {
-      lastDraw = 0;
-      raf = requestAnimationFrame(frame);
-    } else if (!shouldPlay && raf) {
-      cancelAnimationFrame(raf);
-      raf = 0;
+  function renderRibbons(dt, animate, dryRun) {
+    if (!rCtx || state.cssW <= 0 || state.cssH <= 0) return;
+
+    var w = state.cssW;
+    var h = state.cssH;
+    var dpr = state.dpr;
+    var isDark = state.theme >= 0.5;
+    var isWide = w >= 768;
+
+    var inkRgb = isDark ? [226, 221, 213] : [17, 17, 17];
+    var mutedRgb = isDark ? [168, 162, 152] : [98, 98, 96];
+    var waveRgb = isDark ? [155, 150, 142] : [211, 206, 198];
+
+    if (grainDarkMode !== isDark) {
+      grainDarkMode = isDark;
+      grainPattern = createMatteGrainPattern(rCtx, mutedRgb, isDark);
+    }
+
+    var ptrCssX = state.mouseX * w;
+    var ptrCssY = (1.0 - state.mouseY) * h;
+    var ptrActive = state.hover > 0.02 && !reduceMotion.matches;
+
+    var focalX = state.focalCssX;
+    var focalY = state.focalCssY;
+    var foilRx = isWide ? 115 : 68;
+    var foilRy = isWide ? 62 : 38;
+
+    if (!dryRun) {
+      rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rCtx.clearRect(0, 0, w, h);
+    }
+
+    var themeScale = isDark ? 0.50 : 0.65;
+    var maxCap = isDark ? 0.16 : 0.24;
+    var waveBlend = state.waveBlend;
+    var parallelBlend = state.parallelBlend;
+    var layerBlend = state.layerBlend;
+    var radialBlend = state.radialBlend;
+
+    for (var i = 0; i < ribbons.length; i++) {
+      var r = ribbons[i];
+      var vx = baseCos;
+      var vy = baseSin;
+      var speedBoost = 1.0;
+
+      /* Subtle pillar lens modulation when hovering/focusing Chat/Tasks/Files/AI tabs */
+      if (waveBlend > 0.01) {
+        var wave = Math.sin(r.x * 0.016 - state.time * 2.4 + r.phaseOffset) * 0.55;
+        vx += -baseSin * wave * waveBlend;
+        vy += baseCos * wave * waveBlend;
+      }
+      if (parallelBlend > 0.01) {
+        var band = Math.round(r.y / 44) * 44;
+        vy += (band - r.y) * 0.016 * parallelBlend;
+      }
+      if (layerBlend > 0.01) {
+        vx = vx * (1 - layerBlend * 0.7) + 1.0 * (layerBlend * 0.7);
+        vy = vy * (1 - layerBlend * 0.85);
+      }
+      if (radialBlend > 0.01) {
+        var tx = focalX - r.x;
+        var ty = focalY - r.y;
+        var td = Math.hypot(tx, ty) || 1;
+        vx = vx * (1 - radialBlend * 0.48) + (tx / td) * (radialBlend * 0.55);
+        vy = vy * (1 - radialBlend * 0.48) + (ty / td) * (radialBlend * 0.55);
+      }
+
+      /* Smooth airfoil deflection around the GatiWing focal mark */
+      var dxWing = (r.x - focalX) / foilRx;
+      var dyWing = (r.y - focalY) / foilRy;
+      var wingDistSq = dxWing * dxWing + dyWing * dyWing;
+      if (wingDistSq < 4.5 && wingDistSq > 0.08) {
+        var wingDist = Math.sqrt(wingDistSq);
+        var repel = (1.0 / Math.max(0.5, wingDistSq)) * 0.42;
+        vx += (dxWing / wingDist) * repel;
+        vy += (dyWing / wingDist) * repel;
+        speedBoost += Math.min(0.85, repel * 0.78);
+      }
+
+      /* Silky cursor fluid deflection + swirl from auth-canvas.web.tsx */
+      if (ptrActive) {
+        var dxPtr = r.x - ptrCssX;
+        var dyPtr = r.y - ptrCssY;
+        var ptrDist = Math.hypot(dxPtr, dyPtr);
+        if (ptrDist < 185 && ptrDist > 4) {
+          var influence = Math.pow(1.0 - ptrDist / 185, 2) * state.hover;
+          vx += (-dyPtr / ptrDist) * influence * 1.2 + (dxPtr / ptrDist) * influence * 0.35;
+          vy += (dxPtr / ptrDist) * influence * 1.2 + (dyPtr / ptrDist) * influence * 0.35;
+          speedBoost += influence * 0.75;
+        }
+      }
+
+      /* Gentle ripple nudge */
+      for (var sIdx = 0; sIdx < ripples.length; sIdx++) {
+        var sw = ripples[sIdx];
+        var sdx = r.x - sw.x;
+        var sdy = r.y - sw.y;
+        var sd = Math.hypot(sdx, sdy) || 1;
+        var bandDist = Math.abs(sd - sw.radius);
+        if (bandDist < 44) {
+          var kick = (1.0 - bandDist / 44) * 0.45;
+          vx += (sdx / sd) * kick;
+          vy += (sdy / sd) * kick;
+        }
+      }
+
+      var norm = Math.hypot(vx, vy) || 1;
+      vx /= norm;
+      vy /= norm;
+
+      if (animate) {
+        var stepDist = r.speed * speedBoost * (dt * 60);
+        r.x += vx * stepDist;
+        r.y += vy * stepDist;
+        r.xs.push(r.x);
+        r.ys.push(r.y);
+        if (r.xs.length > TRAIL_POINTS) {
+          r.xs.shift();
+          r.ys.shift();
+        }
+        if (r.x > w + 80 || r.y < -80 || r.x < -100 || r.y > h + 100) {
+          var fromBottom = Math.random() < 0.45;
+          var nx = fromBottom ? Math.random() * (w * 0.9) : -40;
+          var ny = fromBottom ? h + 40 : Math.random() * (h + 40);
+          r.x = nx;
+          r.y = ny;
+          r.xs = [nx];
+          r.ys = [ny];
+          continue;
+        }
+      } else if (r.xs.length < 2) {
+        r.xs = [r.x - vx * 18, r.x];
+        r.ys = [r.y - vy * 18, r.y];
+      }
+
+      if (!dryRun && r.xs.length >= 2) {
+        var hdx = (r.x - w * 0.5) / state.titleHalfW;
+        var hdy = (r.y - state.titleCssY) / 88;
+        var headQuiet = Math.exp(-(hdx * hdx + hdy * hdy) * 1.2);
+        var textAtten = 1.0 - 0.58 * headQuiet;
+
+        var ribbonRgb = r.accent ? inkRgb : mutedRgb;
+        var peakAlpha = Math.min(maxCap, r.alpha * themeScale * (r.accent ? 1.18 : 1.0)) * textAtten;
+        if (peakAlpha <= 0.004) continue;
+
+        var x0 = r.xs[0];
+        var y0 = r.ys[0];
+        var grad = rCtx.createLinearGradient(x0, y0, r.x, r.y);
+        grad.addColorStop(0, rgbaStr(ribbonRgb, 0));
+        grad.addColorStop(0.65, rgbaStr(ribbonRgb, peakAlpha));
+        grad.addColorStop(1, rgbaStr(ribbonRgb, 0));
+
+        rCtx.strokeStyle = grad;
+        rCtx.lineWidth = r.width;
+        rCtx.lineCap = "round";
+        rCtx.lineJoin = "round";
+        rCtx.beginPath();
+        rCtx.moveTo(x0, y0);
+        for (var k = 1; k < r.xs.length; k++) {
+          rCtx.lineTo(r.xs[k], r.ys[k]);
+        }
+        rCtx.stroke();
+      }
+    }
+
+    if (!dryRun) {
+      /* Ultra-mild feathered click ripple waves */
+      for (var j = ripples.length - 1; j >= 0; j--) {
+        var rp = ripples[j];
+        if (animate) {
+          rp.radius += dt * 230;
+        }
+        if (rp.radius >= rp.maxRadius) {
+          ripples.splice(j, 1);
+          continue;
+        }
+        var progress = rp.radius / rp.maxRadius;
+        var basePeak = isDark ? 0.055 : 0.075;
+        var alpha = Math.sin(progress * Math.PI) * basePeak * rp.intensity;
+        if (alpha <= 0.002) continue;
+
+        var rg = rCtx.createRadialGradient(
+          rp.x,
+          rp.y,
+          Math.max(1, rp.radius - 36),
+          rp.x,
+          rp.y,
+          rp.radius + 36
+        );
+        rg.addColorStop(0, rgbaStr(waveRgb, 0));
+        rg.addColorStop(0.28, rgbaStr(waveRgb, alpha * 0.35));
+        rg.addColorStop(0.5, rgbaStr(waveRgb, alpha));
+        rg.addColorStop(0.72, rgbaStr(waveRgb, alpha * 0.35));
+        rg.addColorStop(1, rgbaStr(waveRgb, 0));
+        rCtx.strokeStyle = rg;
+        rCtx.lineWidth = 44;
+        rCtx.beginPath();
+        rCtx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+        rCtx.stroke();
+      }
+
+      /* Faint 2% matte grain tile to keep dark & light gradients smooth */
+      if (grainPattern) {
+        rCtx.fillStyle = grainPattern;
+        rCtx.fillRect(0, 0, w, h);
+      }
     }
   }
 
-  function drawStatic() {
-    if (!ok) return;
-    resize();
-    applyColors();
-    draw(1.2);
+  function renderFrame(dt, animate) {
+    renderWebGL();
+    renderRibbons(dt, animate, false);
+    state.frames += 1;
+    if (!state.liveMarked) {
+      state.liveMarked = true;
+      if (glCanvas) glCanvas.classList.add("is-live");
+      if (ribbonCanvas) ribbonCanvas.classList.add("is-live");
+    }
   }
 
-  canvas.addEventListener("webglcontextlost", function (e) {
-    e.preventDefault();
-    if (raf) cancelAnimationFrame(raf);
-    raf = 0;
-    fail();
+  function step(ts) {
+    state.rafId = 0;
+    if (!state.visible || document.hidden || reduceMotion.matches) return;
+
+    var dt = state.lastTs ? Math.min((ts - state.lastTs) / 1000, 0.05) : 0.016;
+    state.lastTs = ts;
+    state.time += dt;
+
+    var dampFast = 1.0 - Math.exp(-dt * 10.0);
+    var dampMed = 1.0 - Math.exp(-dt * 6.5);
+    state.mouseX += (state.targetMouseX - state.mouseX) * dampFast;
+    state.mouseY += (state.targetMouseY - state.mouseY) * dampFast;
+    state.hover += (state.targetHover - state.hover) * dampMed;
+    state.theme += (state.targetTheme - state.theme) * dampMed;
+
+    var lens = pillarBlendTargets(state.activePillar);
+    state.waveBlend += (lens.waveAmp - state.waveBlend) * dampMed;
+    state.parallelBlend += (lens.parallelBias - state.parallelBlend) * dampMed;
+    state.layerBlend += (lens.layerLock - state.layerBlend) * dampMed;
+    state.radialBlend += (lens.radialPull - state.radialBlend) * dampMed;
+
+    renderFrame(dt, true);
+    state.rafId = window.requestAnimationFrame(step);
+  }
+
+  function startLoop() {
+    if (reduceMotion.matches) {
+      state.theme = state.targetTheme;
+      renderFrame(0.016, false);
+      return;
+    }
+    if (!state.rafId && state.visible && !document.hidden) {
+      state.lastTs = 0;
+      state.rafId = window.requestAnimationFrame(step);
+    }
+  }
+
+  function stopLoop() {
+    if (state.rafId) {
+      window.cancelAnimationFrame(state.rafId);
+      state.rafId = 0;
+    }
+  }
+
+  function updatePointer(clientX, clientY) {
+    var rect = hero.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    state.targetMouseX = Math.max(0.0, Math.min(1.0, (clientX - rect.left) / rect.width));
+    state.targetMouseY = Math.max(0.0, Math.min(1.0, 1.0 - (clientY - rect.top) / rect.height));
+    state.targetHover = 1.0;
+  }
+
+  hero.addEventListener("pointermove", function (e) {
+    updatePointer(e.clientX, e.clientY);
+  }, { passive: true });
+
+  hero.addEventListener("pointerleave", function () {
+    state.targetHover = 0.0;
+  }, { passive: true });
+
+  hero.addEventListener("pointerdown", function (e) {
+    if (reduceMotion.matches || isInteractiveTarget(e.target)) return;
+    var rect = hero.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    ripples.push({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      radius: 12,
+      maxRadius: Math.max(state.cssW, state.cssH) * 0.45,
+      intensity: 1.0
+    });
+    if (ripples.length > 5) ripples.shift();
+  }, { passive: true });
+
+  /* Sync pillar flow lens to hovered/focused app-demo tabs */
+  var pillarMap = {
+    "ad-tab-chat": "chat",
+    "ad-tab-projects": "projects",
+    "ad-tab-files": "files",
+    "ad-tab-ai": "ai"
+  };
+  Object.keys(pillarMap).forEach(function (tabId) {
+    var tabEl = document.getElementById(tabId);
+    if (!tabEl) return;
+    var name = pillarMap[tabId];
+    tabEl.addEventListener("pointerenter", function () { state.activePillar = name; }, { passive: true });
+    tabEl.addEventListener("focus", function () { state.activePillar = name; });
+    tabEl.addEventListener("pointerleave", function () {
+      if (state.activePillar === name) state.activePillar = null;
+    }, { passive: true });
+    tabEl.addEventListener("blur", function () {
+      if (state.activePillar === name) state.activePillar = null;
+    });
   });
 
-  if (!initGL()) {
-    fail();
-    return;
-  }
-  ok = true;
-
-  resize();
-  applyColors();
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      inView = entries[0].isIntersecting;
-      sync();
-    }, { threshold: 0 }).observe(hero);
-  }
-
-  if ("ResizeObserver" in window) {
-    new ResizeObserver(function () {
-      resize();
-      if (reduceMotion.matches) drawStatic();
-    }).observe(hero);
-  } else {
-    window.addEventListener("resize", function () {
-      resize();
-      if (reduceMotion.matches) drawStatic();
-    });
-  }
-
-  document.addEventListener("visibilitychange", sync);
-
-  /* Theme follows <html data-theme> (set by the head bootstrap + toggle). */
-  new MutationObserver(function () {
-    applyColors();
-    if (reduceMotion.matches) drawStatic();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-
-  var darkMq = window.matchMedia("(prefers-color-scheme: dark)");
-  var onScheme = function () {
-    if (!document.documentElement.getAttribute("data-theme")) {
-      applyColors();
-      if (reduceMotion.matches) drawStatic();
+  function syncTheme() {
+    state.targetTheme = isDarkTheme() ? 1.0 : 0.0;
+    syncCssTokens();
+    if (reduceMotion.matches || document.hidden || !state.rafId) {
+      state.theme = state.targetTheme;
+      renderFrame(0.016, false);
     }
-  };
-  if (darkMq.addEventListener) darkMq.addEventListener("change", onScheme);
-  else if (darkMq.addListener) darkMq.addListener(onScheme);
+  }
 
-  /* Mouse only for disruption: touch/pen get the ambient flow with no
-     pointer effect; leaving the hero or the window eases back to flow.
-     Listeners are passive and always registered; reduced-motion users are
-     ignored in the handler and by the static path, so toggling the OS
-     setting mid-session works both ways. Canvas stays pointer-events:none
-     (CSS), so hero links/text selection are never blocked. */
-  hero.addEventListener("pointermove", function (e) {
-    if (e.pointerType && e.pointerType !== "mouse") return;
-    if (reduceMotion.matches) return;
-    if (!pointer.active) pointerFresh = true;
-    pointer.x = e.clientX;
-    pointer.y = e.clientY;
-    pointer.active = true;
-  }, { passive: true });
-  hero.addEventListener("pointerleave", function () { pointer.active = false; });
-  window.addEventListener("pointerout", function (e) {
-    if (!e.relatedTarget) pointer.active = false;
+  var themeObserver = new MutationObserver(syncTheme);
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (darkQuery.addEventListener) {
+    darkQuery.addEventListener("change", syncTheme);
+  }
+
+  if (typeof ResizeObserver !== "undefined") {
+    var ro = new ResizeObserver(function () {
+      resize();
+      if (reduceMotion.matches || document.hidden || !state.rafId) renderFrame(0.016, false);
+    });
+    ro.observe(hero);
+  } else {
+    window.addEventListener("resize", resize, { passive: true });
+  }
+
+  if (typeof IntersectionObserver !== "undefined") {
+    var io = new IntersectionObserver(function (entries) {
+      var entry = entries[0];
+      state.visible = !entry || entry.isIntersecting;
+      if (state.visible) startLoop();
+      else stopLoop();
+    }, { threshold: 0.01 });
+    io.observe(hero);
+  }
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) stopLoop();
+    else startLoop();
   });
 
   if (reduceMotion.addEventListener) {
     reduceMotion.addEventListener("change", function () {
       if (reduceMotion.matches) {
-        if (raf) cancelAnimationFrame(raf);
-        raf = 0;
-        pointer.active = false;
-        pointerStrength = 0;
-        pointerWave = 0;
-        pointerVel.x = 0;
-        pointerVel.y = 0;
-        mouse.x = 0;
-        mouse.y = 0;
-        drawStatic();
+        stopLoop();
+        state.theme = state.targetTheme;
+        renderFrame(0.016, false);
       } else {
-        sync();
+        startLoop();
       }
     });
   }
 
-  if (reduceMotion.matches) {
-    drawStatic(); /* at most one static frame; CSS layers remain beneath */
-  } else {
-    sync();
-  }
+  hero.__gatiShader = {
+    getState: function () {
+      return {
+        live: Boolean(
+          (glCanvas && glCanvas.classList.contains("is-live")) ||
+          (ribbonCanvas && ribbonCanvas.classList.contains("is-live"))
+        ),
+        webgl: Boolean(program),
+        ribbonsCount: ribbons.length,
+        activePillar: state.activePillar,
+        width: state.glW || state.cssW,
+        height: state.glH || state.cssH,
+        time: Number(state.time.toFixed(3)),
+        theme: Number(state.theme.toFixed(3)),
+        targetTheme: state.targetTheme,
+        hover: Number(state.hover.toFixed(3)),
+        frames: state.frames
+      };
+    }
+  };
+
+  resize();
+  renderFrame(0.016, false);
+  startLoop();
 })();

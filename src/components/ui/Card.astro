@@ -1,0 +1,151 @@
+---
+/**
+ * Card — Borderless tonal surface card with optional interactive lift,
+ * cursor-tracking sheen (`spotlight`), and scroll-reveal hook (`reveal`).
+ */
+import type { HTMLAttributes } from "astro/types";
+
+export interface Props extends HTMLAttributes<"div"> {
+  /** Root element tag. Automatically switches to `a` when `href` is provided. */
+  as?: "div" | "article" | "a";
+  /** Destination link URL. */
+  href?: string;
+  /** Enables hover lift and elevation transitions. */
+  interactive?: boolean;
+  /** Spans full grid width on desktop bento grids. */
+  wide?: boolean;
+  /** Enables whisper-soft cursor radial sheen (requires `public/ui.js`). */
+  spotlight?: boolean;
+  /** Enables progressive scroll reveal animation (`data-ui-reveal`). */
+  reveal?: boolean;
+  /** Additional class names. */
+  class?: string;
+}
+
+const {
+  as = "div",
+  href,
+  interactive = Boolean(href),
+  wide = false,
+  spotlight = false,
+  reveal = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const Tag = href ? "a" : as;
+---
+
+<Tag
+  href={href}
+  class:list={[
+    "ui-card",
+    interactive && "ui-card--interactive",
+    wide && "ui-card--wide",
+    spotlight && "ui-card--spotlight",
+    className,
+  ]}
+  data-ui-spotlight={spotlight ? "" : undefined}
+  data-ui-reveal={reveal ? "" : undefined}
+  {...(rest as Record<string, unknown>)}
+>
+  <slot />
+</Tag>
+
+<style>
+  .ui-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1.45rem;
+    border: 0;
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface);
+    color: var(--ui-fg);
+    text-decoration: none;
+    overflow: hidden;
+    box-shadow: var(--ui-shadow-sm);
+    transition:
+      transform var(--ui-duration) var(--ui-ease),
+      background-color var(--ui-duration-fast) var(--ui-ease),
+      box-shadow var(--ui-duration) var(--ui-ease),
+      opacity var(--ui-duration-slow) var(--ui-ease);
+  }
+
+  .ui-card--spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      340px circle at var(--ui-mx, 50%) var(--ui-my, 50%),
+      color-mix(in srgb, var(--ui-fg) 5.5%, transparent),
+      transparent 72%
+    );
+    opacity: 0;
+    transition: opacity var(--ui-duration) var(--ui-ease);
+  }
+
+  .ui-card > :global(*) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ui-card--interactive:hover,
+  .ui-card--interactive:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: var(--ui-shadow-hover);
+  }
+
+  .ui-card--spotlight:hover::before,
+  .ui-card--spotlight:focus-visible::before {
+    opacity: 1;
+  }
+
+  .ui-card--interactive:active {
+    transform: translateY(-1px) scale(0.995);
+  }
+
+  /* Shared micro-interactions for slotted card icons and trailing arrows */
+  .ui-card :global(.card__icon) {
+    border: 0;
+    background: var(--ui-surface-muted);
+    transition:
+      transform var(--ui-duration) var(--ui-ease),
+      background-color var(--ui-duration-fast) var(--ui-ease);
+  }
+
+  .ui-card--interactive:hover :global(.card__icon) {
+    transform: scale(1.05);
+    background: var(--ui-surface-hover);
+  }
+
+  .ui-card :global(.card__cta span) {
+    transition: transform var(--ui-duration-fast) var(--ui-ease);
+  }
+
+  .ui-card--interactive:hover :global(.card__cta span) {
+    transform: translateX(4px);
+  }
+
+  @media (min-width: 1020px) {
+    .ui-card--wide {
+      grid-column: span 3;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-card,
+    .ui-card--spotlight::before,
+    .ui-card :global(.card__icon),
+    .ui-card :global(.card__cta span) {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>

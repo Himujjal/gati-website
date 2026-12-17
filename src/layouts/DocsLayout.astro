@@ -68,7 +68,23 @@ const statusLabel = STATUS_LABEL[status];
 >
   <div class="docs">
     <div class="docs__inner">
-      <nav class="docs__sidebar" aria-label="Documentation index">
+      <div class="docs__mobile-bar">
+        <button
+          type="button"
+          class="docs__mobile-trigger"
+          aria-expanded="false"
+          aria-controls="docs-sidebar"
+          data-docs-menu-toggle
+        >
+          <span class="docs__mobile-trigger-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+            Docs menu
+          </span>
+          <span class="docs__mobile-section">{section}</span>
+        </button>
+      </div>
+
+      <nav class="docs__sidebar" id="docs-sidebar" aria-label="Documentation index" data-docs-sidebar>
         <div class="docs__search">
           <label class="docs__search-label" for="docs-filter">Search docs</label>
           <input
@@ -124,6 +140,22 @@ const statusLabel = STATUS_LABEL[status];
           <h1 class="docs__title">{title}</h1>
           {statusLabel && (
             <p class={`docs__status docs__status--${status}`}>{statusLabel}</p>
+          )}
+
+          {toc.length > 2 && (
+            <details class="docs__mobile-toc">
+              <summary class="docs__mobile-toc-summary">
+                <span>On this page</span>
+                <svg class="docs__mobile-toc-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg>
+              </summary>
+              <ul class="docs__toc-list">
+                {toc.map((heading) => (
+                  <li class={`docs__toc-item docs__toc-item--h${heading.depth}`}>
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
 
           <div class="prose">

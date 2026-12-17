@@ -37,6 +37,30 @@
     });
   }
 
+  var menuToggle = document.querySelector("[data-docs-menu-toggle]");
+  var sidebar = document.querySelector("[data-docs-sidebar]");
+  if (menuToggle && sidebar) {
+    var setMenuOpen = function (open) {
+      sidebar.classList.toggle("is-open", open);
+      menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    };
+
+    menuToggle.addEventListener("click", function () {
+      var isOpen = sidebar.classList.contains("is-open");
+      setMenuOpen(!isOpen);
+      if (!isOpen && filterInput) {
+        filterInput.focus();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && sidebar.classList.contains("is-open")) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+  }
+
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".docs__toc a"));
   if (tocLinks.length > 0 && "IntersectionObserver" in window) {
     var byId = new Map();

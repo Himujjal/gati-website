@@ -1,0 +1,185 @@
+---
+/**
+ * PricingCard — Plan card built on the shared `Card` primitive so it matches
+ * the suite bento cards (tonal surface, icon tile, title typography, hover
+ * lift + spotlight sheen, trailing arrow cue).
+ */
+import type { HTMLAttributes } from "astro/types";
+import Card from "./Card.astro";
+import Button from "./Button.astro";
+import type {
+  PricingBilling,
+  PricingFeature,
+  PricingFeatureIcon,
+} from "../../data/pricing";
+
+export type { PricingBilling, PricingFeature, PricingFeatureIcon };
+
+export interface Props extends Omit<HTMLAttributes<"article">, "title"> {
+  kicker?: string;
+  title: string;
+  /** Plan icon shown in the top-left tile (same treatment as the suite cards). */
+  icon?: PricingFeatureIcon;
+  /** Initial (annual) amount shown before any billing toggle interaction. */
+  price: string;
+  /** Initial (annual) period shown before any billing toggle interaction. */
+  period?: string;
+  /** Optional monthly/annual values driving the [data-plan-toggle] script. */
+  billing?: PricingBilling;
+  features: PricingFeature[];
+  ctaLabel: string;
+  ctaHref: string;
+  /** Highlights featured plan with slightly elevated tonal contrast. */
+  featured?: boolean;
+  /** Enables progressive scroll reveal (`data-ui-reveal`). */
+  reveal?: boolean;
+  /** Additional class names. */
+  class?: string;
+}
+
+const {
+  kicker,
+  title,
+  icon = "users",
+  price,
+  period,
+  billing,
+  features,
+  ctaLabel,
+  ctaHref,
+  featured = false,
+  reveal = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const planIcon: Record<PricingFeatureIcon, { body: string; strokeWidth?: number }> = {
+  users: {
+    body: '<circle cx="9.5" cy="7.5" r="3.25"/><path d="M3.25 20.25v-1a5.5 5.5 0 0 1 5.5-5.5h1.5a5.5 5.5 0 0 1 5.5 5.5v1"/><path d="M15.5 4.25a3.25 3.25 0 0 1 0 6.5"/><path d="M17.5 14.05a5.5 5.5 0 0 1 3.25 5.2v1"/>',
+    strokeWidth: 1.9,
+  },
+  database: {
+    body: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
+  },
+  sparkle: {
+    body: '<path d="M11 4c.6 4.3 3.7 7.4 8 8-4.3.6-7.4 3.7-8 8-.6-4.3-3.7-7.4-8-8 4.3-.6 7.4-3.7 8-8Z"/><path d="M19.25 2.5c.22 1.35 1.15 2.28 2.5 2.5-1.35.22-2.28 1.15-2.5 2.5-.22-1.35-1.15-2.28-2.5-2.5 1.35-.22 2.28-1.15 2.5-2.5Z"/>',
+    strokeWidth: 1.9,
+  },
+  check: {
+    body: '<path d="M20 6 9 17l-5-5"/>',
+    strokeWidth: 2,
+  },
+  grid: {
+    body: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
+  },
+  infinity: {
+    body: '<path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8 4 4 0 0 0 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8 4 4 0 0 0-6 4Z"/>',
+  },
+};
+
+const headerIcon = planIcon[icon];
+---
+
+<Card
+  as="article"
+  interactive
+  spotlight
+  reveal={reveal}
+  class:list={[
+    "card",
+    "plan-card",
+    "ui-pricing-card",
+    featured && "ui-pricing-card--featured",
+    className,
+  ]}
+  {...(rest as Record<string, unknown>)}
+>
+  <div class="card__top">
+    <span class="card__icon" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width={headerIcon.strokeWidth ?? 1.8}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+        set:html={headerIcon.body}
+      ></svg>
+    </span>
+    {kicker && <span class="card__sub plan-card__kicker">{kicker}</span>}
+  </div>
+  <h3 class="card__title">{title}</h3>
+  <div class="plan-price">
+    <span
+      class="plan-price__amount"
+      data-amount-monthly={billing?.monthly.amount}
+      data-amount-annual={billing?.annual.amount}
+    >{price}</span>
+    {period && (
+      <span
+        class="plan-price__per"
+        data-per-monthly={billing?.monthly.period}
+        data-per-annual={billing?.annual.period}
+      >{period}</span>
+    )}
+  </div>
+  <ul class="plan-list">
+    {features.map((feat) => (
+      <li>
+        <svg
+          class="plan-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width={planIcon[feat.icon].strokeWidth ?? 1.8}
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+          set:html={planIcon[feat.icon].body}
+        ></svg>
+        <span set:html={feat.html} />
+      </li>
+    ))}
+  </ul>
+  <div class="plan-actions">
+    <Button href={ctaHref} variant="primary" arrow="up-right">{ctaLabel}</Button>
+  </div>
+</Card>
+
+<style>
+  .ui-pricing-card {
+    height: 100%;
+  }
+
+  .ui-pricing-card.ui-card--interactive:hover,
+  .ui-pricing-card.ui-card--interactive:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: var(--ui-shadow-hover);
+  }
+
+  /* Trailing arrow glides on whole-card hover, like .card__cta on the bento cards. */
+  .ui-pricing-card:hover :global(.ui-btn__arrow) {
+    transform: translate(2px, -2px);
+    opacity: 1;
+  }
+
+  /* Subtle featured cue: ink icon tile and slightly raised resting shadow. */
+  .ui-pricing-card.ui-pricing-card--featured {
+    --ui-surface-muted: var(--ui-primary);
+    --ui-surface-hover: var(--ui-primary);
+    box-shadow: var(--ui-shadow-md);
+  }
+
+  .ui-pricing-card.ui-pricing-card--featured .card__icon {
+    color: var(--ui-primary-fg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-pricing-card:hover :global(.ui-btn__arrow) {
+      transform: none !important;
+    }
+  }
+</style>

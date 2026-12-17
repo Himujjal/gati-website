@@ -1,0 +1,129 @@
+---
+/**
+ * Tabs — Portable accessible segmented tab bar with sliding active pill indicator.
+ * Driven in vanilla JS by `public/ui.js` (`[data-ui-tabs]`).
+ */
+export interface TabItem {
+  id: string;
+  label: string;
+}
+
+export interface Props {
+  /** Base DOM id prefix for ARIA tab/panel wiring. */
+  id: string;
+  /** Accessible `aria-label` on the tablist. */
+  label: string;
+  tabs: TabItem[];
+  /** Initial active tab index (0-based). */
+  defaultIndex?: number;
+  /** Additional class names. */
+  class?: string;
+}
+
+const {
+  id,
+  label,
+  tabs,
+  defaultIndex = 0,
+  class: className,
+} = Astro.props;
+---
+
+<div class:list={["ui-tabs", className]} data-ui-tabs>
+  <div class="ui-tabs__list" role="tablist" aria-label={label}>
+    <span class="ui-tabs__indicator" aria-hidden="true" data-ui-tab-indicator></span>
+    {tabs.map((tab, index) => (
+      <button
+        class="ui-tabs__trigger"
+        type="button"
+        role="tab"
+        id={`${id}-tab-${tab.id}`}
+        aria-selected={String(index === defaultIndex)}
+        aria-controls={`${id}-panel-${tab.id}`}
+        tabindex={index === defaultIndex ? 0 : -1}
+      >
+        {tab.label}
+      </button>
+    ))}
+  </div>
+  <div class="ui-tabs__panels">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .ui-tabs__list {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border: 0;
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-surface);
+    box-shadow: var(--ui-shadow-sm);
+  }
+
+  .ui-tabs__indicator {
+    position: absolute;
+    top: 0.3rem;
+    left: 0;
+    height: calc(100% - 0.6rem);
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-primary);
+    pointer-events: none;
+    transition:
+      transform var(--ui-duration) var(--ui-ease),
+      width var(--ui-duration) var(--ui-ease);
+  }
+
+  .ui-tabs__trigger {
+    position: relative;
+    z-index: 1;
+    padding: 0.38rem 0.78rem;
+    border: 0;
+    border-radius: var(--ui-radius-sm);
+    background: transparent;
+    color: var(--ui-fg-muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--ui-duration-fast) var(--ui-ease);
+  }
+
+  .ui-tabs__trigger:hover:not([aria-selected="true"]) {
+    background: var(--ui-surface-hover);
+    color: var(--ui-fg);
+  }
+
+  .ui-tabs__trigger[aria-selected="true"] {
+    color: var(--ui-primary-fg);
+  }
+
+  .ui-tabs__panels {
+    margin-top: 0.9rem;
+  }
+
+  .ui-tabs :global([role="tabpanel"][hidden]) {
+    display: none;
+  }
+
+  .ui-tabs :global([role="tabpanel"].is-active) {
+    animation: uiTabFade var(--ui-duration) var(--ui-ease) both;
+  }
+
+  @keyframes uiTabFade {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-tabs__indicator,
+    .ui-tabs__trigger,
+    .ui-tabs :global([role="tabpanel"].is-active) {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+</style>

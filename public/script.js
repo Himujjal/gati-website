@@ -25,7 +25,7 @@
     var csmeta = document.getElementById("csmeta");
     if (csmeta) csmeta.setAttribute("content", theme === "dark" ? "only dark" : "only light");
     var tcmeta = document.getElementById("tcmeta");
-    if (tcmeta) tcmeta.setAttribute("content", theme === "dark" ? "#121110" : "#f5f1ec");
+    if (tcmeta) tcmeta.setAttribute("content", theme === "dark" ? "#161513" : "#f5f1ec");
   }
   syncThemeBtn();
   var userPickedTheme = false;
@@ -196,7 +196,10 @@
   function setDrawer(open) {
     if (!burger || !drawer) return;
     drawer.classList.toggle("is-open", open);
+    drawer.setAttribute("aria-hidden", String(!open));
     burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    root.classList.toggle("is-drawer-open", open);
   }
   if (burger && drawer) {
     burger.addEventListener("click", function (e) {
@@ -207,28 +210,23 @@
       if (open) closeDrops();
       setDrawer(open);
     });
-    /* Any item inside the drawer — nav link, in-page anchor, or CTA —
-       closes it. Without this, same-page anchors ("/#pricing") leave the
-       drawer open covering the content it just scrolled to. */
+    /* Close only on link navigation, explicit close button, or backdrop scrim —
+       never when toggling accordion <summary> sections inside the drawer. */
     drawer.addEventListener("click", function (e) {
-      var item = e.target.closest("a[href], button");
-      if (item) setDrawer(false);
+      var closeHit = e.target.closest("a[href], [data-drawer-close], [data-drawer-backdrop]");
+      if (closeHit) setDrawer(false);
     });
-    /* Tapping the page body outside the navbar closes the drawer too,
-       so it never strands open over the content on a phone. */
     var mastheadEl = document.querySelector(".masthead");
     document.addEventListener("click", function (e) {
       if (!drawer.classList.contains("is-open")) return;
-      if (mastheadEl && mastheadEl.contains(e.target)) return;
+      if ((mastheadEl && mastheadEl.contains(e.target)) || drawer.contains(e.target)) return;
       setDrawer(false);
     });
   }
 
-  /* Crossing the 1100px breakpoint swaps one menu for the other (desktop
-     dropdowns above, burger drawer below). Clear whichever menu is now out
-     of reach so a rotated phone or resized window never lands on a panel
-     that is already open but has no visible trigger. */
-  var desktopNavQuery = window.matchMedia("(min-width: 1100px)");
+  /* Crossing the 1024px breakpoint swaps one menu for the other (desktop
+     dropdowns above, accordion drawer below). */
+  var desktopNavQuery = window.matchMedia("(min-width: 1024px)");
   function syncMenusToViewport() {
     if (desktopNavQuery.matches) setDrawer(false);
     else closeDrops();
@@ -259,7 +257,7 @@
 
   // Highlight active nav link
   var path = window.location.pathname.replace(/index\.html$/, "");
-  document.querySelectorAll(".nav a[href], .mobile-drawer a[href]").forEach(function (a) {
+  document.querySelectorAll(".nav a[href], [data-drawer] a[href]").forEach(function (a) {
     var href = a.getAttribute("href");
     if (!href || href.indexOf("http") === 0) return;
     if (href === path || (href !== "/" && path.indexOf(href) === 0)) {

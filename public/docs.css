@@ -87,7 +87,7 @@
   color: var(--ink-3);
 }
 .docs__search-input:hover {
-  border-color: var(--rule-strong);
+  border-color: var(--hover-border);
 }
 .docs__search-input:focus {
   border-color: var(--rule-strong);
@@ -115,7 +115,7 @@
 }
 .docs__nav::-webkit-scrollbar-thumb {
   background: var(--rule);
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
 }
 .docs__nav:hover::-webkit-scrollbar-thumb {
   background: var(--rule-strong);
@@ -161,7 +161,7 @@
 }
 .docs__link:hover {
   color: var(--ink);
-  background: var(--surface-2);
+  background: var(--hover-tint);
 }
 .docs__link[aria-current="page"] {
   color: var(--ink);
@@ -220,7 +220,7 @@
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: var(--rule-strong);
+  text-decoration-color: var(--ink);
 }
 .docs__crumbs-sep {
   color: var(--ink-3);
@@ -228,7 +228,7 @@
 
 .docs__title {
   margin-top: 0.55rem;
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: clamp(1.9rem, 3.4vw, 2.5rem);
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -266,7 +266,7 @@
 .docs__status--planned {
   padding: 0.28rem 0.55rem 0.28rem 0.45rem;
   border: 1px solid var(--rule-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
 }
 .docs__status--planned::before {
@@ -313,7 +313,7 @@
 .prose h4 {
   position: relative;
   color: var(--ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   text-wrap: balance;
   scroll-margin-top: calc(var(--docs-top) + 1.75rem);
 }
@@ -397,7 +397,7 @@
   font-family: var(--font-mono);
   font-size: 0.855em;
   padding: 0.13em 0.34em;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--surface-2);
   color: var(--ink);
   overflow-wrap: break-word;
@@ -423,7 +423,7 @@
   padding: 0.1em 0.4em;
   border: 1px solid var(--rule-strong);
   border-bottom-width: 2px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   background: var(--surface);
 }
 
@@ -495,10 +495,9 @@
 
 /* --- Tables ------------------------------------------------------------- */
 
-/* Markdown emits a bare <table>. Making the table its own scroll box keeps
-   wide reference tables inside the article instead of widening the page. */
-.prose table {
-  display: block;
+/* Markdown emits a bare <table>, wrapped at build time in .prose-table-wrap
+   so wide reference tables scroll inside the article without widening the page. */
+.prose .prose-table-wrap {
   width: 100%;
   max-width: 100%;
   margin-top: 1.35rem;
@@ -507,22 +506,29 @@
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);
   background: var(--surface);
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+.prose .prose-table-wrap:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.prose .prose-table-wrap::-webkit-scrollbar {
+  height: 7px;
+}
+.prose .prose-table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+.prose .prose-table-wrap::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: var(--radius-xs);
+}
+.prose table {
+  width: 100%;
   border-collapse: collapse;
   font-size: 0.88rem;
   line-height: 1.55;
   font-variant-numeric: tabular-nums;
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule-strong) transparent;
-}
-.prose table::-webkit-scrollbar {
-  height: 7px;
-}
-.prose table::-webkit-scrollbar-track {
-  background: transparent;
-}
-.prose table::-webkit-scrollbar-thumb {
-  background: var(--rule);
-  border-radius: 999px;
 }
 
 .prose th,
@@ -547,7 +553,7 @@
   border-bottom: 0;
 }
 .prose tbody tr:hover td {
-  background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+  background: color-mix(in srgb, var(--hover-tint) 70%, transparent);
 }
 .prose td code,
 .prose th code {
@@ -590,7 +596,7 @@
 }
 .prose pre::-webkit-scrollbar-thumb {
   background: var(--rule);
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
 }
 .prose pre code {
   display: block;
@@ -668,11 +674,13 @@
   border: 1px solid transparent;
   border-radius: var(--radius-md);
   text-decoration: none;
-  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease), box-shadow 0.2s var(--ease), transform 0.16s var(--ease);
 }
 .docs__pager-link:hover {
-  border-color: var(--rule);
-  background: var(--surface);
+  border-color: var(--hover-border);
+  background: var(--hover-tint);
+  box-shadow: var(--shadow-hover-sm);
+  transform: translateY(-1px);
 }
 .docs__pager-link--next {
   align-items: flex-end;
@@ -755,7 +763,7 @@
 }
 .docs__toc-list::-webkit-scrollbar-thumb {
   background: var(--rule);
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
 }
 
 .docs__toc-list a {
@@ -763,15 +771,17 @@
   padding: 0.2rem 0 0.2rem 0.7rem;
   margin-left: -1px;
   border-left: 1px solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-size: 0.815rem;
   line-height: 1.42;
   color: var(--ink-2);
   text-decoration: none;
   text-wrap: pretty;
-  transition: color 0.14s var(--ease), border-color 0.14s var(--ease);
+  transition: color 0.14s var(--ease), background-color 0.14s var(--ease), border-color 0.14s var(--ease);
 }
 .docs__toc-list a:hover {
   color: var(--ink);
+  background: var(--hover-tint);
 }
 .docs__toc-list a[aria-current="true"] {
   color: var(--ink);
@@ -788,7 +798,52 @@
 }
 
 /* --------------------------------------------------------------------------
-   Tablet — index + article, on-page nav drops
+   Mobile controls (hidden on desktop)
+   -------------------------------------------------------------------------- */
+
+.docs__mobile-bar {
+  display: none;
+}
+
+.docs__mobile-toc {
+  display: none;
+  margin-top: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.docs__mobile-toc-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+.docs__mobile-toc-summary::-webkit-details-marker {
+  display: none;
+}
+.docs__mobile-toc-chev {
+  width: 14px;
+  height: 14px;
+  color: var(--ink-2);
+  transition: transform 0.16s var(--ease);
+}
+.docs__mobile-toc[open] .docs__mobile-toc-chev {
+  transform: rotate(180deg);
+}
+.docs__mobile-toc .docs__toc-list {
+  padding: 0 0.9rem 0.8rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* --------------------------------------------------------------------------
+   Tablet — index + article, on-page nav drops to compact disclosure
    -------------------------------------------------------------------------- */
 
 @media (max-width: 1180px) {
@@ -798,37 +853,84 @@
   .docs__toc {
     display: none;
   }
+  .docs__mobile-toc {
+    display: block;
+  }
 }
 
 /* --------------------------------------------------------------------------
-   Mobile — one column; the article leads and the index closes the page
+   Mobile — one column; collapsible docs menu at the top above the article
    -------------------------------------------------------------------------- */
 
 @media (max-width: 860px) {
   .docs {
-    padding-block: 1.25rem clamp(2rem, 8vw, 3rem);
+    padding-block: 1rem clamp(2rem, 8vw, 3rem);
   }
   .docs__inner {
     grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
+    gap: 1.25rem;
+  }
+  .docs__mobile-bar {
+    display: block;
+    order: 0;
+  }
+  .docs__mobile-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .docs__mobile-trigger:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .docs__mobile-trigger-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .docs__mobile-trigger-label svg {
+    width: 17px;
+    height: 17px;
+  }
+  .docs__mobile-section {
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    font-weight: 400;
   }
   .docs__main {
-    order: 1;
+    order: 2;
   }
   .docs__sidebar {
-    order: 2;
+    display: none;
+    order: 1;
     position: static;
     max-height: none;
-    padding-top: 1.75rem;
-    border-top: 1px solid var(--rule);
+    padding: 1rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+  .docs__sidebar.is-open {
+    display: block;
   }
   .docs__nav {
     overflow: visible;
     padding-right: 0;
   }
-  /* An eleven-page directory at the foot of the page needs no filter box. */
   .docs__search {
-    display: none;
+    display: block;
+    margin-bottom: 1rem;
   }
   .docs__group + .docs__group {
     margin-top: 1.35rem;
@@ -856,8 +958,8 @@
   /* Hover keeps the divider: border-color alone would erase it. */
   .docs__pager-link:hover {
     border-color: transparent;
-    border-top-color: var(--rule);
-    background: var(--surface-2);
+    border-top-color: var(--hover-border);
+    background: var(--hover-tint);
   }
 }
 

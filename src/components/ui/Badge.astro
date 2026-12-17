@@ -1,0 +1,104 @@
+---
+/**
+ * Badge — Borderless tonal label pill (`<span>` or `<a>` when `href` is set).
+ */
+import type { HTMLAttributes } from "astro/types";
+
+export interface Props extends HTMLAttributes<"span"> {
+  /** Surface styling preset. */
+  variant?: "surface" | "muted" | "status";
+  /** Renders a subtle status indicator dot before the label. */
+  dot?: boolean;
+  /** Optional link URL; turns badge into an interactive anchor. */
+  href?: string;
+  /** Additional class names. */
+  class?: string;
+}
+
+const {
+  variant = "surface",
+  dot = false,
+  href,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+{href ? (
+  <a
+    href={href}
+    class:list={["ui-badge", `ui-badge--${variant}`, "ui-badge--link", className]}
+    {...(rest as Record<string, unknown>)}
+  >
+    {dot && <span class="ui-badge__dot" aria-hidden="true"></span>}
+    <slot />
+  </a>
+) : (
+  <span
+    class:list={["ui-badge", `ui-badge--${variant}`, className]}
+    {...rest}
+  >
+    {dot && <span class="ui-badge__dot" aria-hidden="true"></span>}
+    <slot />
+  </span>
+)}
+
+<style>
+  .ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    padding: 0.36rem 0.8rem;
+    border: 0;
+    border-radius: var(--ui-radius-sm);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    text-decoration: none;
+    color: var(--ui-fg-muted);
+    transition:
+      transform var(--ui-duration-fast) var(--ui-ease),
+      background-color var(--ui-duration-fast) var(--ui-ease),
+      color var(--ui-duration-fast) var(--ui-ease),
+      box-shadow var(--ui-duration-fast) var(--ui-ease);
+  }
+
+  .ui-badge--surface {
+    background: var(--ui-surface);
+    box-shadow: var(--ui-shadow-sm);
+  }
+
+  .ui-badge--muted {
+    background: var(--ui-surface-muted);
+  }
+
+  .ui-badge--status {
+    background: var(--ui-surface);
+    color: var(--ui-fg);
+    box-shadow: var(--ui-shadow-sm);
+  }
+
+  .ui-badge--link:hover {
+    background: var(--ui-surface-hover);
+    color: var(--ui-fg);
+    transform: translateY(-1px);
+    box-shadow: var(--ui-shadow-hover-sm);
+  }
+
+  .ui-badge__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success, #0f6b33);
+    flex: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-badge {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>

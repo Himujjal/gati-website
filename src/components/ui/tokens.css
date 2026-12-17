@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Gati UI — Portable Themeable Design Tokens & Motion Primitives
+   --------------------------------------------------------------------------
+   Zero-dependency, shadcn-style CSS token layer for Astro components.
+   Every component in `src/components/ui/` reads only `--ui-*` custom
+   properties, mapped onto host theme variables (`--bg`, `--surface`, …) with
+   standalone fallbacks so components drop into any Astro project cleanly.
+   ========================================================================== */
+
+:root {
+  /* Surfaces & ink */
+  --ui-bg:            var(--bg, #f5f1ec);
+  --ui-surface:       var(--surface, #ffffff);
+  --ui-surface-hover: var(--hover-tint, var(--surface-2, #ebe7e1));
+  --ui-surface-muted: var(--surface-2, #ebe7e1);
+  --ui-fg:            var(--ink, #171614);
+  --ui-fg-muted:      var(--ink-2, #625f5a);
+  --ui-fg-subtle:     var(--ink-3, #706d67);
+
+  /* Typography */
+  --ui-font-display: var(--font-display, "Switzer", system-ui, sans-serif);
+  --ui-font-sans:    var(--font-sans, "Switzer", system-ui, sans-serif);
+  --ui-font-mono:    var(--font-mono, ui-monospace, monospace);
+
+  /* Interactive & focus */
+  --ui-primary:       var(--btn-bg, #171614);
+  --ui-primary-fg:    var(--btn-fg, #ffffff);
+  --ui-primary-hover: var(--btn-bg-hover, #2b2926);
+  --ui-ring:          var(--primary, #171614);
+
+  /* Borderless-first hairlines & elevation */
+  --ui-border:        var(--rule, rgba(23, 22, 20, 0.075));
+  --ui-border-subtle: var(--rule, rgba(23, 22, 20, 0.055));
+  --ui-shadow-sm:     var(--shadow-sm, 0 1px 2px rgba(23, 22, 20, 0.04), 0 4px 12px -4px rgba(23, 22, 20, 0.04));
+  --ui-shadow-md:     var(--shadow-lg, 0 10px 30px -10px rgba(23, 22, 20, 0.09));
+  --ui-shadow-hover:  var(--shadow-hover, 0 2px 5px rgba(23, 22, 20, 0.08), 0 16px 34px -12px rgba(23, 22, 20, 0.22));
+  --ui-shadow-hover-sm: var(--shadow-hover-sm, 0 2px 4px rgba(23, 22, 20, 0.08), 0 9px 20px -8px rgba(23, 22, 20, 0.16));
+
+  /* Shape & swift motion curves — mirrors the site-wide --radius-* scale */
+  --ui-radius-xs:     var(--radius-xs, 4px);
+  --ui-radius-sm:     var(--radius-sm, 6px);
+  --ui-radius-md:     var(--radius-md, 8px);
+  --ui-radius-lg:     var(--radius-lg, 12px);
+  /* Legacy alias: full pills are retired; resolve to the medium rectangle. */
+  --ui-radius-pill:   var(--ui-radius-md);
+  --ui-ease:          cubic-bezier(0.16, 1, 0.3, 1);
+  --ui-ease-out:      cubic-bezier(0.2, 0.72, 0.2, 1);
+  --ui-duration-fast: 150ms;
+  --ui-duration:      240ms;
+  --ui-duration-slow: 460ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ui-shadow-hover: var(--shadow-hover, 0 2px 6px rgba(0, 0, 0, 0.26), 0 16px 36px -12px rgba(0, 0, 0, 0.55));
+    --ui-shadow-hover-sm: var(--shadow-hover-sm, 0 2px 5px rgba(0, 0, 0, 0.22), 0 9px 20px -8px rgba(0, 0, 0, 0.42));
+  }
+}
+
+:root[data-theme="dark"] {
+  --ui-shadow-hover: var(--shadow-hover, 0 2px 6px rgba(0, 0, 0, 0.26), 0 16px 36px -12px rgba(0, 0, 0, 0.55));
+  --ui-shadow-hover-sm: var(--shadow-hover-sm, 0 2px 5px rgba(0, 0, 0, 0.22), 0 9px 20px -8px rgba(0, 0, 0, 0.42));
+}
+
+/* Shared progressive-enhancement scroll reveal (no-JS stays visible) */
+.js [data-ui-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--ui-duration-slow) var(--ui-ease),
+    transform var(--ui-duration-slow) var(--ui-ease);
+  transition-delay: calc(var(--ui-i, 0) * 42ms);
+}
+
+.js [data-ui-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-ui-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none !important;
+  }
+}

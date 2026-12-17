@@ -1,0 +1,81 @@
+---
+/**
+ * CalloutStrip — Borderless horizontal tonal banner with subtle hover lift.
+ * Accepts leading content and trailing action via default and `action` slots.
+ */
+export interface Props {
+  /** Optional accessible label. */
+  label?: string;
+  /** Enables progressive scroll reveal (`data-ui-reveal`). */
+  reveal?: boolean;
+  /** Additional class names. */
+  class?: string;
+}
+
+const {
+  label,
+  reveal = false,
+  class: className,
+} = Astro.props;
+---
+
+<div
+  class:list={["ui-callout-strip", className]}
+  aria-label={label}
+  data-ui-reveal={reveal ? "" : undefined}
+>
+  <div class="ui-callout-strip__main">
+    <slot />
+  </div>
+  {Astro.slots.has("action") && (
+    <div class="ui-callout-strip__action">
+      <slot name="action" />
+    </div>
+  )}
+</div>
+
+<style>
+  .ui-callout-strip {
+    margin-top: 1.5rem;
+    padding: 0.95rem 1.2rem;
+    border: 0;
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface);
+    color: var(--ui-fg-muted);
+    font-size: 0.88rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    box-shadow: var(--ui-shadow-sm);
+    transition:
+      transform var(--ui-duration) var(--ui-ease),
+      box-shadow var(--ui-duration) var(--ui-ease),
+      opacity var(--ui-duration-slow) var(--ui-ease);
+  }
+
+  .ui-callout-strip:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--ui-shadow-hover);
+  }
+
+  .ui-callout-strip__main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+    min-width: 0;
+  }
+
+  .ui-callout-strip__action {
+    flex: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-callout-strip {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>

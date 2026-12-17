@@ -1,19 +1,13 @@
 ---
 /**
- * Masthead — the primary navigation.
+ * Masthead — Primary navigation & portable MobileDrawer wiring.
  *
- * Extracted from the hand-duplicated copy that lived in all eleven pages.
- * `home` switches the in-page "How it works" anchor to a cross-page one,
- * `minimal` renders the reduced bar used by the 404 page, and `active`
- * marks the current section for assistive tech.
- *
- * The desktop row is two mega menus plus three plain links. Both menus are
- * the same [data-dropdown] panel: a trigger, a labelled body and a foot row.
- * public/script.js drives every instance it finds, so adding a third would
- * need no JS change. "How it works" and "FAQ" live in the footer and the
- * mobile drawer only — the desktop row is reserved for the five destinations
- * a first-time visitor actually needs.
+ * Desktop bar keeps three balanced destinations (Product, Resources, Pricing)
+ * paired with utility and auth action groups; Changelog and Documentation live
+ * inside Resources on desktop and inside the accordion MobileDrawer on mobile.
  */
+import MobileDrawer from "./ui/MobileDrawer.astro";
+
 interface Props {
   home?: boolean;
   minimal?: boolean;
@@ -38,12 +32,13 @@ interface Props {
 
 const { home = false, minimal = false, active = "" } = Astro.props;
 const howItWorks = home ? "#how-it-works" : "/#how-it-works";
+const faqAnchor = home ? "#faq" : "/#faq";
 
 const productActive = active === "product" || active === "products";
-/* Everything the Resources menu offers, so the trigger can carry
-   aria-current when the visitor is already inside one of those pages. */
 const RESOURCE_SECTIONS = [
   "resources",
+  "docs",
+  "changelog",
   "roadmap",
   "glossary",
   "alternatives",
@@ -52,39 +47,91 @@ const RESOURCE_SECTIONS = [
   "security",
 ];
 const resourcesActive = RESOURCE_SECTIONS.includes(active);
-const isDocs = active === "docs";
 const isPricing = active === "pricing";
-const isChangelog = active === "changelog";
+const companyActive = active === "about" || active === "privacy";
 
-const modules = [
+const coreModules = [
   { href: "/products/chat/", title: "Chat", desc: "Channels, direct messages and threads" },
   { href: "/products/tasks/", title: "Projects & Tasks", desc: "Fast boards & 5-level trees" },
   { href: "/products/files/", title: "Files & Docs", desc: "Spaces, Drive, Docs, Sheets, Slides" },
   { href: "/products/agent/", title: "Ask Gati AI", desc: "Cross-suite BYOK agent" },
-  { href: "/products/calendar/", title: "Calendar", desc: "Suite scheduling & booking links" },
-  { href: "/products/email/", title: "Email", desc: "IMAP/SMTP & shared team inboxes" },
-  { href: "/products/crm/", title: "Customers", desc: "Pipelines tied to email & tasks" },
+];
+
+const upcomingModules = [
+  { href: "/products/email/", title: "Email", desc: "Shared team inboxes" },
+  { href: "/products/calendar/", title: "Calendar", desc: "Booking & schedules" },
+  { href: "/products/crm/", title: "CRM", desc: "Deals & pipelines" },
 ];
 
 const resourceColumns = [
   {
     label: "Documentation",
-    links: [
-      { href: "/docs/", title: "Docs" },
-      { href: "/changelog/", title: "Changelog" },
-      { href: "/roadmap/", title: "Roadmap" },
-      { href: "/glossary/", title: "Glossary" },
+    items: [
+      { href: "/docs/", title: "Documentation", desc: "Guides, MCP server & self-hosting" },
+      { href: "/changelog/", title: "Changelog", desc: "Recent releases & updates" },
+      { href: "/roadmap/", title: "Roadmap", desc: "Path to January 1, 2027" },
+      { href: "/glossary/", title: "Glossary", desc: "Terms & architecture concepts" },
     ],
   },
   {
-    label: "Learn & compare",
-    links: [
-      { href: "/alternatives/", title: "Alternatives" },
-      { href: "/offline-first/", title: "Offline-first" },
-      { href: "/self-hosted/", title: "Self-hosting" },
-      { href: "/security/", title: "Security" },
+    label: "Why Gati",
+    items: [
+      { href: howItWorks, title: "How it works", desc: "Local-first sync & shared data" },
+      { href: "/offline-first/", title: "Offline-first", desc: "Local SQLite mirror & sync" },
+      { href: "/self-hosted/", title: "Self-hosting", desc: "Run on your own server" },
+      { href: "/security/", title: "Security", desc: "Encryption, scopes & audit" },
+      { href: "/alternatives/", title: "Alternatives", desc: "Compare against 6-app stacks" },
     ],
   },
+];
+
+const mobileGroups = [
+  {
+    id: "product",
+    label: "Product",
+    defaultOpen: productActive,
+    items: [
+      { href: "/products/", label: "All products", desc: "The full suite & shared contracts" },
+      { href: "/products/chat/", label: "Chat", desc: "Channels, DMs and threads" },
+      { href: "/products/tasks/", label: "Projects & Tasks", desc: "Fast boards & 5-level trees" },
+      { href: "/products/files/", label: "Files & Docs", desc: "Spaces, Drive, Docs, Sheets" },
+      { href: "/products/agent/", label: "Ask Gati AI", desc: "Cross-suite BYOK agent" },
+      { href: "/products/email/", label: "Email", desc: "Shared team inboxes", badge: "Soon" },
+      { href: "/products/calendar/", label: "Calendar", desc: "Booking & schedules", badge: "Soon" },
+      { href: "/products/crm/", label: "CRM", desc: "Deals & pipelines", badge: "Soon" },
+    ],
+  },
+  {
+    id: "resources",
+    label: "Resources",
+    defaultOpen: resourcesActive,
+    items: [
+      { href: "/docs/", label: "Documentation", desc: "Guides, MCP & self-hosting" },
+      { href: "/changelog/", label: "Changelog", desc: "Recent releases & updates" },
+      { href: "/roadmap/", label: "Roadmap", desc: "Path to January 1, 2027" },
+      { href: "/glossary/", label: "Glossary", desc: "Terms & architecture concepts" },
+      { href: howItWorks, label: "How it works", desc: "Local-first sync & shared data" },
+      { href: "/offline-first/", label: "Offline-first", desc: "Local SQLite mirror & sync" },
+      { href: "/self-hosted/", label: "Self-hosting", desc: "Run on your own server" },
+      { href: "/security/", label: "Security", desc: "Encryption, scopes & audit" },
+      { href: "/alternatives/", label: "Alternatives", desc: "Compare against 6-app stacks" },
+    ],
+  },
+  {
+    id: "company",
+    label: "Company",
+    defaultOpen: companyActive,
+    items: [
+      { href: "/about/", label: "About Gati", desc: "Ghost & Steel story & team" },
+      { href: faqAnchor, label: "FAQ", desc: "Answers on launch & pricing" },
+      { href: "/privacy/", label: "Privacy", desc: "Data & telemetry commitments" },
+      { href: "https://app.usegati.com/terms", label: "Terms", external: true },
+    ],
+  },
+];
+
+const mobileQuickLinks = [
+  { href: "/pricing/", label: "Pricing", active: isPricing },
 ];
 ---
 
@@ -111,12 +158,12 @@ const resourceColumns = [
             Product
             <svg class="nav__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
           </button>
-          <div class="nav-drop__menu nav-drop__menu--product" role="menu" aria-label="Product">
-            <div class="nav-drop__block" role="none">
-              <p class="nav-drop__label">Modules</p>
-              <div class="nav-drop__grid" role="none">
-                {modules.map((item) => (
-                  <a class="nav-drop__item" href={item.href} role="menuitem">
+          <div class="nav-drop__menu nav-drop__menu--product" aria-label="Product">
+            <div class="nav-drop__block">
+              <p class="nav-drop__label">Core suite</p>
+              <div class="nav-drop__grid">
+                {coreModules.map((item) => (
+                  <a class="nav-drop__item" href={item.href}>
                     <span class="nav-drop__text">
                       <span class="nav-drop__title">{item.title}</span>
                       <span class="nav-drop__desc">{item.desc}</span>
@@ -126,19 +173,31 @@ const resourceColumns = [
               </div>
             </div>
 
-            <div class="nav-drop__block nav-drop__block--suite" role="none">
-              <p class="nav-drop__label">Suite</p>
-              <a class="nav-drop__item nav-drop__item--wide" href="/products/" role="menuitem">
-                <span class="nav-drop__text">
-                  <span class="nav-drop__title">All products <span class="nav-drop__arrow" aria-hidden="true">→</span></span>
-                  <span class="nav-drop__desc">The whole suite, its roadmap and the contracts the modules share</span>
-                </span>
-              </a>
+            <div class="nav-drop__block" role="none">
+              <p class="nav-drop__label">Coming to the suite</p>
+              <div class="nav-drop__grid nav-drop__grid--3" role="none">
+                {upcomingModules.map((item) => (
+                  <a class="nav-drop__item" href={item.href}>
+                    <span class="nav-drop__text">
+                      <span class="nav-drop__title nav-drop__title--badged">
+                        <span>{item.title}</span>
+                        <span class="nav-drop__badge">Soon</span>
+                      </span>
+                      <span class="nav-drop__desc">{item.desc}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
             </div>
 
-            <div class="nav-drop__foot">
-              <span>Open-source release · Jan 1, 2027</span>
-              <a href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            <div class="nav-drop__foot nav-drop__foot--split">
+              <a class="nav-drop__foot-primary" href="/products/">
+                All products <span class="nav-drop__arrow" aria-hidden="true">→</span>
+              </a>
+              <span class="nav-drop__foot-meta">
+                <span>Open source · January 1, 2027</span>
+                <a href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a>
+              </span>
             </div>
           </div>
         </div>
@@ -155,32 +214,34 @@ const resourceColumns = [
             Resources
             <svg class="nav__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
           </button>
-          <div class="nav-drop__menu nav-drop__menu--resources" role="menu" aria-label="Resources">
+          <div class="nav-drop__menu nav-drop__menu--resources" aria-label="Resources">
             <div class="nav-drop__columns" role="none">
               {resourceColumns.map((column) => (
                 <div class="nav-drop__column" role="none">
                   <p class="nav-drop__label">{column.label}</p>
-                  <ul class="nav-drop__list" role="none">
-                    {column.links.map((link) => (
-                      <li role="none">
-                        <a class="nav-drop__link" href={link.href} role="menuitem">{link.title}</a>
-                      </li>
+                  <div class="nav-drop__stack" role="none">
+                    {column.items.map((item) => (
+                      <a class="nav-drop__item" href={item.href}>
+                        <span class="nav-drop__text">
+                          <span class="nav-drop__title">{item.title}</span>
+                          <span class="nav-drop__desc">{item.desc}</span>
+                        </span>
+                      </a>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               ))}
             </div>
 
             <div class="nav-drop__foot nav-drop__foot--links">
               <a href="/about/">About Gati</a>
-              <a href="/#how-it-works">How it works</a>
+              <a href={faqAnchor}>FAQ</a>
+              <a href="/privacy/">Privacy</a>
             </div>
           </div>
         </div>
 
         <a class="nav__link" href="/pricing/" aria-current={isPricing ? "page" : undefined}>Pricing</a>
-        <a class="nav__link" href="/changelog/" aria-current={isChangelog ? "page" : undefined}>Changelog</a>
-        <a class="nav__link" href="/docs/" aria-current={isDocs ? "page" : undefined}>Docs</a>
       </nav>
     )}
 
@@ -194,58 +255,33 @@ const resourceColumns = [
           <a class="btn btn--quiet hide-sm" href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">
             Source <span class="btn__arrow" aria-hidden="true">↗</span>
           </a>
+          <span class="nav-actions__sep hide-sm" aria-hidden="true"></span>
           <a class="btn btn--quiet hide-sm" href="https://app.usegati.com/sign-in">Log in</a>
-          <a class="btn btn--primary btn--sm hide-sm" href="https://app.usegati.com/sign-up">
+          <a class="btn btn--cta hide-sm" href="https://app.usegati.com/sign-up">
             Get started <span class="btn__arrow" aria-hidden="true">↗</span>
           </a>
+          <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <line class="burger__line burger__line--1" x1="4" y1="6.5" x2="20" y2="6.5" />
+              <line class="burger__line burger__line--2" x1="4" y1="12" x2="20" y2="12" />
+              <line class="burger__line burger__line--3" x1="4" y1="17.5" x2="20" y2="17.5" />
+            </svg>
+          </button>
         </>
-      )}
-      {!minimal && (
-        <button class="burger" type="button" data-burger aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
       )}
     </div>
   </div>
-
-  {!minimal && (
-    <div class="mobile-drawer" id="mobile-drawer" data-drawer>
-      <div class="mobile-drawer__group">
-        <span class="mobile-drawer__label">Product</span>
-        <a href="/products/"><span>All Products Overview</span><span>→</span></a>
-        <a href="/products/chat/"><span>Chat</span></a>
-        <a href="/products/tasks/"><span>Projects &amp; Tasks</span></a>
-        <a href="/products/files/"><span>Files &amp; Docs</span></a>
-        <a href="/products/calendar/"><span>Calendar</span></a>
-        <a href="/products/email/"><span>Email</span></a>
-        <a href="/products/crm/"><span>Customers</span></a>
-        <a href="/products/agent/"><span>Ask Gati AI (BYOK)</span></a>
-      </div>
-      <div class="mobile-drawer__group">
-        <span class="mobile-drawer__label">Resources</span>
-        <a href="/docs/"><span>Docs</span><span>→</span></a>
-        <a href="/changelog/"><span>Changelog</span><span>→</span></a>
-        <a href="/roadmap/"><span>Roadmap</span><span>→</span></a>
-        <a href="/glossary/"><span>Glossary</span><span>→</span></a>
-        <a href="/alternatives/"><span>Alternatives</span><span>→</span></a>
-        <a href="/offline-first/"><span>Offline-first</span><span>→</span></a>
-        <a href="/self-hosted/"><span>Self-hosting</span><span>→</span></a>
-        <a href="/security/"><span>Security</span><span>→</span></a>
-      </div>
-      <div class="mobile-drawer__group">
-        <span class="mobile-drawer__label">Company</span>
-        <a href={howItWorks}><span>How it works</span><span>→</span></a>
-        <a href="/pricing/"><span>Pricing</span><span>→</span></a>
-        <a href="/#faq"><span>FAQ</span><span>→</span></a>
-        <a href="/about/"><span>About</span><span>→</span></a>
-        <a href="/privacy/"><span>Privacy</span><span>→</span></a>
-        <a href="https://app.usegati.com/terms"><span>Terms</span><span>↗</span></a>
-      </div>
-      <div class="mobile-drawer__ctas">
-        <a class="btn btn--primary" href="https://app.usegati.com/sign-up">Get started ↗</a>
-        <a class="btn btn--line" href="https://app.usegati.com/sign-in">Log in</a>
-        <a class="btn btn--line" href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a>
-      </div>
-    </div>
-  )}
 </header>
+
+{!minimal && (
+  <MobileDrawer
+    id="mobile-drawer"
+    groups={mobileGroups}
+    quickLinks={mobileQuickLinks}
+    primaryCta={{ label: "Get started", href: "https://app.usegati.com/sign-up", external: true }}
+    secondaryCtas={[
+      { label: "Log in", href: "https://app.usegati.com/sign-in" },
+      { label: "Source", href: "https://git.aiapps.cool/ghost-n-steel/gati-app", external: true },
+    ]}
+  />
+)}

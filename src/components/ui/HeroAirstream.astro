@@ -1,0 +1,60 @@
+---
+/**
+ * HeroAirstream — Dual-layer hero atmosphere combining a WebGL2 swift
+ * airstream & mild gradient-pool shader with 2D tapered wing-parting silk
+ * ribbons, framed by smooth bottom gradient transparency. Driven by `/hero-mesh.js`.
+ */
+import type { HTMLAttributes } from "astro/types";
+
+export interface Props extends HTMLAttributes<"div"> {
+  /** Additional class names merged onto the wrapper element. */
+  class?: string;
+}
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<div
+  class:list={["ui-airstream", className]}
+  aria-hidden="true"
+  data-ui-airstream
+  {...rest}
+>
+  <canvas class="ui-airstream__layer ui-airstream__field hero__mesh" data-airstream-field></canvas>
+  <canvas class="ui-airstream__layer ui-airstream__ribbons" data-airstream-ribbons></canvas>
+</div>
+
+<style>
+  .ui-airstream {
+    --ui-airstream-warm: var(--airstream-warm, #fbbf24);
+    --ui-airstream-cool: var(--airstream-cool, #2563eb);
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  }
+
+  .ui-airstream__layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.55s var(--ui-ease);
+  }
+
+  .ui-airstream__layer.is-live {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-airstream__layer {
+      transition: none;
+    }
+  }
+</style>

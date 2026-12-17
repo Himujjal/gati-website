@@ -3,6 +3,31 @@ import { unified } from "@astrojs/markdown-remark";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 
+function rehypeWrapTables() {
+  function walk(node) {
+    if (!node || !Array.isArray(node.children)) return;
+    for (let i = 0; i < node.children.length; i++) {
+      const child = node.children[i];
+      if (child.type === "element" && child.tagName === "table") {
+        node.children[i] = {
+          type: "element",
+          tagName: "div",
+          properties: {
+            className: ["prose-table-wrap"],
+            tabIndex: 0,
+            role: "region",
+            ariaLabel: "Scrollable table",
+          },
+          children: [child],
+        };
+      } else {
+        walk(child);
+      }
+    }
+  }
+  return (tree) => walk(tree);
+}
+
 // usegati.com — marketing pages plus the product documentation under /docs/.
 //
 // Output is plain static HTML. The build produces the same directory-per-page
@@ -30,6 +55,7 @@ export default defineConfig({
             properties: { className: ["heading-anchor"], ariaLabel: "Link to this section" },
           },
         ],
+        rehypeWrapTables,
       ],
     }),
     // Dual Shiki themes: docs.css switches on [data-theme].

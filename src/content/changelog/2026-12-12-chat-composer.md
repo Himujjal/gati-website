@@ -1,19 +1,19 @@
 ---
-title: "One composer for text, attachments and voice notes"
+title: "Unified chat composer for text, media, and voice"
 date: 2026-12-12
-summary: "One composer for text, attachments and voice notes, inline audio playback, Audio filter, and icon delivery state."
+summary: "Inline voice-note playback, an Audio tab in the media gallery, resumable uploads, and icon-based delivery states."
 areas: ["Chat"]
 ---
 
-Chat now has one composer for text, attachments and voice notes. A message carries up to five attachments, each capped at 5 MiB. Photos over the cap are re-encoded, and HEIC is converted for preview on every platform. An upload survives a reload and resumes where it stopped. The message is written only after the bytes have a confirmed reference.
+Chat now ships a single composer for messages, file attachments, and voice notes. Each message supports up to five attachments (5 MiB max per file), with automatic re-encoding for oversized photos and cross-platform HEIC previews. Uploads resume after a reload, and messages are only written once every attachment reference is confirmed.
 
-Voice notes show a waveform and an inline player in the message. The media gallery includes an **Audio** filter with Images, Files and Links. Delivery and read state show as an icon state per message.
+Voice notes render an inline waveform player directly inside the thread, and the media gallery now filters by **Audio** alongside Images, Files, and Links. Delivery and read receipts appear as compact per-message icon states.
 
-## Improvements
+## What changed
 
-- **Chat**: One composer for text, attachments and voice notes.
-- **Chat**: Voice notes have a waveform and inline player; the media gallery gains an **Audio** filter.
-- **Chat**: Delivery and read state are shown as an icon state.
+- **Unified composer**: Send text, up to five attachments, or recorded voice notes from one input bar.
+- **Audio & gallery**: Inline waveform playback for voice notes plus a dedicated **Audio** filter in the media gallery.
+- **Delivery indicators**: Per-message icon states for sent, delivered, and read status.
 
 ## Related
 

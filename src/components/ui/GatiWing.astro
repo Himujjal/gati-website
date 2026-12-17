@@ -1,0 +1,370 @@
+---
+/**
+ * GatiWing — Sculptural animated Gati wing focal mark adapted from gati-app
+ * onboarding/auth stage:
+ *   - Soft radial aura halo
+ *   - Whisper-thin rotating 130° open gradient crescent arc
+ *   - 3 depth-stacked translucent echo outline silhouettes
+ *   - Primary gradient-filled wing with stroke draw-in, buoyant float, and
+ *     rAF-damped cursor parallax via `public/ui.js` (`[data-ui-wing]`).
+ */
+export interface Props {
+  /** Primary wing SVG width/height in pixels. */
+  size?: number;
+  /** Surrounding stage container width/height in pixels. */
+  stageSize?: number;
+  /** Renders the 3 translucent parallax echo silhouettes. */
+  showEchos?: boolean;
+  /** Accessible label on the primary wing SVG. */
+  label?: string;
+  /** Optional unique ID prefix for SVG gradient definitions. */
+  uid?: string;
+  /** Additional class names on the outer stage container. */
+  class?: string;
+}
+
+const {
+  size = 102,
+  stageSize = 126,
+  showEchos = true,
+  label = "Gati",
+  uid = `wing-${Math.random().toString(36).slice(2, 8)}`,
+  class: className,
+} = Astro.props;
+
+const GATI_MARK_PATH =
+  "M 5.4 68.7 C 16 49.5 32 35.8 52 33.8 C 72 32.2 86 28.8 97.3 19.3 C 85 33.5 68 38.2 57 44.6 C 50.5 48.5 48.8 52.2 49.6 54.8 C 50.8 57.8 57 57.6 66 55.2 C 75 52.6 81.5 49.4 85.3 46.1 C 74 62.5 60 69 45 69.3 C 30 69.6 17 64.2 5.4 68.7 Z";
+
+const center = stageSize / 2;
+const auraR = Math.round(stageSize * 0.48);
+const crescentR = Math.round(stageSize * 0.43);
+
+const sx = center + Math.cos((-145 * Math.PI) / 180) * crescentR;
+const sy = center + Math.sin((-145 * Math.PI) / 180) * crescentR;
+const ex = center + Math.cos((-15 * Math.PI) / 180) * crescentR;
+const ey = center + Math.sin((-15 * Math.PI) / 180) * crescentR;
+const crescentPath = `M ${sx.toFixed(2)} ${sy.toFixed(2)} A ${crescentR} ${crescentR} 0 0 1 ${ex.toFixed(2)} ${ey.toFixed(2)}`;
+
+const auraId = `${uid}-aura`;
+const crescentId = `${uid}-crescent`;
+const fillId = `${uid}-fill`;
+---
+
+<div
+  class:list={["ui-wing", className]}
+  style={`width:${stageSize}px;height:${stageSize}px;--wing-size:${size}px;`}
+  data-ui-wing
+>
+  {/* Soft radial aura halo */}
+  <svg
+    class="ui-wing__aura"
+    width={stageSize}
+    height={stageSize}
+    viewBox={`0 0 ${stageSize} ${stageSize}`}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <radialGradient id={auraId} cx="50%" cy="50%" r="50%">
+        <stop offset="0%" class="ui-wing__aura-core" />
+        <stop offset="65%" class="ui-wing__aura-mid" />
+        <stop offset="100%" class="ui-wing__aura-edge" />
+      </radialGradient>
+    </defs>
+    <circle cx={center} cy={center} r={auraR} fill={`url(#${auraId})`} />
+  </svg>
+
+  {/* Whisper-thin rotating 130° open gradient crescent */}
+  <svg
+    class="ui-wing__crescent"
+    width={stageSize}
+    height={stageSize}
+    viewBox={`0 0 ${stageSize} ${stageSize}`}
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id={crescentId} x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="var(--ui-fg-muted)" stop-opacity="0" />
+        <stop offset="50%" class="ui-wing__crescent-mid" />
+        <stop offset="100%" stop-color="var(--ui-fg-muted)" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <path
+      d={crescentPath}
+      stroke={`url(#${crescentId})`}
+      stroke-width="1.3"
+      stroke-linecap="round"
+      fill="none"
+    />
+  </svg>
+
+  {/* Depth-stacked translucent outline echo silhouettes */}
+  {showEchos && (
+    <>
+      <svg class="ui-wing__echo ui-wing__echo--1" width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path d={GATI_MARK_PATH} fill="none" stroke="var(--ui-fg-muted)" stroke-width="0.9" stroke-linejoin="round" />
+      </svg>
+      <svg class="ui-wing__echo ui-wing__echo--2" width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path d={GATI_MARK_PATH} fill="none" stroke="var(--ui-fg-muted)" stroke-width="0.9" stroke-linejoin="round" />
+      </svg>
+      <svg class="ui-wing__echo ui-wing__echo--3" width={size} height={size} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <path d={GATI_MARK_PATH} fill="none" stroke="var(--ui-fg-muted)" stroke-width="0.9" stroke-linejoin="round" />
+      </svg>
+    </>
+  )}
+
+  {/* Primary sculptural gradient Gati wing */}
+  <div class="ui-wing__focal">
+    <svg
+      class="ui-wing__mark"
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      role="img"
+      aria-label={label}
+    >
+      <defs>
+        <linearGradient id={fillId} x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" class="ui-wing__fill-start" />
+          <stop offset="55%" class="ui-wing__fill-mid" />
+          <stop offset="100%" class="ui-wing__fill-end" />
+        </linearGradient>
+      </defs>
+      <path class="ui-wing__fill" d={GATI_MARK_PATH} fill={`url(#${fillId})`} />
+      <path
+        class="ui-wing__stroke"
+        d={GATI_MARK_PATH}
+        fill="none"
+        stroke="var(--ui-fg)"
+        stroke-width="1.35"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-dasharray="298 298"
+      />
+    </svg>
+  </div>
+</div>
+
+<style>
+  .ui-wing {
+    position: relative;
+    display: grid;
+    place-items: center;
+    margin-inline: auto;
+    user-select: none;
+  }
+
+  .ui-wing__aura,
+  .ui-wing__crescent {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .ui-wing__aura-core {
+    stop-color: var(--airstream-warm, #fbbf24);
+    stop-opacity: 0.14;
+  }
+  .ui-wing__aura-mid {
+    stop-color: var(--ui-surface);
+    stop-opacity: 0.18;
+  }
+  .ui-wing__aura-edge {
+    stop-color: var(--airstream-warm, #fbbf24);
+    stop-opacity: 0;
+  }
+
+  .ui-wing__crescent-mid {
+    stop-color: var(--ui-fg-muted);
+    stop-opacity: 0.30;
+  }
+
+  .ui-wing__crescent {
+    animation: uiWingOrbit 18s linear infinite;
+  }
+
+  .ui-wing__echo {
+    position: absolute;
+    width: var(--wing-size);
+    height: var(--wing-size);
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .ui-wing__echo--1 {
+    opacity: 0.15;
+    transform: translate3d(calc(var(--wing-px, 0) * 4px), calc(var(--wing-py, 0) * 4px), 0) scale(1.08);
+    animation: uiWingFloat1 4.8s ease-in-out infinite;
+  }
+
+  .ui-wing__echo--2 {
+    opacity: 0.085;
+    transform: translate3d(calc(var(--wing-px, 0) * 8px), calc(var(--wing-py, 0) * 8px), 0) scale(1.16);
+    animation: uiWingFloat2 4.8s ease-in-out infinite;
+  }
+
+  .ui-wing__echo--3 {
+    opacity: 0.045;
+    transform: translate3d(calc(var(--wing-px, 0) * 12px), calc(var(--wing-py, 0) * 12px), 0) scale(1.25);
+    animation: uiWingFloat3 4.8s ease-in-out infinite;
+  }
+
+  .ui-wing__focal {
+    position: relative;
+    z-index: 1;
+    width: var(--wing-size);
+    height: var(--wing-size);
+    transform: translate3d(calc(var(--wing-px, 0) * 6px), calc(var(--wing-py, 0) * 6px), 0);
+    will-change: transform;
+    animation: uiWingFloatMain 4.8s ease-in-out infinite;
+  }
+
+  .ui-wing__mark {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .ui-wing__fill-start {
+    stop-color: var(--ui-fg-muted);
+    stop-opacity: 0.62;
+  }
+  .ui-wing__fill-mid {
+    stop-color: var(--ui-fg);
+    stop-opacity: 0.90;
+  }
+  .ui-wing__fill-end {
+    stop-color: var(--ui-primary);
+    stop-opacity: 1;
+  }
+
+  .ui-wing__fill {
+    opacity: 0;
+    animation: uiWingFillIn 460ms var(--ui-ease) 220ms forwards;
+  }
+
+  .ui-wing__stroke {
+    stroke-opacity: 0.45;
+    stroke-dashoffset: 298;
+    animation: uiWingDrawIn 680ms var(--ui-ease) forwards;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .ui-wing__aura-core {
+      stop-color: var(--ui-fg-muted);
+      stop-opacity: 0.09;
+    }
+    :global(:root:not([data-theme="light"])) .ui-wing__aura-mid {
+      stop-color: var(--ui-surface);
+      stop-opacity: 0.04;
+    }
+    :global(:root:not([data-theme="light"])) .ui-wing__aura-edge {
+      stop-color: var(--ui-fg-muted);
+      stop-opacity: 0;
+    }
+    :global(:root:not([data-theme="light"])) .ui-wing__crescent-mid {
+      stop-opacity: 0.22;
+    }
+    :global(:root:not([data-theme="light"])) .ui-wing__echo--1 { opacity: 0.11; }
+    :global(:root:not([data-theme="light"])) .ui-wing__echo--2 { opacity: 0.06; }
+    :global(:root:not([data-theme="light"])) .ui-wing__echo--3 { opacity: 0.03; }
+    :global(:root:not([data-theme="light"])) .ui-wing__fill-start { stop-opacity: 0.42; }
+    :global(:root:not([data-theme="light"])) .ui-wing__fill-mid { stop-opacity: 0.78; }
+    :global(:root:not([data-theme="light"])) .ui-wing__fill-end { stop-opacity: 0.92; }
+    :global(:root:not([data-theme="light"])) .ui-wing__stroke { stroke-opacity: 0.30; }
+  }
+
+  :global(:root[data-theme="dark"]) .ui-wing__aura-core {
+    stop-color: var(--ui-fg-muted);
+    stop-opacity: 0.09;
+  }
+  :global(:root[data-theme="dark"]) .ui-wing__aura-mid {
+    stop-color: var(--ui-surface);
+    stop-opacity: 0.04;
+  }
+  :global(:root[data-theme="dark"]) .ui-wing__aura-edge {
+    stop-color: var(--ui-fg-muted);
+    stop-opacity: 0;
+  }
+  :global(:root[data-theme="dark"]) .ui-wing__crescent-mid {
+    stop-opacity: 0.22;
+  }
+  :global(:root[data-theme="dark"]) .ui-wing__echo--1 { opacity: 0.11; }
+  :global(:root[data-theme="dark"]) .ui-wing__echo--2 { opacity: 0.06; }
+  :global(:root[data-theme="dark"]) .ui-wing__echo--3 { opacity: 0.03; }
+  :global(:root[data-theme="dark"]) .ui-wing__fill-start { stop-opacity: 0.42; }
+  :global(:root[data-theme="dark"]) .ui-wing__fill-mid { stop-opacity: 0.78; }
+  :global(:root[data-theme="dark"]) .ui-wing__fill-end { stop-opacity: 0.92; }
+  :global(:root[data-theme="dark"]) .ui-wing__stroke { stroke-opacity: 0.30; }
+
+  @keyframes uiWingOrbit {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes uiWingDrawIn {
+    from { stroke-dashoffset: 298; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes uiWingFillIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes uiWingFloatMain {
+    0%, 100% {
+      transform: translate3d(calc(var(--wing-px, 0) * 6px), calc(var(--wing-py, 0) * 6px + 2px), 0);
+    }
+    50% {
+      transform: translate3d(calc(var(--wing-px, 0) * 6px), calc(var(--wing-py, 0) * 6px - 3px), 0);
+    }
+  }
+
+  @keyframes uiWingFloat1 {
+    0%, 100% {
+      transform: translate3d(calc(var(--wing-px, 0) * 4px), calc(var(--wing-py, 0) * 4px + 1.5px), 0) scale(1.08);
+    }
+    50% {
+      transform: translate3d(calc(var(--wing-px, 0) * 4px), calc(var(--wing-py, 0) * 4px - 2px), 0) scale(1.08);
+    }
+  }
+
+  @keyframes uiWingFloat2 {
+    0%, 100% {
+      transform: translate3d(calc(var(--wing-px, 0) * 8px), calc(var(--wing-py, 0) * 8px + 2px), 0) scale(1.16);
+    }
+    50% {
+      transform: translate3d(calc(var(--wing-px, 0) * 8px), calc(var(--wing-py, 0) * 8px - 2.5px), 0) scale(1.16);
+    }
+  }
+
+  @keyframes uiWingFloat3 {
+    0%, 100% {
+      transform: translate3d(calc(var(--wing-px, 0) * 12px), calc(var(--wing-py, 0) * 12px + 2.5px), 0) scale(1.25);
+    }
+    50% {
+      transform: translate3d(calc(var(--wing-px, 0) * 12px), calc(var(--wing-py, 0) * 12px - 3px), 0) scale(1.25);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-wing__crescent,
+    .ui-wing__echo,
+    .ui-wing__focal {
+      animation: none !important;
+      transform: none !important;
+    }
+    .ui-wing__echo--1 { transform: scale(1.08) !important; }
+    .ui-wing__echo--2 { transform: scale(1.16) !important; }
+    .ui-wing__echo--3 { transform: scale(1.25) !important; }
+    .ui-wing__fill {
+      opacity: 1 !important;
+      animation: none !important;
+    }
+    .ui-wing__stroke {
+      stroke-dashoffset: 0 !important;
+      animation: none !important;
+    }
+  }
+</style>

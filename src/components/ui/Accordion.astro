@@ -1,0 +1,141 @@
+---
+/**
+ * Accordion — Borderless tonal FAQ / disclosure list built on native `<details>`,
+ * enhanced with smooth height & fade transitions in `public/ui.js`.
+ */
+export interface AccordionItem {
+  question: string;
+  /** Plain text answer. Ignored when `answerHtml` is provided. */
+  answer?: string;
+  /** Trusted HTML string for inline formatting (e.g. `<span class="mono">`). */
+  answerHtml?: string;
+  /** Initial expanded state. */
+  open?: boolean;
+}
+
+export interface Props {
+  items: AccordionItem[];
+  /** Closes sibling items when opening one. */
+  single?: boolean;
+  /** Enables scroll reveal entrance (`data-ui-reveal`). */
+  reveal?: boolean;
+  /** Additional class names. */
+  class?: string;
+}
+
+const {
+  items,
+  single = false,
+  reveal = false,
+  class: className,
+} = Astro.props;
+---
+
+<div
+  class:list={["ui-accordion", "faq", className]}
+  data-ui-accordion
+  data-ui-single={single ? "true" : undefined}
+  data-ui-reveal={reveal ? "" : undefined}
+>
+  {items.map((item) => (
+    <details class="ui-accordion__item" open={item.open}>
+      <summary class="ui-accordion__trigger">
+        <span class="ui-accordion__question">{item.question}</span>
+        <span class="ui-accordion__icon" aria-hidden="true">+</span>
+      </summary>
+      <div class="ui-accordion__body" data-ui-accordion-body>
+        {item.answerHtml
+          ? <p class="ui-accordion__answer" set:html={item.answerHtml} />
+          : <p class="ui-accordion__answer">{item.answer}</p>}
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .ui-accordion {
+    display: grid;
+    gap: 0.65rem;
+    max-width: 72ch;
+  }
+
+  .ui-accordion__item {
+    border: 0;
+    border-radius: var(--ui-radius-md);
+    background: var(--ui-surface);
+    box-shadow: var(--ui-shadow-sm);
+    overflow: hidden;
+    transition:
+      background-color var(--ui-duration-fast) var(--ui-ease),
+      box-shadow var(--ui-duration) var(--ui-ease);
+  }
+
+  .ui-accordion__item:hover {
+    background: color-mix(in srgb, var(--ui-surface) 62%, var(--ui-surface-hover));
+    box-shadow: var(--ui-shadow-hover-sm);
+  }
+
+  .ui-accordion__trigger {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.98rem 1.2rem;
+    font-weight: 500;
+    color: var(--ui-fg);
+    cursor: pointer;
+    user-select: none;
+    transition: color var(--ui-duration-fast) var(--ui-ease);
+  }
+
+  .ui-accordion__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .ui-accordion__question {
+    flex: 1;
+    line-height: 1.45;
+  }
+
+  .ui-accordion__icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    font-family: var(--ui-font-mono);
+    font-size: 1.1rem;
+    line-height: 1;
+    color: var(--ui-fg-muted);
+    transition:
+      transform var(--ui-duration) var(--ui-ease),
+      color var(--ui-duration-fast) var(--ui-ease);
+  }
+
+  .ui-accordion__item[open] .ui-accordion__icon {
+    transform: rotate(45deg);
+    color: var(--ui-fg);
+  }
+
+  .ui-accordion__body {
+    padding: 0 1.2rem 1.05rem;
+  }
+
+  .ui-accordion__answer {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.62;
+    color: var(--ui-fg-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ui-accordion__item,
+    .ui-accordion__trigger,
+    .ui-accordion__icon {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+</style>
