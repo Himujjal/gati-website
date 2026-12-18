@@ -4,6 +4,8 @@ description: "Create a Gati account, make a workspace, invite your team, and see
 section: "Getting started"
 order: 30
 status: stable
+icon: "layout-grid"
+updated: 2026-12-14
 ---
 
 A Gati account is one person. A workspace is where work lives: its channels, projects, files, and members. One account can belong to several workspaces, and you can switch between them without signing out.
@@ -54,4 +56,3 @@ If you work across two accounts, the account sheet can hold more than one signed
 
 - [Offline and sync](/docs/getting-started/offline-and-sync/) explains what the app does while you are offline and how a write reaches the server.
 - [Run Gati locally](/docs/getting-started/run-locally/) covers a self-hosted instance if you would rather not use the hosted one.
-- The source, including the workspace, invite, and role code paths this page describes, is at [git.aiapps.cool/ghost-n-steel/gati-app](https://git.aiapps.cool/ghost-n-steel/gati-app).

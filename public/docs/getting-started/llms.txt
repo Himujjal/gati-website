@@ -1,13 +1,13 @@
 # Getting started with Gati | Ghost & Steel
 
-> Start here: what Gati is, how to run the open-source app from source, what a new workspace gives you, and the offline-first model every screen follows. Gati releases January 1, 2027; the core suite is usable today and the source is public.
+> Start here: what Gati is, how to run the app locally, what a new workspace gives you, and the offline-first model every screen follows. Gati releases January 1, 2027; the core suite is usable today.
 
 Canonical URL: https://usegati.com/docs/getting-started/
 
 ## Pages
 
 - [What is Gati](https://usegati.com/docs/getting-started/what-is-gati/): Seven modules in one workspace, one identity, one permission model, one 30-day bin, and an offline-first SQLite mirror synced by the Flux engine.
-- [Run Gati locally](https://usegati.com/docs/getting-started/run-locally/): From clone to running app — `bun run setup`, `bun dev`, the ports and `.env` values that control them, embedded SQLite versus MinIO/S3, `bun run doctor`, and the first-run problems worth knowing.
+- [Run Gati locally](https://usegati.com/docs/getting-started/run-locally/): From setup to running app — `bun run setup`, `bun dev`, the ports and `.env` values that control them, embedded SQLite versus MinIO/S3, `bun run doctor`, and the first-run problems worth knowing.
 - [Your first workspace](https://usegati.com/docs/getting-started/first-workspace/): Create an account, make a workspace, invite your team, and see what a new member gets on first sign-in.
 - [Offline and sync](https://usegati.com/docs/getting-started/offline-and-sync/): The local mirror, optimistic writes, the outbox, per-item sync state, what does not sync, and how conflicts resolve.
 
@@ -15,6 +15,5 @@ Canonical URL: https://usegati.com/docs/getting-started/
 
 - [Module guides](https://usegati.com/docs/guide/): Day-to-day work in chat, tasks and files.
 - [Self-hosting](https://usegati.com/docs/self-hosting/deployment/): Run Gati on your own server instead of locally.
-- [Source repository](https://git.aiapps.cool/ghost-n-steel/gati-app): The code these pages describe.
 
 Full site index: https://usegati.com/llms.txt

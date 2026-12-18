@@ -62,7 +62,7 @@ const faqItems = [
   {
     question: "When does Gati launch — can I use it now?",
     answerHtml:
-      'The full open-source release is January 1, 2027. The source is public now and the core suite is in active development, so you can read or fork the code today and open the app at <span class="mono">app.usegati.com</span>.',
+      'The full release is January 1, 2027. The core suite is in active development, and you can open the app at <span class="mono">app.usegati.com</span>.',
   },
   {
     question: "What’s included in Gati?",
@@ -84,21 +84,16 @@ const faqItems = [
     answer:
       "Private personal spaces — My Files and your personal project — belong to you. Workspace admins can’t read them without an audited offboarding transfer. Ask Gati AI only surfaces what you’re permitted to see, and never leaks private spaces or restricted folders to people without access.",
   },
-  {
-    question: "Is Gati open source? Can I inspect or fork it?",
-    answer:
-      "Yes. The source is public now, so you can read it, fork it, or run it locally. Local runs use embedded SQLite, with PostgreSQL there for larger, distributed setups.",
-  },
 ];
 ---
 
 <Base
   title={"Gati — One work suite instead of six"}
-  description={"Chat, Tasks, Files, Calendar, Email, CRM and one BYOK AI agent — an open-source, offline-first work suite. Releasing January 1, 2027."}
+  description={"Chat, Tasks, Files, Calendar, Email, CRM and one BYOK AI agent — an offline-first work suite. Releasing January 1, 2027."}
   canonical={"https://usegati.com/"}
   ogImage={"https://usegati.com/og/home.png"}
-  ogAlt={"Gati — one open-source, offline-first work suite: Chat, Tasks, Files, Calendar, Email, CRM and AI."}
-  ld={["{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://usegati.com/#org\",\"name\":\"Gati\",\"url\":\"https://usegati.com/\",\"logo\":\"https://usegati.com/gati-mark-light.png\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"Ghost & Steel\",\"url\":\"https://ghoststeel.cc\"}},{\"@type\":\"WebSite\",\"@id\":\"https://usegati.com/#site\",\"url\":\"https://usegati.com/\",\"name\":\"Gati\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"SoftwareApplication\",\"@id\":\"https://usegati.com/#app\",\"name\":\"Gati\",\"applicationCategory\":\"BusinessApplication\",\"operatingSystem\":\"Web, iOS, Android\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"FAQPage\",\"@id\":\"https://usegati.com/#faq\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"When does Gati launch — can I use it now?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The full open-source release is January 1, 2027. The source is public now and the core suite is in active development, so you can read or fork the code today and open the app at app.usegati.com.\"}},{\"@type\":\"Question\",\"name\":\"What’s included in Gati?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"One workspace with Chat, Projects & Tasks, Files & Docs, Calendar, Email, and CRM — plus Ask Gati AI, the built-in assistant that works across all of them.\"}},{\"@type\":\"Question\",\"name\":\"Does Gati work offline?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Gati is offline-first: every screen reads from a local SQLite mirror, edits apply right away, and each item shows a clear sync state. Your work is preserved offline while you’re away from a connection.\"}},{\"@type\":\"Question\",\"name\":\"How does Ask Gati AI pricing work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"You bring your own key — from OpenAI, Anthropic, Google, or a local model — and pay your provider directly. Gati adds no markup and there’s no separate AI subscription to buy. You can revoke the key at any time, and answers stay within what you have permission to see.\"}},{\"@type\":\"Question\",\"name\":\"Who can see my data?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Private personal spaces — My Files and your personal project — belong to you. Workspace admins can’t read them without an audited offboarding transfer. Ask Gati AI only surfaces what you’re permitted to see, and never leaks private spaces or restricted folders to people without access.\"}},{\"@type\":\"Question\",\"name\":\"Is Gati open source? Can I inspect or fork it?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. The source is public now, so you can read it, fork it, or run it locally. Local runs use embedded SQLite, with PostgreSQL there for larger, distributed setups.\"}}]}]}"]}
+  ogAlt={"Gati — one offline-first work suite: Chat, Tasks, Files, Calendar, Email, CRM and AI."}
+  ld={["{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://usegati.com/#org\",\"name\":\"Gati\",\"url\":\"https://usegati.com/\",\"logo\":\"https://usegati.com/gati-mark-light.png\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"Ghost & Steel\",\"url\":\"https://ghoststeel.cc\"}},{\"@type\":\"WebSite\",\"@id\":\"https://usegati.com/#site\",\"url\":\"https://usegati.com/\",\"name\":\"Gati\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"SoftwareApplication\",\"@id\":\"https://usegati.com/#app\",\"name\":\"Gati\",\"applicationCategory\":\"BusinessApplication\",\"operatingSystem\":\"Web, iOS, Android\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"FAQPage\",\"@id\":\"https://usegati.com/#faq\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"When does Gati launch — can I use it now?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The full release is January 1, 2027. The core suite is in active development, and you can open the app at app.usegati.com.\"}},{\"@type\":\"Question\",\"name\":\"What’s included in Gati?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"One workspace with Chat, Projects & Tasks, Files & Docs, Calendar, Email, and CRM — plus Ask Gati AI, the built-in assistant that works across all of them.\"}},{\"@type\":\"Question\",\"name\":\"Does Gati work offline?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Gati is offline-first: every screen reads from a local SQLite mirror, edits apply right away, and each item shows a clear sync state. Your work is preserved offline while you’re away from a connection.\"}},{\"@type\":\"Question\",\"name\":\"How does Ask Gati AI pricing work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"You bring your own key — from OpenAI, Anthropic, Google, or a local model — and pay your provider directly. Gati adds no markup and there’s no separate AI subscription to buy. You can revoke the key at any time, and answers stay within what you have permission to see.\"}},{\"@type\":\"Question\",\"name\":\"Who can see my data?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Private personal spaces — My Files and your personal project — belong to you. Workspace admins can’t read them without an audited offboarding transfer. Ask Gati AI only surfaces what you’re permitted to see, and never leaks private spaces or restricted folders to people without access.\"}}]}]}"]}
   home
   scripts={["/script.js","/hero-mesh.js"]}
 >
@@ -110,7 +105,7 @@ const faqItems = [
     <HeroAirstream />
     <div class="wrap">
       <div class="hero__center">
-        <Badge variant="surface" class="hero__release">Open source</Badge>
+        <Badge variant="surface" class="hero__release">Releasing January 1, 2027</Badge>
 
         <div class="hero__mark">
           <GatiWing size={102} stageSize={126} uid="hero-wing" />
@@ -120,7 +115,6 @@ const faqItems = [
 
         <div class="hero__ctas">
           <Button variant="primary" size="lg" pill href="https://app.usegati.com/sign-up">Get started</Button>
-          <Button variant="secondary" size="lg" pill arrow="up-right" href="https://git.aiapps.cool/ghost-n-steel/gati-app" external>Source</Button>
         </div>
       </div>
 
@@ -1022,7 +1016,7 @@ const faqItems = [
         <div class="how__trust">
           <p><strong>1 login · 1 permission model · Offboard in one click</strong> <span>Unified Identity</span></p>
           <p><strong>Bring your own API key · 0% AI markup</strong> <span>BYOK Privacy</span></p>
-          <p><strong>100% Open Source</strong> <a href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Browse the code ↗</a></p>
+          <p><strong>Offline-first by design</strong> <a href="/offline-first/">How sync works ↗</a></p>
         </div>
       </div>
       </div>
@@ -1071,7 +1065,7 @@ const faqItems = [
         eyebrow="FAQ"
         title="Common questions."
         titleId="faq-title"
-        description="Straight answers on timing, what’s included, working offline, AI pricing, privacy, and open source."
+        description="Straight answers on timing, what’s included, working offline, AI pricing, and privacy."
         reveal
       />
 

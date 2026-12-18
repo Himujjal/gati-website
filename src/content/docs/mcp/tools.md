@@ -3,6 +3,8 @@ title: "MCP tools"
 description: "Reference for all 27 Gati MCP tools: purpose, required scope, parameters with bounds and defaults, and an example call for each."
 section: "MCP"
 order: 40
+icon: "wrench"
+updated: 2026-12-14
 ---
 
 The server exposes 27 tools. This page documents each one: what it does, the scope it needs, every parameter with its type and bounds, and a worked call. The schemas here are transcribed from the server's input definitions, so a value that is out of bounds is rejected before the tool body runs.

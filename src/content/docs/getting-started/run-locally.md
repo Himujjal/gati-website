@@ -1,9 +1,11 @@
 ---
 title: "Run Gati locally"
-description: "Run Gati from source with bun run setup and bun dev: prerequisites, ports, SQLite storage, and the first-run problems worth knowing."
+description: "Run Gati locally with bun run setup and bun dev: prerequisites, ports, SQLite storage, and the first-run problems worth knowing."
 section: "Getting started"
 order: 20
 status: stable
+icon: "terminal"
+updated: 2026-12-14
 ---
 
 Gati runs from one repository on your machine: an Elysia API, an Expo client that serves the web app and builds the native apps, and no Docker requirement. This page covers the path from a clean checkout to a signed-in app on `http://localhost:8081`.

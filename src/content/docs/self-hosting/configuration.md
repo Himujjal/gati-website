@@ -4,6 +4,8 @@ description: "Every Gati environment variable that matters, its default, whether
 section: "Self-hosting"
 order: 20
 status: stable
+icon: "settings"
+updated: 2026-12-14
 ---
 
 Gati reads configuration from environment variables, in practice a `.env` file at the repository root that Bun loads at startup. `bun dev` and `bun run setup` write a minimal one on first run and never overwrite it; `.env.example` is the annotated reference.

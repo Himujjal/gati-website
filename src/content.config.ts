@@ -21,6 +21,8 @@ const docs = defineCollection({
     order: z.number().default(100),
     /** Optional "last reviewed" date, rendered under the page title. */
     updated: z.coerce.date().optional(),
+    /** Optional icon name from src/lib/icons.mjs, shown in the sidebar and cards. */
+    icon: z.string().optional(),
     /** Set for pages that describe work not yet in the public app. */
     status: z.enum(["stable", "in-development", "planned"]).default("stable"),
   }),

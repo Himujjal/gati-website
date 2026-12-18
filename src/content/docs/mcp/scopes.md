@@ -3,6 +3,8 @@ title: "Scopes"
 description: "Every Gati MCP scope, the read-only and full-access presets, and how scope checks combine with workspace membership and item permissions."
 section: "MCP"
 order: 30
+icon: "key"
+updated: 2026-12-14
 ---
 
 A scope is a permission attached to a credential. It says what the credential may attempt in a workspace. It never grants more than the user behind the credential already has — see [Scope checks and real permissions](#scope-checks-and-real-permissions).

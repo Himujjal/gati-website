@@ -48,6 +48,8 @@ export interface DocsEntry {
   section: string;
   order: number;
   status: "stable" | "in-development" | "planned";
+  /** Icon name from src/lib/icons.mjs (optional). */
+  icon?: string;
 }
 
 export interface DocsGroup {
@@ -87,4 +89,48 @@ export function groupDocs(entries: DocsEntry[]): DocsGroup[] {
 /** Flatten groups back into reading order, for prev/next links. */
 export function flattenDocs(groups: DocsGroup[]): DocsEntry[] {
   return groups.flatMap((group) => group.entries);
+}
+
+/**
+ * Human label for a frontmatter `section` id, e.g. "Guide" -> "Module guides".
+ * Falls back to the raw id so an unknown section still reads sensibly.
+ */
+export function docsSectionLabel(section: string): string {
+  return DOCS_SECTIONS.find((item) => item.id === section)?.label ?? section;
+}
+
+/** Compare two route paths ignoring a trailing slash. */
+function samePath(a: string, b: string): boolean {
+  return a.replace(/\/+$/, "") === b.replace(/\/+$/, "");
+}
+
+/**
+ * Landing page for a sidebar group, when it has one: `/docs/` for Overview
+ * and `/docs/<section-slug>/` for the rest. Returns `null` when the group has
+ * no index page, so the breadcrumb falls back to a plain label.
+ */
+export function docsGroupRoot(group: DocsGroup): string | null {
+  const slug = group.id.toLowerCase().replace(/\s+/g, "-");
+  const candidate = slug === "overview" ? "/docs/" : `/docs/${slug}/`;
+  const match = group.entries.find((entry) => samePath(entry.path, candidate));
+  return match ? match.path : null;
+}
+
+/**
+ * Sidebar rows for a group after folding a redundant root page into the group
+ * heading (which links to that root). A root entry is dropped when it repeats
+ * the group label ("Getting started", "Module guides", "Self-hosting") or is
+ * the docs home itself ("Gati documentation" under Overview); a distinctly
+ * titled root page such as "MCP server" stays as its own row.
+ */
+export function docsSidebarEntries(group: DocsGroup): DocsEntry[] {
+  const root = docsGroupRoot(group);
+  if (!root) return group.entries;
+  const label = group.label.trim().toLowerCase();
+  const rootIsDocsHome = samePath(root, "/docs/");
+  return group.entries.filter((entry) => {
+    if (!samePath(entry.path, root)) return true;
+    const repeatsLabel = entry.title.trim().toLowerCase() === label;
+    return !rootIsDocsHome && !repeatsLabel;
+  });
 }

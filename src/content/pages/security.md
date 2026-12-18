@@ -56,7 +56,7 @@ Every MCP `tools/call` writes one row: user, workspace, credential, tool, outcom
 
 ## Reporting a problem
 
-Report issues at [git.aiapps.cool/ghost-n-steel/gati-app](https://git.aiapps.cool/ghost-n-steel/gati-app). Issues are public: never paste credentials/tokens/customer data.
+Report suspected vulnerabilities to [privacy@usegati.com](mailto:privacy@usegati.com) with "security" in the subject. Never paste credentials, tokens, or customer data in the report.
 
 ## Related
 

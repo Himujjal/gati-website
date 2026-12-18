@@ -14,8 +14,8 @@ Canonical URL: https://usegati.com/pricing/
 - Savings calculator — Pick tools and team size to compare a separate-tools stack with Gati's flat price.
 - Cost comparison — A per-tool ledger at Dec 2026 list prices (Slack Pro $7.25, Asana Starter $10.99, Google Workspace Starter $7.00, HubSpot Starter $20.00 per user/mo, annual billing). Ten people cost $5,428.80/yr on that stack against $240.00/yr for Gati Team, which is priced per workspace. Each vendor's own list price governs.
 - Where separate tools still win — They ship today (Gati releases January 1, 2027); each is deeper on its single job (Gati's Email, Calendar and CRM come later); and they have marketplaces and third-party integrations Gati does not have yet.
-- Where one workspace wins — One flat price per workspace instead of per user per tool; Chat/tasks/docs/files/calendar/email/CRM under one login; cross-module AI (BYOK or included actions); offline-first across the whole suite; one place for people, access and deleted items; open-source portable SQLite/PostgreSQL; one shared record across modules; personal spaces that stay personal.
-- FAQ on this page — stopping payment (Duo stays free for 2 users, storage stays portable), small-team pricing (Team is $25/mo up to 25 people), AI is optional and BYOK, and self-hosting or forking the source.
+- Where one workspace wins — One flat price per workspace instead of per user per tool; Chat/tasks/docs/files/calendar/email/CRM under one login; cross-module AI (BYOK or included actions); offline-first across the whole suite; one place for people, access and deleted items; portable SQLite/PostgreSQL; one shared record across modules; personal spaces that stay personal.
+- FAQ on this page — stopping payment (Duo stays free for 2 users, storage stays portable), small-team pricing (Team is $25/mo up to 25 people), AI is optional and BYOK, and self-hosting on portable SQLite/PostgreSQL.
 
 ## Related
 

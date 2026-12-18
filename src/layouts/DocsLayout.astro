@@ -2,17 +2,23 @@
 /**
  * DocsLayout — the reading shell for /docs/.
  *
- * Three columns on desktop: the page index, the article, and the on-page
- * contents. Both side columns are sticky and scroll independently of the
- * article; below 1180px the contents drop, and below 860px the shell is a
- * single column with the article first and the full index closing the page.
+ * Three columns on wide screens: the page index (270px), the article (max
+ * 720px), and the on-page contents rail (270px). Below 1324px the rail folds
+ * into an in-article disclosure; below 1022px the sidebar becomes an off-canvas
+ * drawer behind a sticky page bar. Both side columns are sticky under the
+ * shared masthead with independent scroll and soft fade masks.
  *
- * All styling lives in public/docs.css. This file only owns the markup and
- * the hooks that public/docs.js looks for: [data-docs-filter],
- * [data-docs-group], .docs__list li, and .docs__toc a.
+ * All styling lives in public/docs.css; behaviour lives in public/docs.js.
+ * Markup hooks docs.js looks for:
+ *   [data-docs-sidebar] / [data-docs-scrim] / [data-docs-drawer-toggle]
+ *   [data-docs-search] / [data-docs-search-open] / [data-search-input] …
+ *   .docs__toc-list a[href^="#"] / [data-toc-marker] / [data-toc-top]
+ *   [data-copy-page] / [data-copy-code] / [data-copy-link] / [data-docs-menu]
+ *   [data-docs-feedback] / [data-feedback]
  */
 import Base from "./Base.astro";
-import type { DocsGroup } from "../docs/nav";
+import DocsIcon from "../components/DocsIcon.astro";
+import { docsGroupRoot, docsSectionLabel, docsSidebarEntries, type DocsGroup } from "../docs/nav";
 
 export interface Heading {
   depth: number;
@@ -31,9 +37,30 @@ interface Props {
   groups: DocsGroup[];
   prev?: { path: string; title: string };
   next?: { path: string; title: string };
+  /** Raw Markdown twin of this page, e.g. /docs/mcp/tools.md */
+  markdownPath: string;
+  /** File id inside src/content/docs (no extension), e.g. guide/chat */
+  sourceId: string;
+  /** Optional frontmatter `updated` as YYYY-MM-DD. */
+  updated?: string;
+  /** Optional icon name from src/lib/icons.mjs. */
+  icon?: string;
 }
 
-const { title, description, path, section, headings, groups, prev, next, status } = Astro.props;
+const {
+  title,
+  description,
+  path,
+  section,
+  status,
+  headings,
+  groups,
+  prev,
+  next,
+  markdownPath,
+  sourceId,
+  updated,
+} = Astro.props;
 
 // Sidebar entries are built without a trailing slash while the route has one,
 // so compare the two forms rather than the raw strings. This is what marks the
@@ -47,6 +74,34 @@ const prevPage = prev ?? (index > 0 ? entries[index - 1] : undefined);
 const nextPage = next ?? (index >= 0 && index < entries.length - 1 ? entries[index + 1] : undefined);
 
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+
+// The group label ("Module guides") is what readers see; the raw section id
+// ("Guide") only appears in frontmatter.
+const group =
+  groups.find((item) => item.id === section) ??
+  groups.find((item) => item.entries.some((entry) => key(entry.path) === here));
+const label = group ? group.label : docsSectionLabel(section);
+const root = group ? docsGroupRoot(group) : null;
+const isRoot = here === "/docs";
+const rootIsHere = !!root && key(root) === here;
+const sectionRoot = root && !rootIsHere ? root : null;
+
+// Sidebar groups: when a group has a landing page, its heading links there
+// and any duplicate root row is folded away (a distinctly titled root like
+// "MCP server" keeps its row). Active state lives on the heading when the
+// reader is on that root page, otherwise on the current child row.
+const navGroups = groups.map((item) => {
+  const groupRoot = docsGroupRoot(item);
+  const groupRootHere = !!groupRoot && key(groupRoot) === here;
+  return {
+    id: item.id,
+    label: item.label,
+    root: groupRoot,
+    rootHere: groupRootHere,
+    entries: docsSidebarEntries(item),
+  };
+});
+
 // `stable` prints nothing — a marker on every page would be noise. The two
 // other states say something the reader cannot see for themselves.
 const STATUS_LABEL: Record<Props["status"], string> = {
@@ -55,125 +110,302 @@ const STATUS_LABEL: Record<Props["status"], string> = {
   planned: "Planned",
 };
 const statusLabel = STATUS_LABEL[status];
+
+const updatedIso = updated ? String(updated).slice(0, 10) : "";
+const updatedLabel = updatedIso
+  ? new Intl.DateTimeFormat("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(`${updatedIso}T00:00:00Z`))
+  : "";
+
+const canonical = new URL(path, Astro.site).href;
+const editUrl = `https://github.com/Himujjal/gati-website/edit/main/src/content/docs/${sourceId}.md`;
 ---
 
 <Base
   title={`${title} — Gati docs`}
   description={description}
-  canonical={new URL(path, Astro.site).href}
+  canonical={canonical}
   active="docs"
   docs
   compactFooter
   scripts={["/script.js", "/docs.js"]}
 >
-  <div class="docs">
-    <div class="docs__inner">
-      <div class="docs__mobile-bar">
-        <button
-          type="button"
-          class="docs__mobile-trigger"
-          aria-expanded="false"
-          aria-controls="docs-sidebar"
-          data-docs-menu-toggle
-        >
-          <span class="docs__mobile-trigger-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-            Docs menu
-          </span>
-          <span class="docs__mobile-section">{section}</span>
-        </button>
-      </div>
+  <Fragment slot="head">
+    <link rel="alternate" type="text/markdown" href={markdownPath} title={`${title} — Markdown source`}>
+  </Fragment>
 
-      <nav class="docs__sidebar" id="docs-sidebar" aria-label="Documentation index" data-docs-sidebar>
-        <div class="docs__search">
-          <label class="docs__search-label" for="docs-filter">Search docs</label>
-          <input
-            class="docs__search-input"
-            id="docs-filter"
-            type="search"
-            placeholder="Filter pages…"
-            data-docs-filter
-            autocomplete="off"
-            spellcheck="false"
-          >
+  <div class="docs">
+    <div class="docs__pagebar" data-docs-pagebar>
+      <button
+        class="docs__pagebar-btn docs__pagebar-menu"
+        type="button"
+        aria-controls="docs-sidebar"
+        aria-expanded="false"
+        data-docs-drawer-toggle
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h11"/></svg>
+        <span class="docs-sr">Open documentation menu</span>
+        <span class="docs__pagebar-label">{isRoot ? "Docs" : label}</span>
+      </button>
+      <button
+        class="docs__pagebar-btn docs__pagebar-search"
+        type="button"
+        aria-label="Search docs"
+        aria-haspopup="dialog"
+        aria-controls="docs-search"
+        aria-keyshortcuts="Meta+K Control+K"
+        data-docs-search-open
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      </button>
+    </div>
+
+    <div class="docs__scrim" data-docs-scrim aria-hidden="true"></div>
+
+    <div class="docs__inner">
+      <nav class="docs__sidebar" id="docs-sidebar" aria-label="Documentation" data-docs-sidebar>
+        <div class="docs__drawer-head">
+          <span class="docs__drawer-title">Documentation</span>
+          <button class="docs__icon-btn" type="button" aria-label="Close documentation menu" data-docs-drawer-close>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
         </div>
 
-        <div class="docs__nav">
-          {groups.map((group) => (
+        <div class="docs__sidebar-search">
+          <button
+            class="docs__search-trigger"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="docs-search"
+            aria-keyshortcuts="Meta+K Control+K"
+            data-docs-search-open
+          >
+            <svg class="docs__search-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+            <span class="docs__search-trigger-text">Search docs…</span>
+            <kbd class="docs__search-kbd" data-search-kbd aria-hidden="true">⌘K</kbd>
+          </button>
+        </div>
+
+        <div class="docs__nav" data-docs-nav>
+          {navGroups.map((item) => (
             <section class="docs__group" data-docs-group>
-              <h2 class="docs__group-title">{group.label}</h2>
-              <ul class="docs__list">
-                {group.entries.map((entry) => (
-                  <li>
-                    <a class="docs__link" href={entry.path} aria-current={key(entry.path) === here ? "page" : undefined}>
-                      {entry.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <h2 class="docs__group-title">
+                {item.root ? (
+                  <a
+                    class="docs__group-link"
+                    href={item.root}
+                    aria-current={item.rootHere ? "page" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  item.label
+                )}
+              </h2>
+              {item.entries.length > 0 && (
+                <ul class="docs__list">
+                  {item.entries.map((entry) => (
+                    <li>
+                      <a
+                        class="docs__link"
+                        href={entry.path}
+                        aria-current={
+                          key(entry.path) === here && !item.rootHere ? "page" : undefined
+                        }
+                      >
+                        {entry.icon && <DocsIcon name={entry.icon} class="docs__link-icon" />}
+                        <span class="docs__link-text">{entry.title}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           ))}
-        </div>
 
-        {/* Release notes live outside the filterable index: they are a
-            different kind of page (dated entries, not manual chapters), so
-            they sit at the foot of the sidebar where the filter cannot
-            hide them. */}
-        <section class="docs__group">
-          <h2 class="docs__group-title">Release notes</h2>
-          <ul class="docs__list">
-            <li>
-              <a class="docs__link" href="/changelog/">Changelog <span aria-hidden="true">→</span></a>
-            </li>
-          </ul>
-        </section>
+          {/* Release notes sit outside the manual sections: they are dated
+              entries, not chapters, so they close the sidebar. */}
+          <section class="docs__group docs__group--release">
+            <h2 class="docs__group-title">Release notes</h2>
+            <ul class="docs__list">
+              <li>
+                <a class="docs__link" href="/changelog/">
+                  <DocsIcon name="clock" class="docs__link-icon" />
+                  <span class="docs__link-text">Changelog</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+        </div>
       </nav>
 
       <main class="docs__main" id="main">
         <article class="docs__article">
-          <nav class="docs__crumbs" aria-label="Breadcrumb">
-            <a href="/docs/">Docs</a>
-            <span class="docs__crumbs-sep" aria-hidden="true">/</span>
-            <span>{section}</span>
-          </nav>
+          <header class="docs__header">
+            <div class="docs__header-top">
+              <nav class="docs__crumbs" aria-label="Breadcrumb">
+                <ol class="docs__crumbs-list">
+                  {isRoot ? (
+                    <li><span class="docs__crumbs-current" aria-current="page">Docs</span></li>
+                  ) : (
+                    <>
+                      <li><a href="/docs/">Docs</a></li>
+                      <li class="docs__crumbs-sep" aria-hidden="true">/</li>
+                      <li>
+                        {sectionRoot ? (
+                          <a href={sectionRoot}>{label}</a>
+                        ) : (
+                          <span class="docs__crumbs-current" aria-current="page">{label}</span>
+                        )}
+                      </li>
+                    </>
+                  )}
+                </ol>
+              </nav>
 
-          <h1 class="docs__title">{title}</h1>
-          {statusLabel && (
-            <p class={`docs__status docs__status--${status}`}>{statusLabel}</p>
-          )}
+              <div class="docs__actions">
+                <div class="docs__split">
+                  <button
+                    class="docs__btn docs__btn--copy"
+                    type="button"
+                    data-copy-page
+                    data-markdown-path={markdownPath}
+                    aria-label="Copy page as Markdown"
+                  >
+                    <svg class="docs__btn-icon docs__icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <svg class="docs__btn-icon docs__icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 5 5L20 7"/></svg>
+                    <span data-copy-page-label>Copy page</span>
+                  </button>
+                  <button
+                    class="docs__btn docs__btn--caret"
+                    type="button"
+                    aria-label="More page actions"
+                    aria-haspopup="menu"
+                    aria-expanded="false"
+                    aria-controls="docs-page-menu"
+                    data-docs-menu-toggle
+                  >
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg>
+                  </button>
+                </div>
+
+                <div class="docs__menu" id="docs-page-menu" role="menu" aria-label="Page actions" data-docs-menu hidden>
+                  <a class="docs__menu-item" role="menuitem" href={markdownPath} target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg>
+                    <span>View as Markdown</span>
+                  </a>
+                  <button class="docs__menu-item" type="button" role="menuitem" data-copy-link data-copy-url={canonical}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                    <span data-copy-link-label>Copy link</span>
+                  </button>
+                  <a class="docs__menu-item" role="menuitem" href={editUrl} target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    <span>Edit on GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <h1 class="docs__title">{title}</h1>
+            {description && <p class="docs__lead">{description}</p>}
+
+            {(statusLabel || updatedLabel) && (
+              <div class="docs__meta">
+                {statusLabel && <span class={`docs__badge docs__badge--${status}`}>{statusLabel}</span>}
+                {updatedLabel && (
+                  <span class="docs__updated">
+                    Updated <time datetime={updatedIso}>{updatedLabel}</time>
+                  </span>
+                )}
+              </div>
+            )}
+          </header>
 
           {toc.length > 2 && (
-            <details class="docs__mobile-toc">
+            <details class="docs__mobile-toc" data-docs-mobile-toc>
               <summary class="docs__mobile-toc-summary">
-                <span>On this page</span>
-                <svg class="docs__mobile-toc-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg>
+                <span class="docs__mobile-toc-label">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+                  On this page
+                </span>
+                <svg class="docs__mobile-toc-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4"/></svg>
               </summary>
-              <ul class="docs__toc-list">
-                {toc.map((heading) => (
-                  <li class={`docs__toc-item docs__toc-item--h${heading.depth}`}>
-                    <a href={`#${heading.slug}`}>{heading.text}</a>
-                  </li>
-                ))}
-              </ul>
+              <div class="docs__mobile-toc-track">
+                <ul class="docs__toc-list">
+                  {toc.map((heading) => (
+                    <li class={`docs__toc-item docs__toc-item--h${heading.depth}`}>
+                      <a href={`#${heading.slug}`}>{heading.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </details>
           )}
 
-          <div class="prose">
+          <div class="prose" data-docs-prose>
             <slot />
           </div>
+
+          <section
+            class="docs__feedback"
+            aria-label="Page feedback"
+            data-docs-feedback
+            data-feedback-key={path}
+            data-page-title={title}
+            data-page-url={canonical}
+          >
+            <p class="docs__feedback-q">Was this page helpful?</p>
+            <div class="docs__feedback-actions">
+              <button
+                class="docs__feedback-btn"
+                type="button"
+                data-feedback="up"
+                aria-pressed="false"
+                aria-label="Yes, this page was helpful"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+                <span>Yes</span>
+              </button>
+              <button
+                class="docs__feedback-btn"
+                type="button"
+                data-feedback="down"
+                aria-pressed="false"
+                aria-label="No, this page was not helpful"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>
+                <span>No</span>
+              </button>
+            </div>
+            <p class="docs__feedback-note" role="status" data-feedback-note></p>
+          </section>
 
           <nav class="docs__pager" aria-label="Previous and next pages">
             {prevPage ? (
               <a class="docs__pager-link docs__pager-link--prev" href={prevPage.path}>
-                <span class="docs__pager-dir">Previous</span>
+                <span class="docs__pager-dir">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 3.5 5 8l4.5 4.5"/></svg>
+                  Previous
+                </span>
                 <span class="docs__pager-title">{prevPage.title}</span>
               </a>
-            ) : <span />}
-            {nextPage && (
+            ) : (
+              <span class="docs__pager-spacer" aria-hidden="true"></span>
+            )}
+            {nextPage ? (
               <a class="docs__pager-link docs__pager-link--next" href={nextPage.path}>
-                <span class="docs__pager-dir">Next</span>
+                <span class="docs__pager-dir">
+                  Next
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3.5 11 8l-4.5 4.5"/></svg>
+                </span>
                 <span class="docs__pager-title">{nextPage.title}</span>
               </a>
+            ) : (
+              <span class="docs__pager-spacer" aria-hidden="true"></span>
             )}
           </nav>
         </article>
@@ -181,16 +413,64 @@ const statusLabel = STATUS_LABEL[status];
 
       {toc.length > 2 && (
         <aside class="docs__toc" aria-label="On this page">
-          <h2 class="docs__toc-title">On this page</h2>
-          <ul class="docs__toc-list">
-            {toc.map((heading) => (
-              <li class={`docs__toc-item docs__toc-item--h${heading.depth}`}>
-                <a href={`#${heading.slug}`}>{heading.text}</a>
-              </li>
-            ))}
-          </ul>
+          <button class="docs__toc-title" type="button" data-toc-top>On this page</button>
+          <div class="docs__toc-scroll">
+            <div class="docs__toc-track">
+              <ul class="docs__toc-list">
+                {toc.map((heading) => (
+                  <li class={`docs__toc-item docs__toc-item--h${heading.depth}`}>
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ul>
+              <span class="docs__toc-marker" aria-hidden="true" data-toc-marker></span>
+            </div>
+          </div>
+          <button class="docs__toc-top" type="button" data-toc-top>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 13V3.5M4 7l4-4 4 4"/></svg>
+            Back to top
+          </button>
         </aside>
       )}
     </div>
   </div>
+
+  <dialog class="docs-search" id="docs-search" aria-label="Search documentation" data-docs-search data-index-url="/docs/search-index.json">
+    <div class="docs-search__panel">
+      <div class="docs-search__head">
+        <svg class="docs-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input
+          class="docs-search__input"
+          id="docs-search-input"
+          type="search"
+          name="q"
+          placeholder="Search docs…"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          role="combobox"
+          aria-expanded="true"
+          aria-controls="docs-search-results"
+          aria-autocomplete="list"
+          aria-label="Search documentation"
+          data-search-input
+        >
+        <kbd class="docs-search__esc" aria-hidden="true">esc</kbd>
+      </div>
+      <div class="docs-search__body" data-search-body>
+        <ul class="docs-search__results" id="docs-search-results" role="listbox" aria-label="Search results" data-search-results hidden></ul>
+        <div class="docs-search__state" data-search-state>
+          <p class="docs-search__state-title">Search the manual</p>
+          <p class="docs-search__state-text">Find guides, MCP tools, and configuration. Type a few words to start.</p>
+        </div>
+      </div>
+      <div class="docs-search__foot" aria-hidden="true">
+        <span class="docs-search__legend"><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span class="docs-search__legend"><kbd>↵</kbd> open</span>
+        <span class="docs-search__legend"><kbd>esc</kbd> close</span>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="docs-sr" aria-live="polite" data-docs-live></div>
 </Base>

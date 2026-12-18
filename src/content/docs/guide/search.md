@@ -3,6 +3,8 @@ title: "Search"
 description: "How Gati search covers projects, tasks, files, docs and chat: what is indexed, what permissions filter, and where it stops today."
 section: "Guide"
 order: 50
+icon: "search"
+updated: 2026-12-14
 ---
 
 One search box covers the workspace. Press `Cmd+K` or `Ctrl+K` on web or a roomy tablet to open the palette; on a phone it is the `/search` route. Search is the first action in the desktop rail, and a document opened from a result is a real route, so the URL you land on is shareable.

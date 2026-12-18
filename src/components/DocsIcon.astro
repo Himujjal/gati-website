@@ -1,0 +1,42 @@
+---
+/**
+ * DocsIcon — one icon from the shared docs icon map (src/lib/icons.mjs).
+ *
+ * Renders inline SVG with `currentColor`, so it follows the ink tokens in
+ * both themes. Unknown or missing names render nothing at all (no placeholder
+ * box, no broken image), which keeps optional frontmatter `icon:` graceful.
+ */
+import { ICONS } from "../lib/icons.mjs";
+
+interface Props {
+  name?: string;
+  /** Square size in px. */
+  size?: number;
+  /** Extra class names on the <svg>. */
+  class?: string;
+  strokeWidth?: number;
+}
+
+const { name, size = 16, class: className = "", strokeWidth = 1.75 } = Astro.props;
+const body =
+  name && Object.prototype.hasOwnProperty.call(ICONS, name)
+    ? ICONS[name as keyof typeof ICONS]
+    : "";
+---
+
+{body && (
+  <svg
+    class={className ? `docs-icon ${className}` : "docs-icon"}
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width={strokeWidth}
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+    set:html={body}
+  />
+)}

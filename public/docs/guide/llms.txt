@@ -1,6 +1,6 @@
 # Gati module guides — chat, tasks, files, search, AI | Ghost & Steel
 
-> How each part of the Gati suite works, written from the public source rather than from marketing copy. Where the app does not implement something the product pages describe, the guide says so and names the gap. Chat, Projects & Tasks, Files and Ask Gati AI are in the public app; Calendar, Email and CRM are sequenced later and marked planned.
+> How each part of the Gati suite works, written from the product's actual behaviour rather than from marketing copy. Where the app does not implement something the product pages describe, the guide says so and names the gap. Chat, Projects & Tasks, Files and Ask Gati AI are in the public app; Calendar, Email and CRM are sequenced later and marked planned.
 
 Canonical URL: https://usegati.com/docs/guide/
 

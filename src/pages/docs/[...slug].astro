@@ -8,7 +8,7 @@ export async function getStaticPaths() {
 
   // `index.md` is the folder's own page; `mcp/index.md` becomes /docs/mcp/.
   // Every path carries its trailing slash so internal links match the
-  // `trailingSlash: "always"` URLs and never bounce through a 301.
+  // directory-format URLs and never bounce through a 301.
   const routeOf = (id: string) => {
     const trimmed = id.replace(/(^|\/)index$/, "").replace(/\/$/, "");
     return trimmed === "" ? "/docs/" : `/docs/${trimmed}/`;
@@ -21,6 +21,7 @@ export async function getStaticPaths() {
     section: doc.data.section,
     order: doc.data.order,
     status: doc.data.status,
+    icon: doc.data.icon,
   }));
 
   const groups = groupDocs(entries);
@@ -46,6 +47,13 @@ export async function getStaticPaths() {
 
 const { doc, groups, path, prev, next } = Astro.props;
 const { Content, headings } = await render(doc);
+
+// Markdown twin served by src/pages/docs/[...slug].md.ts:
+// /docs/ -> /docs/index.md, /docs/guide/chat/ -> /docs/guide/chat.md
+const markdownPath = path === "/docs/" ? "/docs/index.md" : `${path.replace(/\/$/, "")}.md`;
+
+// Optional frontmatter date; the layout formats it and omits it when absent.
+const updated = doc.data.updated ? doc.data.updated.toISOString().slice(0, 10) : undefined;
 ---
 
 <DocsLayout
@@ -54,10 +62,14 @@ const { Content, headings } = await render(doc);
   path={path}
   section={doc.data.section}
   status={doc.data.status}
+  icon={doc.data.icon}
+  updated={updated}
   headings={headings}
   groups={groups}
   prev={prev}
   next={next}
+  markdownPath={markdownPath}
+  sourceId={doc.id}
 >
   <Content />
 </DocsLayout>

@@ -3,6 +3,8 @@ title: "Projects & tasks"
 description: "One task model shown as a status board or a 5-level tree list, with per-project workflows, five priority ranks, milestones, blockers and attachments."
 section: "Guide"
 order: 30
+icon: "check-square"
+updated: 2026-12-14
 ---
 
 A project holds one task model and renders it two ways: a status board and a nested list. The row is the same in both — status, priority, milestone, assignees, labels, blockers, comments, attachments — so a board change shows in the tree immediately and neither view owns data.

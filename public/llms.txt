@@ -1,6 +1,6 @@
 # Gati — Ghost & Steel
 
-> Gati is an open-source, offline-first work suite by Ghost & Steel for small teams that want one workspace instead of six separate subscriptions. It combines Chat, Projects & Tasks, Files & Docs (with Sheets and Slides), Ask Gati AI (BYOK), Email, Calendar, and CRM. All modules share one workspace identity, one permission model, one 30-day recycle bin, and one offline-first SQLite mirror synced with Flux. Gati releases January 1, 2027. Canonical site: https://usegati.com/ — app: https://app.usegati.com/
+> Gati is an offline-first work suite by Ghost & Steel for small teams that want one workspace instead of six separate subscriptions. It combines Chat, Projects & Tasks, Files & Docs (with Sheets and Slides), Ask Gati AI (BYOK), Email, Calendar, and CRM. All modules share one workspace identity, one permission model, one 30-day recycle bin, and one offline-first SQLite mirror synced with Flux. Gati releases January 1, 2027. Canonical site: https://usegati.com/ — app: https://app.usegati.com/
 
 ## For AI agents
 
@@ -32,8 +32,8 @@
 
 ## Company
 
-- [Gati — One work suite instead of six](https://usegati.com/): Home page — suite overview, a live app preview (Chat, Tasks, Files, Ask Gati AI), why one shared database, use cases, pricing summary, open-source section, FAQ, and countdown to the January 1, 2027 release.
-- [About Gati — A Ghost & Steel product](https://usegati.com/about/): About Ghost & Steel's philosophy (local-first speed, openness, user sovereignty with open source and BYOK), architecture (Expo across Web, iOS, and Android; Flux sync engine; Elysia server over portable SQLite/PostgreSQL), the builders, and FAQ.
+- [Gati — One work suite instead of six](https://usegati.com/): Home page — suite overview, a live app preview (Chat, Tasks, Files, Ask Gati AI), why one shared database, use cases, pricing summary, FAQ, and countdown to the January 1, 2027 release.
+- [About Gati — A Ghost & Steel product](https://usegati.com/about/): About Ghost & Steel's philosophy (local-first speed, honest progress, user sovereignty with portable storage and BYOK), architecture (Expo across Web, iOS, and Android; Flux sync engine; Elysia server over portable SQLite/PostgreSQL), the builders, and FAQ.
 - [Pricing — Gati workspaces](https://usegati.com/pricing/): Per-workspace pricing — Duo (free), Team, Unlimited, and Lifetime — with monthly and annual billing, a savings calculator, and a feature comparison against buying separate tools.
 - [Privacy & cookies — usegati.com](https://usegati.com/privacy/): What this website does with your information — one first-party gati_attr cookie lasting 30 days that records the campaign or referral that brought you here, a light/dark theme preference in local storage, no advertising trackers, and a pointer to the fuller app policy and terms.
 
@@ -67,16 +67,15 @@ From https://usegati.com/products/ — primitives shared across every module so 
 
 ## Key facts
 
-- Open-source suite by Ghost & Steel, releasing January 1, 2027; the site states the source repository is public now.
+- Offline-first work suite by Ghost & Steel, releasing January 1, 2027.
 - Offline-first: every screen reads from a local SQLite mirror via the Flux sync engine, edits write to the mirror right away, and each item shows a clear sync state; clients run on Web, iOS, and Android from one Expo codebase.
 - Chat, Projects & Tasks, Files (including Docs, Sheets, and Slides), and Ask Gati AI come first; Email, Calendar, and CRM build sequentially on that foundation.
 - Portable storage: embedded SQLite for instant runs on your own machine with zero Docker, PostgreSQL for larger distributed setups; server runs on Elysia.
 - One shared record across modules — a decision in chat can become a task with the file already attached; personal spaces (My Files, personal project) stay private from workspace admins.
 - AI is BYOK (bring your own provider key) with zero markup from Gati on the free plan, and included AI actions on paid plans; keys can be rotated or revoked immediately.
 
-## Source and links
+## Links
 
-- [Gati app source repository](https://git.aiapps.cool/ghost-n-steel/gati-app): Public source for `ghost-n-steel/gati-app`, linked as "Source" across the site.
 - [Gati app](https://app.usegati.com/sign-up): Sign up / get started; canonical app host is https://app.usegati.com/ .
 - [Ghost & Steel](https://ghoststeel.cc): Gati is a Ghost & Steel product.
 

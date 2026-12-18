@@ -4,11 +4,13 @@ description: "Seven modules in one workspace, one permission model, one 30-day b
 section: "Getting started"
 order: 10
 status: stable
+icon: "compass"
+updated: 2026-12-14
 ---
 
-> **Not yet in the public app.** Calendar, Email, and CRM have no implementation in the repository yet. They are sequenced after the foundation modules — Chat, Projects, and Files establish identity, permissions, the bin, and offline sync — so treat anything below about them as the intended design.
+> **Not yet in the public app.** Calendar, Email, and CRM are not implemented in the app yet. They are sequenced after the foundation modules — Chat, Projects, and Files establish identity, permissions, the bin, and offline sync — so treat anything below about them as the intended design.
 
-Gati is one workspace instead of seven subscriptions. Chat, projects and tasks, files with docs and sheets, calendar, email, CRM, and an AI assistant share a single identity, a single permission model, one workspace bin, and a single offline-first data layer. Ghost & Steel builds it in the open; the source is public now and the full open-source release is January 1, 2027.
+Gati is one workspace instead of seven subscriptions. Chat, projects and tasks, files with docs and sheets, calendar, email, CRM, and an AI assistant share a single identity, a single permission model, one workspace bin, and a single offline-first data layer. Ghost & Steel releases the full suite on January 1, 2027.
 
 ## The seven modules
 
@@ -43,7 +45,3 @@ The client is one Expo application: iOS and Android from native builds, the web 
 ## A portable server and storage
 
 The API is an Elysia application whose SQL goes through a portable layer (`@samanya/server/db`) with `?` placeholders. That layer runs on embedded SQLite for a single instance, or on PostgreSQL when `SERVER_PROFILE=distributed`, without changing feature queries. Media bytes go to an embedded SQLite object store or to any S3-compatible bucket, chosen by `MEDIA_STORAGE` and the `S3_*` variables. A local run needs no Docker by default; a distributed deployment uses PostgreSQL for jobs, realtime fan-out, and search indexes instead of Redis.
-
-## Open source
-
-The app, the sync engine, the component library, and the server library all live in one public repository at [git.aiapps.cool/ghost-n-steel/gati-app](https://git.aiapps.cool/ghost-n-steel/gati-app). You can read it, fork it, or run it on your machine — [Run Gati locally](/docs/getting-started/run-locally/) covers that — and the hosted instance is at [app.usegati.com](https://app.usegati.com).

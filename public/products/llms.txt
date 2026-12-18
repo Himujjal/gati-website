@@ -14,7 +14,7 @@ Canonical: https://usegati.com/products/
 - CRM (Step 4 · Sales layer): multi-pipeline deals, timelines, workflows, and 6 reports layered onto Email and Calendar.
 - Ask Gati — Cross-Module AI Agent (BYOK): universal search, channel catch-up summaries, and context-aware drafting powered by your own API key with strict RBAC enforcement.
 - Shared suite contracts: recommended sequencing (Chat, Tasks & Files first, then Email, Calendar, CRM); shared identity and access (owner > admin > member, plus space access ceilings); private personal homes; one 30-day workspace recycle bin; offline-first rendering from a local SQLite mirror via Flux with optimistic local writes.
-- Open source: Gati is built in the open by Ghost & Steel, with source and pricing links on the page.
+- Release: Gati is built by Ghost & Steel, releasing January 1, 2027, with roadmap and pricing links on the page.
 
 ## Related
 

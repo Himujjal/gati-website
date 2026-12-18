@@ -1,5 +1,7 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { flattenDocs, groupDocs, type DocsEntry } from "../../docs/nav";
+import { rewriteDocsMarkdownLinks } from "../../lib/markdown-links";
 
 /**
  * /docs/llms-full.txt — the whole documentation corpus in one Markdown file.
@@ -12,9 +14,32 @@ export const GET: APIRoute = async ({ site }) => {
   const origin = site ?? new URL("https://usegati.com");
   const docs = await getCollection("docs");
 
-  const ordered = docs
-    .map((doc) => {
+  const routeOf = (id: string) => {
+    const trimmed = id.replace(/(^|\/)index$/, "").replace(/\/$/, "");
+    return trimmed === "" ? "/docs/" : `/docs/${trimmed}/`;
+  };
+
+  const byPath = new Map<string, (typeof docs)[number]>();
+  const entries: DocsEntry[] = docs.map((doc) => {
+    const path = routeOf(doc.id);
+    byPath.set(path, doc);
+    return {
+      path,
+      title: doc.data.title,
+      description: doc.data.description,
+      section: doc.data.section,
+      order: doc.data.order,
+      status: doc.data.status,
+      icon: doc.data.icon,
+    };
+  });
+
+  const ordered = flattenDocs(groupDocs(entries))
+    .map((entry) => {
+      const doc = byPath.get(entry.path);
+      if (!doc) return null;
       const id = doc.id.replace(/(^|\/)index$/, "").replace(/\/$/, "");
+      const path = id === "" ? "/docs/" : `/docs/${id}/`;
       return {
         id,
         url: id === "" ? new URL("/docs/", origin).href : new URL(`/docs/${id}/`, origin).href,
@@ -23,14 +48,14 @@ export const GET: APIRoute = async ({ site }) => {
         description: doc.data.description,
         section: doc.data.section,
         order: doc.data.order,
-        body: (doc.body ?? "").trim(),
+        body: rewriteDocsMarkdownLinks(doc.body ?? "", path).trim(),
       };
     })
-    .sort((a, b) => a.section.localeCompare(b.section) || a.order - b.order);
+    .filter((entry) => entry !== null);
 
   const header = `# Gati documentation — full text
 
-> Complete product documentation for Gati, an open-source, offline-first work
+> Complete product documentation for Gati, an offline-first work
 > suite by Ghost & Steel. Chat, Projects & Tasks, Files with Docs/Sheets,
 > Calendar, Email, CRM, and one bring-your-own-key AI agent. Releasing
 > January 1, 2027. Site: https://usegati.com/docs/ — per-page Markdown:

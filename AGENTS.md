@@ -3,9 +3,9 @@
 ## What this is
 
 The marketing site and product documentation for [usegati.com](https://usegati.com) —
-**Gati**, a **Ghost & Steel** product: an open-source, offline-first work suite
+**Gati**, a **Ghost & Steel** product: an offline-first work suite
 (Chat, Tasks, Files, Calendar, Email, CRM, one BYOK AI agent) releasing
-**January 1, 2027** ([ghost-n-steel/gati-app](https://git.aiapps.cool/ghost-n-steel/gati-app)).
+**January 1, 2027**.
 
 Built with **Astro**. Marketing pages are hand-written `.astro` files; the
 documentation at `/docs/` is Markdown in a content collection. Output is plain
@@ -30,15 +30,20 @@ This repo is only the website. The product itself (`app.usegati.com`,
 
 ```
 astro.config.mjs        site URL, directory build format, Markdown pipeline
-package.json            astro + two rehype plugins; nothing ships to the browser
+package.json            astro + Markdown plugins; nothing ships to the browser
 src/
   layouts/
     Base.astro          the one HTML shell: head, theme bootstrap, chrome, scripts
-    DocsLayout.astro    the /docs/ reading shell: sidebar, TOC, prev/next
+    DocsLayout.astro    the /docs/ reading shell: sidebar, search, TOC, actions
   components/
     Masthead.astro      primary nav + mobile drawer
     Footer.astro        footer (marketing and compact docs variants)
+    DocsIcon.astro      inline SVG icon from src/lib/icons.mjs
   docs/nav.ts           docs information architecture (sections, grouping)
+  lib/
+    icons.mjs           shared inline SVG icon set
+    remark-docs.mjs     cards/steps/accordion directives + code-fence titles
+    rehype-docs.mjs     callouts + code-block bars and copy buttons
   content.config.ts     the `docs` collection schema
   content/docs/**/*.md  the documentation corpus
   pages/
@@ -47,12 +52,14 @@ src/
     products/ products/<module>/   portfolio pages
     404.astro                      styled 404 (noindex)
     docs/[...slug].astro           one route for every Markdown page
+    docs/search-index.json.ts      build-time docs search index
+    docs/llms-full.txt.ts          the whole manual in one Markdown file
     sitemap.xml.ts                 generated sitemap (marketing + docs)
 public/                 copied verbatim into dist/
   styles.css            single shared stylesheet for marketing pages + tokens
   docs.css              docs shell and prose styles (loaded only on /docs/)
   script.js             shared progressive-enhancement hooks
-  docs.js               sidebar filter + TOC highlighting (docs only)
+  docs.js               search palette, drawer, TOC spy, copy actions, feedback
   hero-mesh.js          homepage hero mesh animation
   llms.txt, robots.txt  AI-agent manifests and crawler policy
   og/*.png              per-page 1200×630 Open Graph cards
@@ -103,8 +110,11 @@ output and is never committed either.
 
 - **Paths are absolute and root-relative** (`/styles.css`, `/script.js`,
   `/products/chat/`, …). Every page is a folder served at a trailing-slash URL
-  (`trailingSlash: "always"` + `build.format: "directory"`). The site must be
-  served from `dist/`; opening files via `file://` breaks asset and nav links.
+  (`build.format: "directory"`). `trailingSlash` is `"ignore"` so dev also
+  serves file endpoints like `/docs/index.md` without a trailing slash; the
+  build output still emits directory pages with trailing-slash URLs. The site
+  must be served from `dist/`; opening files via `file://` breaks asset and
+  nav links.
 - **Use `Base.astro` for every page.** It owns `<head>`, the theme bootstrap,
   the masthead, the footer and the shared scripts. Pass `title` and
   `description` at minimum; `canonical`, `ogImage`, `ogAlt` and `ld` (raw
@@ -144,9 +154,14 @@ output and is never committed either.
   section: "MCP"        # must match a section id in src/docs/nav.ts
   order: 40             # sorts inside the section
   status: stable        # stable | in-development | planned
-  updated: 2026-12-13   # optional
+  icon: "wrench"        # optional; a name from src/lib/icons.mjs
+  updated: 2026-12-14   # optional; last git date for the file
   ---
   ```
+
+  `icon` is rendered in the sidebar row and directive cards; `updated` is shown
+  under the page title. Take `updated` from
+  `git log -1 --format=%cs -- <path>`, not from today's date.
 
 - **A new section** means: add it to `DOCS_SECTIONS` in `src/docs/nav.ts` (in
   reading order), use that exact string in the pages' `section`, and add a
@@ -156,12 +171,42 @@ output and is never committed either.
   or to a marketing page. Modules that are not in the public app yet
   (Calendar, Email, CRM) say so at the top with `status: planned` plus a
   blockquote — never imply they ship.
-- **Plain Markdown only.** No MDX components, no raw HTML. Callouts are
-  blockquotes with a bold lead-in: `> **Note.** …`. GFM tables and task lists
-  are on; headings get `id`s via `rehype-slug` plus an appended
+- **Plain Markdown only.** No MDX components, no raw HTML. GFM tables and task
+  lists are on; headings get `id`s via `rehype-slug` plus an appended
   `.heading-anchor` link, so the in-page TOC works automatically.
+- **Callouts are blockquotes.** The bold lead-in style (`> **Note.** …`,
+  `> **Not yet in the public app.** …`) stays. A keyword lead-in — `Note.`,
+  `Info.`, `Tip.`, `Warning.`, `Caution.`, `Important.`, `Danger.` — is stripped
+  and selects the callout variant; any other bold lead-in becomes the callout
+  title. GitHub alerts (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`,
+  `> [!WARNING]`, `> [!CAUTION]`) are also supported. A blockquote with no bold
+  lead or alert stays a plain quote.
+- **Code fences** accept an optional `title="file.ext"` meta
+  (```` ```sh title="run.sh" ````) that labels the code block; without it the
+  block is labelled by its language. Code blocks get a copy button at build.
+- **Directives** carry richer blocks, with plain Markdown children and
+  attributes in braces:
+  - `cards` / `card{title="…" href="…" icon="…"}` — icon card grid; `icon` is a
+    name from `src/lib/icons.mjs`, `href` makes the card a link.
+  - `steps` / `step{title="…"}` — numbered procedure.
+  - `accordion` / `accordion-item{title="…"}` — collapsible details.
+  Containers close with `:::`; a container that wraps other directives opens
+  with one more colon (for example `::::cards` … `::::` around `:::card` …
+  `:::`), with blank lines between items.
 - **Code highlighting** uses dual Shiki themes (`github-light`/`github-dark`);
   `docs.css` switches them on `[data-theme]`. Do not add a client highlighter.
+- **Markdown twins stay Markdown.** `/docs/<path>.md` serves the raw source
+  of each page for the Copy page action and for agents. Internal docs links in
+  the output (including card directive `href`s) are rewritten to the other
+  `.md` twins by `src/lib/markdown-links.ts`, so following them never drops
+  onto the HTML site. `llms-full.txt` applies the same rewrite.
+- **Search is static and Markdown-driven.** `/docs/search-index.json` is
+  generated automatically during `bun run build` (and `./deploy.sh`) by
+  `src/pages/docs/search-index.json.ts` from the Markdown files in
+  `src/content/docs/`: each page is parsed with the same GFM + directive
+  parser as the site and split into sections at its rendered heading anchors.
+  Never hand-maintain search data — edit the Markdown and rebuild. There is no
+  external search service.
 
 ## Run locally
 

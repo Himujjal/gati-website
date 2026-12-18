@@ -7,7 +7,7 @@ updated: 2026-12-14
 
 Gati launches January 1, 2027. It ships in sequence because the foundation modules set shared contracts for later modules. This sequence is not a date commitment.
 
-## Now in the public source
+## In development now
 
 | Module | Status | What exists today |
 | --- | --- | --- |

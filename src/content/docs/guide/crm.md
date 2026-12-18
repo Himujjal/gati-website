@@ -4,6 +4,8 @@ description: "Companies, contacts, and multi-pipeline deals connected to the sam
 section: "Guide"
 order: 90
 status: planned
+icon: "users"
+updated: 2026-12-14
 ---
 
 > **Not yet in the public app.** This module is sequenced after Chat, Projects & Tasks, Files and Ask Gati AI. The page describes the intended shape; the roadmap can change.

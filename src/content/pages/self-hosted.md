@@ -5,13 +5,13 @@ eyebrow: "Self-hosting"
 updated: 2026-12-14
 ---
 
-Gati is open source. The same API and web bundle run on one host you control. Start with [Run locally](/docs/getting-started/run-locally/).
+Run Gati on your own hardware. The same API and web bundle run on one host you control. Start with [Run locally](/docs/getting-started/run-locally/).
 
 ## Why self-host
 
 - **Data residency.** Rows, files and AI credentials stay on the host you choose.
 - **Own LAN/API.** Offline-first clients can reach your API when the uplink is unreliable.
-- **Readable code and database.** You can read the code, database and logs yourself.
+- **Readable database and logs.** You can inspect the database and logs yourself.
 
 ## What actually runs
 

@@ -4,6 +4,8 @@ description: "How Gati's offline-first layer works: the local mirror, optimistic
 section: "Getting started"
 order: 40
 status: stable
+icon: "cloud"
+updated: 2026-12-14
 ---
 
 Gati is offline-first in the literal sense: with no network, the app opens, every screen renders, and edits are accepted. This page explains the machinery behind that, so you can reason about a row that is slow to appear or a write that is queued.
@@ -79,4 +81,4 @@ Only table rows sync. Everything else stays on the device or dies with the scree
 | A write looks ignored | Its pending status — queued is not the same as refused. |
 | Another device never sees a change | The server's revision stamp, the tombstone in the delta, and whether the recipient was authorized for the broadcast. |
 
-The mechanics are in `packages/flux/README.md` in the [repository](https://git.aiapps.cool/ghost-n-steel/gati-app), and the app's doctrine on which tier of state a value belongs to is in `documentation/state-management.md` beside it.
+The mechanics are documented in `packages/flux/README.md`, and the app's doctrine on which tier of state a value belongs to is in `documentation/state-management.md` beside it.

@@ -3,6 +3,8 @@ title: "Chat"
 description: "Channels, DMs, quoted replies, reactions, pins, attachments, read state, task creation from a message, and how sending behaves offline."
 section: "Guide"
 order: 20
+icon: "message-square"
+updated: 2026-12-14
 ---
 
 Chat lives inside the workspace, not beside it. Every channel and direct message partitions the local mirror, so opening a conversation is a local read: messages, members and read state are already on disk, and the newest page arrives over the sync tail. A message you send appears before the server answers.

@@ -3,6 +3,8 @@ title: "Security and audit"
 description: "The Gati MCP trust model: token formats and expiry, workspace binding, per-item permissions, audit log fields, and request and attachment limits."
 section: "MCP"
 order: 60
+icon: "lock"
+updated: 2026-12-14
 ---
 
 An MCP client is an AI agent acting with a real user's authority. This page describes exactly how far that authority reaches, what Gati keeps on disk about the credential, and what it records about each call.

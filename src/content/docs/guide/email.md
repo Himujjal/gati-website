@@ -4,6 +4,8 @@ description: "IMAP/SMTP conversation view, Gmail and Microsoft 365 sync, shared 
 section: "Guide"
 order: 80
 status: planned
+icon: "mail"
+updated: 2026-12-14
 ---
 
 > **Not yet in the public app.** This module is sequenced after Chat, Projects & Tasks, Files and Ask Gati AI. The page describes the intended shape; the roadmap can change.

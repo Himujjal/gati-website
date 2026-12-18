@@ -1,7 +1,7 @@
 # usegati.com
 
 The marketing site and product documentation for **Gati**, a
-[Ghost & Steel](https://ghoststeel.cc) product — an open-source, offline-first
+[Ghost & Steel](https://ghoststeel.cc) product — an offline-first
 work suite (Chat, Tasks, Files, Calendar, Email, CRM and one BYOK AI agent),
 releasing January 1, 2027.
 

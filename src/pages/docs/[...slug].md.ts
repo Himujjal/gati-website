@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { rewriteDocsMarkdownLinks } from "../../lib/markdown-links";
 
 /**
  * /docs/<path>.md — every documentation page as raw Markdown.
@@ -13,9 +14,11 @@ export async function getStaticPaths() {
   const docs = await getCollection("docs");
   return docs.map((doc) => {
     const id = doc.id.replace(/(^|\/)index$/, "").replace(/\/$/, "");
+    const path = id === "" ? "/docs/" : `/docs/${id}/`;
     return {
       params: { slug: id === "" ? "index" : id },
-      props: { body: doc.body ?? "" },
+      // Internal docs links point at the other `.md` twins, not HTML pages.
+      props: { body: rewriteDocsMarkdownLinks(doc.body ?? "", path) },
     };
   });
 }

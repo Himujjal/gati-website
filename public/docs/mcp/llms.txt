@@ -24,7 +24,7 @@ Canonical URL: https://usegati.com/docs/mcp/
 ## Related
 
 - [Documentation index](https://usegati.com/docs/): The full product manual.
-- [Run Gati locally](https://usegati.com/docs/getting-started/run-locally/): Run the API and MCP server from source.
+- [Run Gati locally](https://usegati.com/docs/getting-started/run-locally/): Run the API and MCP server locally.
 - [Ask Gati AI](https://usegati.com/products/agent/): The in-app agent that shares this permission model.
 - [Full documentation as one file](https://usegati.com/docs/llms-full.txt): Every docs page in a single Markdown document.
 

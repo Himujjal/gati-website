@@ -13,7 +13,7 @@ const FEED_URL = `${SITE}/changelog/feed.xml`;
 const CHANGELOG_URL = `${SITE}/changelog/`;
 const TITLE = "Gati changelog";
 const DESCRIPTION =
-  "Release notes for Gati, an open-source, offline-first work suite by Ghost & Steel — Chat, Projects & Tasks, Files with Docs, Sheets and Slides, Calendar, Email, CRM, and one BYOK AI agent.";
+  "Release notes for Gati, an offline-first work suite by Ghost & Steel — Chat, Projects & Tasks, Files with Docs, Sheets and Slides, Calendar, Email, CRM, and one BYOK AI agent.";
 
 /** Escape text for XML character data and attribute values. */
 const esc = (value: string) =>

@@ -1,6 +1,6 @@
 # Offline-first — the local mirror and sync | Gati
 
-> How Gati stays usable without a network: every screen renders from a local SQLite mirror synced by the Flux sync engine, routine edits write to the mirror immediately, and each item shows its own sync state. Gati is an open-source, offline-first work suite by Ghost & Steel, releasing January 1, 2027.
+> How Gati stays usable without a network: every screen renders from a local SQLite mirror synced by the Flux sync engine, routine edits write to the mirror immediately, and each item shows its own sync state. Gati is an offline-first work suite by Ghost & Steel, releasing January 1, 2027.
 
 Canonical URL: https://usegati.com/offline-first/
 

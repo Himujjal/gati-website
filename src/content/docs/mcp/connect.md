@@ -3,6 +3,8 @@ title: "Connect an MCP client"
 description: "Create an API key or authorize over OAuth in Gati, then set up Claude Code, Claude, Cursor, VS Code, Antigravity, or a generic HTTP client."
 section: "MCP"
 order: 20
+icon: "plug"
+updated: 2026-12-14
 ---
 
 This page takes you from no credential to a working tool call. Do it in two steps: get a credential from Gati, then paste the endpoint (and the credential) into your client.

@@ -3,6 +3,8 @@ title: "Write policy"
 description: "How the three workspace write-policy modes interact with the MCP_WRITE_POLICY environment variable, and what read-only does to each write tool."
 section: "MCP"
 order: 50
+icon: "shield"
+updated: 2026-12-14
 ---
 
 Scopes decide what a credential is allowed to attempt. The write policy decides whether writes happen at all in a workspace. It is the control a workspace owner has over every connected agent, regardless of which key or OAuth client someone created.

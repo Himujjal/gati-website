@@ -2,6 +2,9 @@ import { defineConfig } from "astro/config";
 import { unified } from "@astrojs/markdown-remark";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
+import remarkDirective from "remark-directive";
+import remarkDocs from "./src/lib/remark-docs.mjs";
+import rehypeDocs from "./src/lib/rehype-docs.mjs";
 
 function rehypeWrapTables() {
   function walk(node) {
@@ -35,18 +38,21 @@ function rehypeWrapTables() {
 // so the remote Caddyfile needs no change.
 export default defineConfig({
   site: "https://usegati.com",
-  trailingSlash: "always",
+  trailingSlash: "ignore",
   build: {
     format: "directory",
   },
   markdown: {
     // Astro 6: the Markdown pipeline is a `processor`, not a bag of options.
     // GFM (tables, task lists, strikethrough, autolinks) plus smart punctuation
-    // for prose, then stable heading ids and the anchor link the docs TOC uses.
+    // for prose, then markup directives and docs components, then stable
+    // heading ids and the anchor link the docs TOC uses.
     processor: unified({
       gfm: true,
       smartypants: true,
+      remarkPlugins: [remarkDirective, remarkDocs],
       rehypePlugins: [
+        rehypeDocs,
         rehypeSlug,
         [
           rehypeAutolinkHeadings,

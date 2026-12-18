@@ -4,6 +4,8 @@ description: "Run the Gati API and web app on your own host with Docker or bare 
 section: "Self-hosting"
 order: 10
 status: stable
+icon: "globe"
+updated: 2026-12-14
 ---
 
 Self-hosting Gati is two things: one Bun process that serves the API, and a static web bundle served by a reverse proxy. There is no database server, no Redis and no queue broker — SQLite holds the domain rows, the job queue, the analytics tables and, by default, the media bytes.

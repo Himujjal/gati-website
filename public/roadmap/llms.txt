@@ -19,7 +19,7 @@ Canonical URL: https://usegati.com/roadmap/
 - Phase 3 — Calendar: suite scheduling, availability, and booking links, built beside tasks and CRM records.
 - Phase 4 — CRM: companies, contacts, multi-pipeline deals, and reports on top of Email and Calendar.
 - How to read the status of a module: the product pages and the manual state that Calendar, Email, and CRM are not in the public app yet, and the docs mark them as planned rather than shipping.
-- The release date: January 1, 2027, with the source repository public now at https://git.aiapps.cool/ghost-n-steel/gati-app .
+- The release date: January 1, 2027.
 
 ## Related
 

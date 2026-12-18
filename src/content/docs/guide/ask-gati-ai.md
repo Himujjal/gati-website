@@ -3,6 +3,8 @@ title: "Ask Gati AI"
 description: "The cross-suite agent: your own model key, one thread across modules, bounded tools, and approval before any write."
 section: "Guide"
 order: 60
+icon: "sparkles"
+updated: 2026-12-14
 ---
 
 Ask Gati AI is one assistant for the whole workspace rather than one per module. It reads and writes through the same routes and the same permission checks you do, in a thread you can keep to yourself or share.

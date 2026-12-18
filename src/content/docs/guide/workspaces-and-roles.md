@@ -3,6 +3,8 @@ title: "Workspaces & roles"
 description: "Workspace membership, owner/admin/member ranks, invites, the personal project, My Files, the 30-day bin, and where MCP write policy sits."
 section: "Guide"
 order: 10
+icon: "users"
+updated: 2026-12-14
 ---
 
 A workspace is the top-level container in Gati: the channels, projects, drive entries and settings its members share, and the sync partition every client mirrors. Opening one opens a scope; every read after that is local. It resolves by id or public slug; an unknown or deleted workspace answers like one you are not in.

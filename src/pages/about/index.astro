@@ -4,11 +4,11 @@ import Base from "../../layouts/Base.astro";
 
 <Base
   title={"About Gati — A Ghost & Steel product"}
-  description={"Gati is a Ghost & Steel product: an open-source, offline-first work suite built on Expo, Flux, and portable SQLite/PostgreSQL. Releasing January 1, 2027."}
+  description={"Gati is a Ghost & Steel product: an offline-first work suite built on Expo, Flux, and portable SQLite/PostgreSQL. Releasing January 1, 2027."}
   canonical={"https://usegati.com/about/"}
   ogImage={"https://usegati.com/og/about.png"}
-  ogAlt={"About Gati — an open-source, offline-first work suite by Ghost & Steel, releasing January 1, 2027."}
-  ld={["{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://usegati.com/#org\",\"name\":\"Gati\",\"url\":\"https://usegati.com/\",\"logo\":\"https://usegati.com/gati-mark-light.png\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"Ghost & Steel\",\"url\":\"https://ghoststeel.cc\"}},{\"@type\":\"WebSite\",\"@id\":\"https://usegati.com/#site\",\"url\":\"https://usegati.com/\",\"name\":\"Gati\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"FAQPage\",\"@id\":\"https://usegati.com/about/#faq\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"When does the open-source repository release?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The source for ghost-n-steel/gati-app is public now. You can browse the repository or open the app at app.usegati.com.\"}},{\"@type\":\"Question\",\"name\":\"Which modules ship first vs. later?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Chat, Projects & Tasks, Files (including the Container Contract for Docs, Sheets, and Slides), and Ask Gati AI come first. Email, Calendar, and CRM build sequentially on top of that foundation.\"}},{\"@type\":\"Question\",\"name\":\"How does AI pricing work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Gati uses a Bring Your Own Key (BYOK) model. You connect your own provider key directly, pay your provider directly with zero margin from Gati, and can revoke access at any time.\"}}]}]}"]}
+  ogAlt={"About Gati — an offline-first work suite by Ghost & Steel, releasing January 1, 2027."}
+  ld={["{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Organization\",\"@id\":\"https://usegati.com/#org\",\"name\":\"Gati\",\"url\":\"https://usegati.com/\",\"logo\":\"https://usegati.com/gati-mark-light.png\",\"parentOrganization\":{\"@type\":\"Organization\",\"name\":\"Ghost & Steel\",\"url\":\"https://ghoststeel.cc\"}},{\"@type\":\"WebSite\",\"@id\":\"https://usegati.com/#site\",\"url\":\"https://usegati.com/\",\"name\":\"Gati\",\"publisher\":{\"@id\":\"https://usegati.com/#org\"}},{\"@type\":\"FAQPage\",\"@id\":\"https://usegati.com/about/#faq\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"When does Gati release?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Gati releases January 1, 2027. You can open the app at app.usegati.com.\"}},{\"@type\":\"Question\",\"name\":\"Which modules ship first vs. later?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Chat, Projects & Tasks, Files (including the Container Contract for Docs, Sheets, and Slides), and Ask Gati AI come first. Email, Calendar, and CRM build sequentially on top of that foundation.\"}},{\"@type\":\"Question\",\"name\":\"How does AI pricing work?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Gati uses a Bring Your Own Key (BYOK) model. You connect your own provider key directly, pay your provider directly with zero margin from Gati, and can revoke access at any time.\"}}]}]}"]}
   active={"about"}
 >
 
@@ -28,7 +28,6 @@ import Base from "../../layouts/Base.astro";
           </p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="https://app.usegati.com/sign-up">Get started ↗</a>
-            <a class="btn btn--line" href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a>
           </div>
         </div>
       </div>
@@ -51,14 +50,14 @@ import Base from "../../layouts/Base.astro";
           <p>Every screen reads from a local SQLite mirror via our Flux sync engine. Routine edits apply optimistically with zero spinners and preserve offline work honestly.</p>
         </article>
         <article class="spec-card" data-reveal>
-          <span class="spec-card__kicker">02 · Honest In The Open</span>
+          <span class="spec-card__kicker">02 · Honest by Default</span>
           <h3>No vaporware promises</h3>
-          <p>Every module is documented openly — you can inspect real progress in the source.</p>
+          <p>Every module is documented publicly as it develops — real progress and clear status, not marketing promises.</p>
         </article>
         <article class="spec-card" data-reveal>
           <span class="spec-card__kicker">03 · User Sovereignty</span>
-          <h3>Open source &amp; BYOK</h3>
-          <p>Bring your own AI provider key with zero markup, run on portable SQLite or PostgreSQL, and read or fork the public source today ahead of our January 1, 2027 release.</p>
+          <h3>Portable &amp; BYOK</h3>
+          <p>Bring your own AI provider key with zero markup, run on portable SQLite or PostgreSQL, and keep your data yours ahead of our January 1, 2027 release.</p>
         </article>
       </div>
     </div>
@@ -93,9 +92,9 @@ import Base from "../../layouts/Base.astro";
     <div class="wrap">
       <span class="eyebrow"><span class="eyebrow__num">03</span> Team &amp; FAQ</span>
       <div class="section__head">
-        <h2 class="display">Built in the open.</h2>
+        <h2 class="display">Built by Ghost &amp; Steel.</h2>
         <p class="section__intro">
-          Maintained by the Ghost &amp; Steel team and contributors. Browse or fork the repository at <a href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);">Source ↗</a>.
+          Maintained by the Ghost &amp; Steel team. Open the app at <a href="https://app.usegati.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-ink);">app.usegati.com ↗</a>.
         </p>
       </div>
 
@@ -123,8 +122,8 @@ import Base from "../../layouts/Base.astro";
 
       <div class="faq" data-reveal>
         <details>
-          <summary>When does the open-source repository release?</summary>
-          <p>The source for <span class="mono">ghost-n-steel/gati-app</span> is public now. You can browse the repository or open the app at <span class="mono">app.usegati.com</span>.</p>
+          <summary>When does Gati release?</summary>
+          <p>Gati releases January 1, 2027. You can open the app at <span class="mono">app.usegati.com</span>.</p>
         </details>
         <details>
           <summary>Which modules ship first vs. later?</summary>
@@ -140,13 +139,13 @@ import Base from "../../layouts/Base.astro";
 
   <section class="band">
     <div class="wrap">
-      <span class="eyebrow">Open source</span>
+      <span class="eyebrow">Get started</span>
       <div class="band__grid">
         <div>
-          <h2 class="display band__title">Built in the open.</h2>
-          <p class="band__copy">Bookmark the repository or open the app today. Built with care by <a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a>.</p>
+          <h2 class="display band__title">One workspace for all your work.</h2>
+          <p class="band__copy">Open the app today, or browse every module. Built with care by <a href="https://ghoststeel.cc" target="_blank" rel="noopener noreferrer">Ghost &amp; Steel</a>.</p>
           <div class="band__actions">
-            <a class="btn btn--accent" href="https://git.aiapps.cool/ghost-n-steel/gati-app" target="_blank" rel="noopener noreferrer">Source ↗</a>
+            <a class="btn btn--accent" href="https://app.usegati.com/sign-up">Get started ↗</a>
             <a class="btn btn--invert" href="/products/">Explore all modules →</a>
           </div>
         </div>

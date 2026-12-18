@@ -5,7 +5,7 @@ eyebrow: "Alternatives"
 updated: 2026-12-14
 ---
 
-> **Pre-release.** Gati launches January 1, 2027. Chat, Projects & Tasks, Files and Ask Gati AI are in the public source; Email, Calendar and CRM are planned.
+> **Pre-release.** Gati launches January 1, 2027. Chat, Projects & Tasks, Files and Ask Gati AI are in active development; Email, Calendar and CRM are planned.
 
 ## What one workspace replaces
 
@@ -24,7 +24,7 @@ updated: 2026-12-14
 1. **Who can see what:** Every active Files member is editor by default. Restricted narrows a folder/file to its owner plus grants on it or descendants.
 2. **Network drops:** Screens read local SQLite mirror; edits land locally first, outbox delivers later.
 3. **Agent authority:** AI/MCP run as signed-in user, not service account. Item permission applies; AI writes need approval.
-4. **How you leave:** Public source and self-hosting let you inspect the code and run it yourself.
+4. **How you leave:** Portable SQLite/PostgreSQL storage and self-hosting let you run it yourself and take your data with you.
 
 ## If you are leaving a specific tool
 

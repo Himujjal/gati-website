@@ -219,6 +219,14 @@ if [ ! -f "$DIST_DIR/index.html" ]; then
   exit 1
 fi
 
+# The docs search index is generated from src/content/docs/**/*.md during
+# `bun run build` (src/pages/docs/search-index.json.ts). Refuse to deploy if
+# the build did not produce it, so search never ships stale or missing.
+if [ ! -s "$DIST_DIR/docs/search-index.json" ]; then
+  echo "error: dist/docs/search-index.json not found; the docs search index did not generate during build" >&2
+  exit 1
+fi
+
 SSH_OPTS="ssh -o BatchMode=yes -o ConnectTimeout=10"
 
 # dist/ holds only publishable output: the built pages plus everything copied

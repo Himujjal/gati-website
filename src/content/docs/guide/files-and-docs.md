@@ -3,6 +3,8 @@ title: "Files & docs"
 description: "Folders, uploads, native Docs and Sheets, the permission model, upload limits, the trash, and published links in Gati Files."
 section: "Guide"
 order: 40
+icon: "folder"
+updated: 2026-12-14
 ---
 
 Gati Files is one tree of folders, uploads, documents and sheets. An attachment on a [Chat](/docs/guide/chat/) message or a project task belongs to that message or task; everything here lives in the drive. Reads come from the local mirror, so opening a folder is not a request.

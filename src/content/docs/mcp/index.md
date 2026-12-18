@@ -3,6 +3,8 @@ title: "MCP server"
 description: "Connect Claude Code, Claude, Cursor, VS Code, Antigravity, or any MCP client to your Gati workspaces over OAuth 2.1 or an API key."
 section: "MCP"
 order: 10
+icon: "plug"
+updated: 2026-12-14
 ---
 
 The Gati MCP server is a [Model Context Protocol](https://modelcontextprotocol.io) server that exposes your workspaces to AI clients. An MCP-aware client — Claude Code, Claude on the web or desktop, Cursor, VS Code, Antigravity, or anything else that speaks Streamable HTTP — connects to one URL and receives a set of tools for reading and changing projects, tasks, chat, and drive files.

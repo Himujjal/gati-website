@@ -1,6 +1,6 @@
 # Security — access, permissions, and audit | Gati
 
-> How Gati protects workspace data: workspace roles with Files restricted folders, permissions enforced on the server for every request, secrets encrypted at rest, scoped and revocable MCP credentials, and an audit row for every agent call. Gati is an open-source, offline-first work suite by Ghost & Steel, releasing January 1, 2027.
+> How Gati protects workspace data: workspace roles with Files restricted folders, permissions enforced on the server for every request, secrets encrypted at rest, scoped and revocable MCP credentials, and an audit row for every agent call. Gati is an offline-first work suite by Ghost & Steel, releasing January 1, 2027.
 
 Canonical URL: https://usegati.com/security/
 

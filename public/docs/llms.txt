@@ -1,6 +1,6 @@
 # Gati documentation — the product manual | Ghost & Steel
 
-> The Gati manual: getting started, a guide per module, the MCP server reference, and self-hosting. Gati is an open-source, offline-first work suite by Ghost & Steel — Chat, Projects & Tasks, Files with Docs and Sheets, Calendar, Email, CRM and one bring-your-own-key AI agent — releasing January 1, 2027. Docs live on the marketing domain under /docs/; there is no docs subdomain.
+> The Gati manual: getting started, a guide per module, the MCP server reference, and self-hosting. Gati is an offline-first work suite by Ghost & Steel — Chat, Projects & Tasks, Files with Docs and Sheets, Calendar, Email, CRM and one bring-your-own-key AI agent — releasing January 1, 2027. Docs live on the marketing domain under /docs/; there is no docs subdomain.
 
 Canonical URL: https://usegati.com/docs/
 
@@ -9,7 +9,7 @@ Canonical URL: https://usegati.com/docs/
 - Every page is at `https://usegati.com/docs/<path>/`.
 - Every page is also raw Markdown at `https://usegati.com/docs/<path>.md` — fetch that instead of parsing HTML.
 - The whole corpus is one file: https://usegati.com/docs/llms-full.txt
-- The docs describe the public source of `ghost-n-steel/gati-app`. Calendar, Email and CRM are not in the public app yet and their pages say so.
+- The docs describe the app as it behaves today. Calendar, Email and CRM are not in the public app yet and their pages say so.
 
 ## Overview
 
@@ -19,13 +19,13 @@ Canonical URL: https://usegati.com/docs/
 
 - [Getting started](https://usegati.com/docs/getting-started/): The four-page path from "what is this" to a running local instance with a workspace. Section manifest: https://usegati.com/docs/getting-started/llms.txt
 - [What is Gati](https://usegati.com/docs/getting-started/what-is-gati/): Seven modules in one workspace, one permission model, one 30-day bin, and an offline-first SQLite mirror synced by Flux.
-- [Run Gati locally](https://usegati.com/docs/getting-started/run-locally/): Run Gati from source with `bun run setup` and `bun dev`: prerequisites, ports, SQLite storage, and the first-run problems worth knowing.
+- [Run Gati locally](https://usegati.com/docs/getting-started/run-locally/): Run Gati locally with `bun run setup` and `bun dev`: prerequisites, ports, SQLite storage, and the first-run problems worth knowing.
 - [Your first workspace](https://usegati.com/docs/getting-started/first-workspace/): Create an account, make a workspace, invite your team, and see what a new member gets on first sign-in.
 - [Offline and sync](https://usegati.com/docs/getting-started/offline-and-sync/): The local mirror, optimistic writes, the outbox, per-item sync state, and how conflicts resolve.
 
 ## Module guides
 
-- [Module guides](https://usegati.com/docs/guide/): One page per part of the suite, written from the public source rather than the marketing copy. Section manifest: https://usegati.com/docs/guide/llms.txt
+- [Module guides](https://usegati.com/docs/guide/): One page per part of the suite, written from the product's actual behaviour rather than the marketing copy. Section manifest: https://usegati.com/docs/guide/llms.txt
 - [Workspaces & roles](https://usegati.com/docs/guide/workspaces-and-roles/): Membership, owner/admin/member ranks, invites, the personal project, the 30-day bin, and where MCP write policy sits.
 - [Chat](https://usegati.com/docs/guide/chat/): Channels, DMs, quoted replies, reactions, pins, attachments, read state, task creation from a message, and offline sending.
 - [Projects & tasks](https://usegati.com/docs/guide/projects-and-tasks/): One task model as a status board or a 5-level tree list, with per-project workflows, five priority ranks, milestones, blockers and attachments.
@@ -55,7 +55,6 @@ Canonical URL: https://usegati.com/docs/
 
 - [Gati home](https://usegati.com/): The suite overview, pricing, and FAQ.
 - [Products overview](https://usegati.com/products/): All seven modules and the shared suite contracts.
-- [Source repository](https://git.aiapps.cool/ghost-n-steel/gati-app): Public source for the app and its server.
 - [App](https://app.usegati.com/): The hosted product.
 - [MCP endpoint](https://api.usegati.com/mcp/meta): Live tool and scope catalog for the MCP server.
 - [Release notes](https://usegati.com/changelog/): Shipped changes, newest first, with an RSS feed at https://usegati.com/changelog/feed.xml
