@@ -13,6 +13,8 @@ export interface Props {
   size?: number;
   /** Surrounding stage container width/height in pixels. */
   stageSize?: number;
+  /** Optional custom radius (in px) for the rotating open crescent arc. */
+  crescentRadius?: number;
   /** Renders the 3 translucent parallax echo silhouettes. */
   showEchos?: boolean;
   /** Accessible label on the primary wing SVG. */
@@ -26,6 +28,7 @@ export interface Props {
 const {
   size = 102,
   stageSize = 126,
+  crescentRadius,
   showEchos = true,
   label = "Gati",
   uid = `wing-${Math.random().toString(36).slice(2, 8)}`,
@@ -37,7 +40,7 @@ const GATI_MARK_PATH =
 
 const center = stageSize / 2;
 const auraR = Math.round(stageSize * 0.48);
-const crescentR = Math.round(stageSize * 0.43);
+const crescentR = crescentRadius ?? Math.round(stageSize * 0.43);
 
 const sx = center + Math.cos((-145 * Math.PI) / 180) * crescentR;
 const sy = center + Math.sin((-145 * Math.PI) / 180) * crescentR;
@@ -160,6 +163,7 @@ const fillId = `${uid}-fill`;
     position: absolute;
     inset: 0;
     pointer-events: none;
+    overflow: visible;
   }
 
   .ui-wing__aura-core {

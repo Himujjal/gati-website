@@ -1,6 +1,6 @@
 # Gati — Ghost & Steel
 
-> Gati is an offline-first work suite by Ghost & Steel for small teams that want one workspace instead of six separate subscriptions. It combines Chat, Projects & Tasks, Files & Docs (with Sheets and Slides), Ask Gati AI (BYOK), Email, Calendar, and CRM. All modules share one workspace identity, one permission model, one 30-day recycle bin, and one offline-first SQLite mirror synced with Flux. Gati releases January 1, 2027. Canonical site: https://usegati.com/ — app: https://app.usegati.com/
+> Gati keeps small teams’ conversations, tasks, and files together in one offline-first workspace by Ghost & Steel. The app you can try today includes Chat, Projects & Tasks, and Files with Docs and Sheets, with optional Ask Gati AI where enabled. Email, Calendar, and Customers (CRM) are planned and not yet in the public app. The suite shares one workspace identity, one permission model, one 30-day recycle bin, and an offline-first SQLite mirror synced with Flux. The full release is scheduled for January 1, 2027. Canonical site: https://usegati.com/ — app: https://app.usegati.com/
 
 ## For AI agents
 
@@ -8,18 +8,18 @@
 - All page URLs below are canonical, absolute, and end with a trailing slash.
 - Product documentation lives on this domain under `/docs/` — there is no docs subdomain. Every docs page is also raw Markdown at `/docs/<path>.md`, and the whole corpus is one file at `https://usegati.com/docs/llms-full.txt`.
 - This site is static (built with Astro) and has no site API; the product API and its MCP server are on `api.usegati.com`.
-- Product descriptions below follow the current pages. Email, Calendar, and CRM are sequenced after the foundation modules (see Key facts).
+- Email, Calendar, and CRM descriptions are plans, not features of the current public app (see Key facts).
 
 ## Products
 
-- [Chat](https://usegati.com/products/chat/): Public and private channels, direct messages, and threaded replies with reactions, pinning, and rich code blocks; task creation from action items in threads; custom statuses, Do Not Disturb schedules, and read receipts; files shared in a channel live in Files under the same permission boundary, with search and scrolling served from the local SQLite mirror.
-- [Projects & Tasks](https://usegati.com/products/tasks/): One task model shown as a desktop Kanban board and a 5-level nested Tree List on desktop and mobile, with per-project workflows (editable status names mapped to backlog, unstarted, started, completed, canceled; 5 priority ranks), milestones with rollups, blocking dependencies, a private personal project per member, and optimistic writes to the local SQLite mirror via Flux.
-- [Files & Docs](https://usegati.com/products/files/): Space, Folder, and File in one tree, one permission system, one trash, and one search for uploads and native Docs, Sheets, and Slides under a single access ceiling — space membership (viewer, commenter, editor) that items can only narrow, a container contract separating file metadata from editor content, resumable uploads up to 2 GiB per file, version history, expiring external links, and My Files kept private.
-- [Ask Gati AI](https://usegati.com/products/agent/): One cross-module BYOK agent across Chat, Tasks, Files, Calendar, Email, and CRM — universal search with deep links and source citations, thread summaries and catch-up summaries, and context-aware drafting, bounded by the suite permission model so private spaces are never exposed; bring your own provider key with zero markup, scoped to the workspace and revocable at any time.
-- [Email](https://usegati.com/products/email/): Conversation-based IMAP/SMTP client with two-way Gmail and Microsoft 365 sync, shared team inboxes with collision detection (who is viewing or replying), templates and sequences with open/click tracking and reply detection, plus snooze and send-later. Feeds directly into CRM. Sequenced after the foundation modules.
-- [Calendar](https://usegati.com/products/calendar/): Suite-level scheduling beside tasks and CRM records, with team availability, personal and round-robin public booking links, two-way Google and Microsoft Calendar sync, agendas pulled from tasks and docs, and synced external meetings turned into CRM records. Sequenced after Email in the suite roadmap.
-- [CRM](https://usegati.com/products/crm/): Sales workspace for teams of about 10–50 moving past spreadsheets — companies, contacts, and multi-pipeline deals with domain matching, lists, and CSV import/export; deal records showing the real email threads, calendar events, files, and next tasks; 6 pre-built reports; a visual workflow builder; 6 default roles plus custom roles; and a closed-won handoff that creates an onboarding project in Tasks. Sequenced last, on top of Email and Calendar.
-- [Products overview](https://usegati.com/products/): Portfolio directory of all seven modules and the shared suite contracts — one workspace identity and label vocabulary, one 30-day recycle bin, private personal homes, and the recommended sequencing: Chat, Tasks and Files first, then Email, then Calendar, then CRM.
+- [Chat](https://usegati.com/products/chat/): Public and private channels, direct messages, quoted replies, reactions, pinning, and read receipts, with search and scrolling served from the local SQLite mirror. Create task opens a prefilled task with the message text and a source line; it does not carry over attachments. Attachments stay on the message under the conversation’s permissions; they are not Files entries.
+- [Projects & Tasks](https://usegati.com/products/tasks/): One task model shown as a desktop Kanban board and a 5-level nested Tree List on desktop and mobile, with per-project workflows (editable status names mapped to backlog, unstarted, started, completed, canceled; 5 priority ranks), milestones with rollups, blocking dependencies, a personal project only its creator can see, and optimistic writes to the local SQLite mirror via Flux.
+- [Files & Docs](https://usegati.com/products/files/): One workspace tree for folders, uploads, native Docs and Sheets, with one permission system, trash and search, a container contract separating file metadata from editor content, resumable uploads up to 5 GiB per file, and snapshot publishing for Docs and Sheets. My Files is shared by default; folders can be restricted, but the workspace owner can still see restricted root folders. Spaces with separate membership, version history, and expiring external links are not in the current app.
+- [Ask Gati AI](https://usegati.com/products/agent/): An optional assistant where enabled, with tools for Chat, Projects & Tasks, and Files (including Docs and Sheets). It answers using only what the user can access and asks for approval before making changes. Workspace settings control whether users can add their own provider key, which can be revoked by removing the personal model.
+- [Email](https://usegati.com/products/email/): Planned conversation-based IMAP/SMTP client with two-way Gmail and Microsoft 365 sync, shared team inboxes with collision detection (who is viewing or replying), templates and sequences with open/click tracking and reply detection, plus snooze and send-later. Intended to feed into CRM. Sequenced after the foundation modules.
+- [Calendar](https://usegati.com/products/calendar/): Planned suite-level scheduling beside tasks and CRM records, with team availability, personal and round-robin public booking links, two-way Google and Microsoft Calendar sync, agendas pulled from tasks and docs, and synced external meetings turned into CRM records. Sequenced after Email in the suite roadmap.
+- [CRM](https://usegati.com/products/crm/): Planned sales workspace for teams of about 10–50 moving past spreadsheets — companies, contacts, and multi-pipeline deals with domain matching, lists, and CSV import/export; deal records showing the real email threads, calendar events, files, and next tasks; 6 pre-built reports; a visual workflow builder; 6 default roles plus custom roles; and a closed-won handoff that creates an onboarding project in Tasks. Sequenced last, on top of Email and Calendar.
+- [Products overview](https://usegati.com/products/): Portfolio directory of all seven modules and the shared suite contracts — one workspace identity and label vocabulary, one 30-day recycle bin, personal projects, and the recommended sequencing: Chat, Tasks and Files first, then Email, then Calendar, then CRM.
 
 ## Documentation
 
@@ -32,7 +32,7 @@
 
 ## Company
 
-- [Gati — One work suite instead of six](https://usegati.com/): Home page — suite overview, a live app preview (Chat, Tasks, Files, Ask Gati AI), why one shared database, use cases, pricing summary, FAQ, and countdown to the January 1, 2027 release.
+- [Gati — Your work belongs together](https://usegati.com/): Home page — see how a team can keep conversations, tasks, and files together. The main action jumps to the interactive preview in section 02, with no sign-up required. The page also covers what’s available now, what’s planned, pricing, and common questions.
 - [About Gati — A Ghost & Steel product](https://usegati.com/about/): About Ghost & Steel's philosophy (local-first speed, honest progress, user sovereignty with portable storage and BYOK), architecture (Expo across Web, iOS, and Android; Flux sync engine; Elysia server over portable SQLite/PostgreSQL), the builders, and FAQ.
 - [Pricing — Gati workspaces](https://usegati.com/pricing/): Per-workspace pricing — Duo (free), Team, Unlimited, and Lifetime — with monthly and annual billing, a savings calculator, and a feature comparison against buying separate tools.
 - [Privacy & cookies — usegati.com](https://usegati.com/privacy/): What this website does with your information — one first-party gati_attr cookie lasting 30 days that records the campaign or referral that brought you here, a light/dark theme preference in local storage, no advertising trackers, and a pointer to the fuller app policy and terms.
@@ -50,7 +50,7 @@
 
 Prices as stated on https://usegati.com/pricing/ — per workspace, not per user per tool:
 
-- Duo — Free: up to 2 users per workspace, 1 GB storage, BYOK-only AI, Chat, Tasks, Docs, Sheets, Files, and Calendar.
+- Duo — Free: up to 2 users per workspace, 1 GB storage, optional AI with your own provider key, and Chat, Tasks, Docs, Sheets, and Files. Calendar, Email, and CRM are planned.
 - Team — $25/month billed monthly, or $20/mo billed yearly ($240): up to 25 users per workspace, 50 GB storage, 3,000 AI actions/mo.
 - Unlimited — $100/month billed monthly, or $80/mo billed yearly ($960): unlimited users per workspace, 250 GB storage, unlimited AI.
 - Lifetime — $2,500 one-time: unlimited users, 250 GB storage, unlimited AI + BYOK, lifetime access to all core workplace modules.
@@ -60,19 +60,19 @@ Prices as stated on https://usegati.com/pricing/ — per workspace, not per user
 From https://usegati.com/products/ — primitives shared across every module so the suite behaves as one product:
 
 - One workspace identity and label vocabulary across all modules, with workspace roles (owner > admin > member) plus space access ceilings and module-specific roles.
-- Private personal homes: every member gets a private personal project and My Files space that workspace admins cannot read.
+- Every member gets a personal project only they can see. My Files is shared with the workspace by default; folders can be restricted, but the workspace owner can still see restricted root folders.
 - One 30-day workspace recycle bin for deleted items across Projects, Files, and CRM; permanent delete is admin-only.
 - Offline-first bar for every screen: render from the local SQLite mirror via Flux, write to the mirror right away, and show a clear per-item sync state.
 - Recommended sequencing: 1) Chat, Tasks, and Files establish identity, labels, bin, and offline sync; 2) Email; 3) Calendar; 4) CRM builds on top.
 
 ## Key facts
 
-- Offline-first work suite by Ghost & Steel, releasing January 1, 2027.
-- Offline-first: every screen reads from a local SQLite mirror via the Flux sync engine, edits write to the mirror right away, and each item shows a clear sync state; clients run on Web, iOS, and Android from one Expo codebase.
-- Chat, Projects & Tasks, Files (including Docs, Sheets, and Slides), and Ask Gati AI come first; Email, Calendar, and CRM build sequentially on that foundation.
+- Offline-first work suite by Ghost & Steel. The full release is scheduled for January 1, 2027; you can try the app while it is being built.
+- Offline-first: the app reads synced work from a local SQLite mirror via the Flux sync engine. Supported changes and messages wait to sync until you reconnect; AI replies and file transfers need a connection. Clients run on Web, iOS, and Android from one Expo codebase.
+- The current app includes Chat, Projects & Tasks, Files with Docs and Sheets, and optional Ask Gati AI where enabled. Email, Calendar, and CRM are planned in that order.
 - Portable storage: embedded SQLite for instant runs on your own machine with zero Docker, PostgreSQL for larger distributed setups; server runs on Elysia.
-- One shared record across modules — a decision in chat can become a task with the file already attached; personal spaces (My Files, personal project) stay private from workspace admins.
-- AI is BYOK (bring your own provider key) with zero markup from Gati on the free plan, and included AI actions on paid plans; keys can be rotated or revoked immediately.
+- Create a task from a chat message to start with its text and source; files are not attached automatically.
+- AI is optional. On Duo, you can bring your own provider key if your workspace allows it. The provider may charge directly, and Gati adds no markup to those charges. Paid plans include AI actions.
 
 ## Links
 
@@ -89,13 +89,13 @@ page name; the URL is the manifest, not the HTML page.
 - [Pricing](https://usegati.com/pricing/llms.txt): Pricing — Duo, Team, Unlimited, and Lifetime per-workspace plans.
 - [Privacy](https://usegati.com/privacy/llms.txt): Privacy — the gati_attr cookie, local theme storage, and no advertising trackers.
 - [Products overview](https://usegati.com/products/llms.txt): Products overview — portfolio directory and shared suite contracts.
-- [Chat](https://usegati.com/products/chat/llms.txt): Chat — channels, DMs, and threaded replies.
+- [Chat](https://usegati.com/products/chat/llms.txt): Chat — channels, DMs, and quoted replies.
 - [Projects & Tasks](https://usegati.com/products/tasks/llms.txt): Projects & Tasks — boards and the 5-level task tree.
-- [Files & Docs](https://usegati.com/products/files/llms.txt): Files & Docs — spaces, uploads, and native documents.
-- [Ask Gati AI](https://usegati.com/products/agent/llms.txt): Ask Gati AI — cross-suite BYOK agent.
-- [Email](https://usegati.com/products/email/llms.txt): Email — IMAP/SMTP client and shared team inboxes.
-- [Calendar](https://usegati.com/products/calendar/llms.txt): Calendar — suite scheduling and booking links.
-- [CRM](https://usegati.com/products/crm/llms.txt): CRM — pipelines tied to email and tasks.
+- [Files & Docs](https://usegati.com/products/files/llms.txt): Files & Docs — folders, uploads, Docs, and Sheets.
+- [Ask Gati AI](https://usegati.com/products/agent/llms.txt): Ask Gati AI — optional assistant for Chat, Projects & Tasks, and Files.
+- [Email](https://usegati.com/products/email/llms.txt): Email — planned IMAP/SMTP client and shared team inboxes.
+- [Calendar](https://usegati.com/products/calendar/llms.txt): Calendar — planned suite scheduling and booking links.
+- [CRM](https://usegati.com/products/crm/llms.txt): CRM — planned pipelines tied to email and tasks.
 - [Changelog](https://usegati.com/changelog/llms.txt): Changelog — release notes, newest first, with the RSS feed.
 - [Alternatives](https://usegati.com/alternatives/llms.txt): Alternatives — what Gati replaces and how to compare it.
 - [Offline-first](https://usegati.com/offline-first/llms.txt): Offline-first — local mirror, optimistic writes, outbox, sync state.

@@ -1,0 +1,1302 @@
+---
+import DocsIcon from "../DocsIcon.astro";
+import { Button, GatiWing } from "../ui";
+
+// Seven bodies on one ellipse, clockwise from the top. `cx` / `cy` are the
+// unit-circle coordinates at equal 360° / 7 steps; the scoped CSS scales them
+// by --rx / --ry, so the spacing stays even at every viewport size.
+const tools = [
+  {
+    id: "chat",
+    name: "Chat",
+    icon: "message-square",
+    href: "/products/chat/",
+    cx: 0,
+    cy: -1,
+    caption: "Chat — Decisions become next steps.",
+  },
+  {
+    id: "projects",
+    name: "Projects",
+    icon: "check-square",
+    href: "/products/tasks/",
+    cx: 0.781831,
+    cy: -0.62349,
+    caption: "Projects — Owners and dates stay in view.",
+  },
+  {
+    id: "files",
+    name: "Files",
+    icon: "file-text",
+    href: "/products/files/",
+    cx: 0.974928,
+    cy: 0.222521,
+    caption: "Files — The brief and spreadsheet stay easy to find.",
+  },
+  {
+    id: "agent",
+    name: "Ask Gati AI",
+    icon: "sparkles",
+    href: "/products/agent/",
+    cx: 0.433884,
+    cy: 0.900969,
+    caption: "Ask Gati AI — Answers across your work, only what you can access.",
+  },
+  {
+    id: "email",
+    name: "Email",
+    icon: "mail",
+    href: "/products/email/",
+    planned: true,
+    cx: -0.433884,
+    cy: 0.900969,
+    caption: "Email — Planned. One shared inbox for team email.",
+  },
+  {
+    id: "calendar",
+    name: "Calendar",
+    icon: "calendar",
+    href: "/products/calendar/",
+    planned: true,
+    cx: -0.974928,
+    cy: 0.222521,
+    caption: "Calendar — Planned. Find a time without the back‑and‑forth.",
+  },
+  {
+    id: "customers",
+    name: "Customers",
+    icon: "users",
+    href: "/products/crm/",
+    planned: true,
+    cx: -0.781831,
+    cy: -0.62349,
+    caption: "Customers — Planned. See who needs a follow‑up next.",
+  },
+];
+
+const defaultCaption = "Chat, tasks, files, and AI in one fast, offline-first workspace.";
+---
+
+<section class="hero--centered home-hero" data-home-hero aria-labelledby="hero-title">
+  <!-- Full-bleed aerodynamic slipstream canvas (zero deps, DPR-scaled, reduced-motion safe) -->
+  <canvas class="home-hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+  <div class="home-hero__spotlight" data-hero-spotlight aria-hidden="true"></div>
+  <div class="home-hero__vignette" aria-hidden="true"></div>
+
+  <div class="wrap home-hero__wrap">
+    <div class="home-hero__field" data-hero-field>
+      <!-- Soft ambient core glow (no permanent orbital ellipse lines) -->
+      <svg class="home-hero__orbit-svg" viewBox="0 0 540 300" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="gati-core-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="currentColor" stop-opacity="0.14" />
+            <stop offset="55%" stop-color="currentColor" stop-opacity="0.04" />
+            <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <ellipse cx="270" cy="150" rx="165" ry="96" fill="url(#gati-core-glow)" />
+      </svg>
+
+      <!-- Live signal-arc layer connecting the 7 tools into the wing core -->
+      <svg class="home-hero__arcs" data-hero-arcs aria-hidden="true" focusable="false"></svg>
+
+      <!-- Earlier sculptural GatiWing centerpiece with larger revolving crescent arc -->
+      <div class="home-hero__mark-stage" data-hero-mark>
+        <GatiWing size={210} stageSize={268} crescentRadius={178} uid="home-hero-wing" />
+      </div>
+
+      <!-- Orbital tool nodes -->
+      <ul class="home-hero__tools" aria-label="Gati tools">
+        {tools.map(({ id, name, icon, href, cx, cy, planned, caption }, idx) => (
+          <li
+            class:list={["home-hero__item", planned && "home-hero__item--planned"]}
+            style={`--cx:${cx};--cy:${cy};--idx:${idx};`}
+          >
+            <a
+              class="home-hero__tool"
+              href={href}
+              data-hero-tool
+              data-tool={id}
+              data-cx={cx}
+              data-cy={cy}
+              data-caption={caption}
+            >
+              <span class="home-hero__icon" aria-hidden="true">
+                <DocsIcon name={icon} size={20} strokeWidth={1.6} />
+              </span>
+              <span class="home-hero__name">
+                {name}{planned && <span class="sr-only"> (planned)</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="home-hero__copy">
+      <h1 class="display home-hero__title" id="hero-title">Your work belongs together.</h1>
+      <p class="home-hero__caption" aria-live="polite" aria-atomic="true">
+        <span class="home-hero__caption-text is-visible" data-hero-caption data-default={defaultCaption}>
+          {defaultCaption}
+        </span>
+      </p>
+      <div class="home-hero__actions">
+        <Button
+          class="home-hero__cta"
+          variant="primary"
+          size="lg"
+          arrow="up-right"
+          href="https://app.usegati.com/sign-up"
+          external
+        >
+          Get started
+        </Button>
+      </div>
+      <p class="home-hero__release">
+        <span class="home-hero__release-dot" aria-hidden="true"></span>
+        Releasing <time datetime="2027-01-01">January 1, 2027</time>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const hero = document.querySelector<HTMLElement>("[data-home-hero]");
+    if (!hero) return;
+
+    const canvas = hero.querySelector<HTMLCanvasElement>("[data-hero-canvas]");
+    const field = hero.querySelector<HTMLElement>("[data-hero-field]");
+    const markStage = hero.querySelector<HTMLElement>("[data-hero-mark]");
+    const spotlight = hero.querySelector<HTMLElement>("[data-hero-spotlight]");
+    const captionEl = hero.querySelector<HTMLElement>("[data-hero-caption]");
+    const arcsSvg = hero.querySelector<SVGSVGElement>("[data-hero-arcs]");
+    const items = Array.from(hero.querySelectorAll<HTMLElement>(".home-hero__item"));
+    const links = Array.from(hero.querySelectorAll<HTMLAnchorElement>("[data-hero-tool]"));
+
+    if (!canvas || !field || !markStage || !captionEl || !links.length) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+    // Mark hydrated for smooth CSS entry choreography
+    if (!reduceMotion.matches) {
+      requestAnimationFrame(() => hero.classList.add("is-ready"));
+    } else {
+      hero.classList.add("is-ready");
+    }
+
+    const isDark = (): boolean => {
+      const attr = document.documentElement.getAttribute("data-theme");
+      if (attr === "dark") return true;
+      if (attr === "light") return false;
+      return darkQuery.matches;
+    };
+
+    // ── Tool hover / focus caption + active state ──────────────────────────
+    const defaultCaption = captionEl.dataset.default || "";
+    let hoveredLink: HTMLAnchorElement | null = null;
+    let focusedLink: HTMLAnchorElement | null = null;
+    let activeLink: HTMLAnchorElement | null = null;
+    let activeIndex = -1;
+    let captionTimer = 0;
+
+    // ── Signal arcs SVG (curved flow lines from each tool into the wing) ───
+    const SVG_NS = "http://www.w3.org/2000/svg";
+    interface ArcNode {
+      base: SVGPathElement;
+      pulse: SVGPathElement;
+      cx: number;
+      cy: number;
+    }
+    const arcNodes: ArcNode[] = [];
+
+    if (arcsSvg) {
+      links.forEach((link) => {
+        const cx = parseFloat(link.dataset.cx || "0");
+        const cy = parseFloat(link.dataset.cy || "0");
+        const base = document.createElementNS(SVG_NS, "path");
+        base.setAttribute("class", "home-hero__arc-base");
+        const pulse = document.createElementNS(SVG_NS, "path");
+        pulse.setAttribute("class", "home-hero__arc-pulse");
+        arcsSvg.appendChild(base);
+        arcsSvg.appendChild(pulse);
+        arcNodes.push({ base, pulse, cx, cy });
+      });
+    }
+
+    const updateArcGeometry = () => {
+      if (!arcsSvg) return;
+      const fr = field.getBoundingClientRect();
+      const fw = Math.max(1, fr.width);
+      const fh = Math.max(1, fr.height);
+      arcsSvg.setAttribute("viewBox", `0 0 ${fw.toFixed(1)} ${fh.toFixed(1)}`);
+
+      const centerX = fw * 0.5;
+      const centerY = fh * 0.5;
+
+      arcNodes.forEach((node, i) => {
+        const linkRect = links[i].getBoundingClientRect();
+        const tx = linkRect.left - fr.left + linkRect.width * 0.5;
+        const ty = linkRect.top - fr.top + linkRect.height * 0.36;
+        // Slight aerodynamic curve swept tangentially for a graceful orbital feel
+        const mx = (tx + centerX) * 0.5 - (ty - centerY) * 0.16;
+        const my = (ty + centerY) * 0.5 + (tx - centerX) * 0.12;
+        const d = `M ${tx.toFixed(1)} ${ty.toFixed(1)} Q ${mx.toFixed(1)} ${my.toFixed(1)} ${centerX.toFixed(1)} ${centerY.toFixed(1)}`;
+        node.base.setAttribute("d", d);
+        node.pulse.setAttribute("d", d);
+      });
+    };
+
+    const paintCaption = (text: string) => {
+      window.clearTimeout(captionTimer);
+      if (reduceMotion.matches) {
+        captionEl.textContent = text;
+        captionEl.classList.add("is-visible");
+        return;
+      }
+      captionEl.classList.remove("is-visible");
+      captionTimer = window.setTimeout(() => {
+        captionEl.textContent = text;
+        captionEl.classList.add("is-visible");
+      }, 110);
+    };
+
+    const syncActiveTool = () => {
+      const next = hoveredLink || focusedLink;
+      if (next === activeLink) return;
+      activeLink = next;
+      activeIndex = next ? links.indexOf(next) : -1;
+
+      if (next) {
+        const item = next.closest<HTMLElement>(".home-hero__item");
+        items.forEach((el) => el.classList.toggle("is-active", el === item));
+        arcNodes.forEach((arc, i) => {
+          arc.base.classList.toggle("is-active", i === activeIndex);
+          arc.pulse.classList.toggle("is-active", i === activeIndex);
+        });
+        field.dataset.active = next.dataset.tool || "true";
+        hero.dataset.activeTool = next.dataset.tool || "";
+        paintCaption(next.dataset.caption || defaultCaption);
+      } else {
+        items.forEach((el) => el.classList.remove("is-active"));
+        arcNodes.forEach((arc) => {
+          arc.base.classList.remove("is-active");
+          arc.pulse.classList.remove("is-active");
+        });
+        delete field.dataset.active;
+        delete hero.dataset.activeTool;
+        paintCaption(defaultCaption);
+      }
+    };
+
+    links.forEach((link) => {
+      link.addEventListener("pointerenter", () => {
+        hoveredLink = link;
+        syncActiveTool();
+      });
+      link.addEventListener("pointerleave", () => {
+        if (hoveredLink === link) hoveredLink = null;
+        syncActiveTool();
+      });
+      link.addEventListener("focus", () => {
+        focusedLink = link;
+        syncActiveTool();
+      });
+      link.addEventListener("blur", () => {
+        if (focusedLink === link) focusedLink = null;
+        syncActiveTool();
+      });
+    });
+
+    field.addEventListener("pointerleave", () => {
+      hoveredLink = null;
+      syncActiveTool();
+    });
+
+    // ── Aerodynamic Slipstream Physics Engine ──────────────────────────────
+    const MAX_DPR = 2;
+    const FLOW_ANGLE = -0.36; // ~20.6° upward-right, aligned with Gati's wing sweep
+    const COS_A = Math.cos(FLOW_ANGLE);
+    const SIN_A = Math.sin(FLOW_ANGLE);
+    const PERP_X = -SIN_A;
+    const PERP_Y = COS_A;
+
+    const STREAK_COUNT = 136;
+    const SPARK_COUNT = 34;
+
+    interface Streak {
+      x: number;
+      y: number;
+      speed: number;
+      length: number;
+      width: number;
+      alpha: number;
+      depth: number; // 0 = far, 1 = close
+      accent: boolean;
+      phase: number;
+    }
+
+    interface Ripple {
+      x: number;
+      y: number;
+      r: number;
+      maxR: number;
+      strength: number;
+    }
+
+    interface Spark {
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      life: number;
+      maxLife: number;
+      size: number;
+    }
+
+    const streaks: Streak[] = [];
+    const ripples: Ripple[] = [];
+    const sparks: Spark[] = [];
+
+    let cssW = 1;
+    let cssH = 1;
+    let dpr = 1;
+    let wingX = 0;
+    let wingY = 0;
+    let wingRx = 140;
+    let wingRy = 76;
+
+    // Pointer physics state
+    let ptrX = 0;
+    let ptrY = 0;
+    let targetPtrX = 0;
+    let targetPtrY = 0;
+    let lastRawPtrX = 0;
+    let lastRawPtrY = 0;
+    let ptrVx = 0;
+    let ptrVy = 0;
+    let ptrSpeed = 0;
+    let ptrActive = 0;
+    let targetPtrActive = 0;
+    let hasPointerMoved = false;
+
+    // Subtle smoothed parallax for wing + orbital plane
+    let tiltX = 0;
+    let tiltY = 0;
+    let shiftX = 0;
+    let shiftY = 0;
+
+    // Speed surge (boosted on load, fast mouse sweeps, and clicks)
+    let surge = 1.65;
+    let time = 0;
+    let visible = true;
+    let rafId = 0;
+    let lastTs = 0;
+    let dark = isDark();
+
+    const makeStreak = (scatter: boolean): Streak => {
+      const depth = Math.pow(Math.random(), 1.15);
+      const x = scatter ? Math.random() * (cssW + 180) - 90 : -60 - Math.random() * 140;
+      const y = scatter
+        ? Math.random() * (cssH + 140) - 70
+        : Math.random() * (cssH + 220) - 40;
+      return {
+        x,
+        y,
+        speed: 150 + depth * 420 + Math.random() * 90,
+        length: 22 + depth * 92 + Math.random() * 32,
+        width: 0.55 + depth * 1.15,
+        alpha: 0.10 + depth * 0.34,
+        depth,
+        accent: Math.random() < 0.22,
+        phase: Math.random() * Math.PI * 2,
+      };
+    };
+
+    const spawnSparks = (x: number, y: number, count: number, boost = 1) => {
+      for (let i = 0; i < count; i++) {
+        if (sparks.length >= SPARK_COUNT) sparks.shift();
+        const a = Math.random() * Math.PI * 2;
+        const spd = (90 + Math.random() * 260) * boost;
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(a) * spd + COS_A * 90,
+          vy: Math.sin(a) * spd + SIN_A * 90,
+          life: 0,
+          maxLife: 0.45 + Math.random() * 0.55,
+          size: 0.9 + Math.random() * 1.6,
+        });
+      }
+    };
+
+    const measure = () => {
+      const hr = hero.getBoundingClientRect();
+      cssW = Math.max(1, Math.round(hr.width));
+      cssH = Math.max(1, Math.round(hr.height));
+      dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+
+      canvas.width = Math.max(1, Math.floor(cssW * dpr));
+      canvas.height = Math.max(1, Math.floor(cssH * dpr));
+
+      const mr = markStage.getBoundingClientRect();
+      wingX = mr.left - hr.left + mr.width * 0.5;
+      wingY = mr.top - hr.top + mr.height * 0.5;
+      wingRx = Math.max(66, mr.width * 0.48);
+      wingRy = Math.max(38, mr.height * 0.46);
+
+      if (!hasPointerMoved) {
+        ptrX = wingX;
+        ptrY = wingY;
+        targetPtrX = wingX;
+        targetPtrY = wingY;
+      }
+
+      if (!streaks.length) {
+        for (let i = 0; i < STREAK_COUNT; i++) streaks.push(makeStreak(true));
+      }
+
+      updateArcGeometry();
+    };
+
+    // Bernoulli-style airfoil displacement field shared by streamlines & streaks
+    const sampleDeflection = (
+      x: number,
+      y: number,
+      includeRipples: boolean
+    ): { dx: number; dy: number; speedMult: number } => {
+      let dx = 0;
+      let dy = 0;
+      let speedMult = 1;
+
+      // 1. Wing airfoil parting
+      const wx = (x - wingX) / (wingRx * 1.15);
+      const wy = (y - wingY) / (wingRy * 1.15);
+      const wd2 = wx * wx + wy * wy;
+      if (wd2 < 6.8 && wd2 > 0.04) {
+        const wd = Math.sqrt(wd2);
+        const falloff = Math.exp(-wd2 * 0.55);
+        // Stronger upward compression over the top of the wing
+        const repel = falloff * 52;
+        dx += (wx / wd) * repel * 0.35;
+        dy += (wy / wd) * repel * (wy < 0 ? 1.18 : 0.88);
+        // Fluid accelerates as it squeezes past the airfoil
+        speedMult += falloff * 0.92;
+      }
+
+      // 2. Pointer bow-wave / vortex wake
+      if (ptrActive > 0.02) {
+        const px = x - ptrX;
+        const py = y - ptrY;
+        const pd = Math.hypot(px, py);
+        const radius = 210;
+        if (pd < radius && pd > 1) {
+          const inf = Math.pow(1 - pd / radius, 1.85) * ptrActive;
+          // Push smoothly aside + subtle swirl driven by cursor velocity
+          const nx = px / pd;
+          const ny = py / pd;
+          dx += nx * inf * 28 + ptrVx * inf * 0.045;
+          dy += ny * inf * 28 + ptrVy * inf * 0.045;
+          speedMult += inf * (0.45 + Math.min(1.4, ptrSpeed * 0.0012));
+        }
+      }
+
+      // 3. Click Mach shockwave ripples
+      if (includeRipples && ripples.length) {
+        for (let i = 0; i < ripples.length; i++) {
+          const rp = ripples[i];
+          const rx = x - rp.x;
+          const ry = y - rp.y;
+          const rd = Math.hypot(rx, ry) || 1;
+          const band = Math.abs(rd - rp.r);
+          if (band < 68) {
+            const k = (1 - band / 68) * rp.strength * (1 - rp.r / rp.maxR);
+            dx += (rx / rd) * k * 24;
+            dy += (ry / rd) * k * 24;
+            speedMult += k * 1.15;
+          }
+        }
+      }
+
+      return { dx, dy, speedMult };
+    };
+
+    const drawFrame = (dt: number, animate: boolean) => {
+      const w = cssW;
+      const h = cssH;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      // Monochrome warm palette tuned for both dark & light themes
+      const lineRgb = dark ? [226, 221, 213] : [23, 22, 20];
+      const warmRgb = dark ? [232, 210, 178] : [142, 108, 68];
+
+      // ── 1. High-Velocity Tapered Slipstream Comets ───────────────────────
+      const speedFactor = (1.0 + Math.min(1.6, ptrSpeed * 0.00075)) * surge;
+
+      ctx.lineCap = "round";
+      for (let i = 0; i < streaks.length; i++) {
+        const st = streaks[i];
+        const def = sampleDeflection(st.x, st.y, true);
+
+        // Direction blends laminar angle with local aerodynamic deflection
+        let vx = COS_A + def.dx * 0.014;
+        let vy = SIN_A + def.dy * 0.014;
+        const vn = Math.hypot(vx, vy) || 1;
+        vx /= vn;
+        vy /= vn;
+
+        if (animate) {
+          const move = st.speed * def.speedMult * speedFactor * dt;
+          st.x += vx * move;
+          st.y += vy * move;
+
+          if (st.x > w + 160 || st.y < -140 || st.x < -190 || st.y > h + 180) {
+            const fromBottom = Math.random() < 0.42;
+            st.x = fromBottom ? Math.random() * (w * 0.85) : -40 - Math.random() * 80;
+            st.y = fromBottom ? h + 40 + Math.random() * 40 : Math.random() * (h + 80) - 20;
+            continue;
+          }
+        }
+
+        // Streak stretches with actual local speed — instantaneous visual "FAST"
+        const len = st.length * (0.72 + 0.36 * def.speedMult) * Math.min(2.1, speedFactor * 0.82);
+        const x0 = st.x - vx * len;
+        const y0 = st.y - vy * len;
+
+        // Slightly soften streaks behind the headline so typography stays razor-sharp
+        const hdx = (st.x - w * 0.5) / Math.max(200, w * 0.28);
+        const hdy = (st.y - (wingY + wingRy * 2.15)) / 78;
+        const headMask = 1 - 0.58 * Math.exp(-(hdx * hdx + hdy * hdy) * 1.15);
+
+        const themeMul = dark ? 0.92 : 0.62;
+        const accelBoost = 0.82 + Math.min(1.0, (def.speedMult - 1) * 0.95);
+        const alpha = Math.min(dark ? 0.58 : 0.40, st.alpha * themeMul * accelBoost * headMask);
+        if (alpha <= 0.008) continue;
+
+        const rgb = st.accent ? warmRgb : lineRgb;
+        const g = ctx.createLinearGradient(x0, y0, st.x, st.y);
+        g.addColorStop(0, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`);
+        g.addColorStop(0.76, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(alpha * 0.72).toFixed(4)})`);
+        g.addColorStop(1, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha.toFixed(4)})`);
+
+        ctx.strokeStyle = g;
+        ctx.lineWidth = st.width * (0.9 + (def.speedMult - 1) * 0.25);
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(st.x, st.y);
+        ctx.stroke();
+
+        // Crisp luminous tip on closest high-speed streaks
+        if (st.depth > 0.72 && alpha > 0.16) {
+          ctx.fillStyle = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${Math.min(0.85, alpha * 1.4).toFixed(4)})`;
+          ctx.beginPath();
+          ctx.arc(st.x, st.y, st.width * 0.75, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // ── 3. Supersonic Mach Shockwave Ripples (on click) ──────────────────
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        if (animate) rp.r += dt * 760;
+        if (rp.r >= rp.maxR) {
+          ripples.splice(i, 1);
+          continue;
+        }
+        const p = rp.r / rp.maxR;
+        const fade = Math.pow(1 - p, 1.85);
+        const alpha = (dark ? 0.28 : 0.22) * fade * rp.strength;
+        if (alpha <= 0.005) continue;
+
+        ctx.strokeStyle = `rgba(${lineRgb[0]},${lineRgb[1]},${lineRgb[2]},${alpha.toFixed(4)})`;
+        ctx.lineWidth = 1.6 * fade + 0.5;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Secondary trailing harmonic ring
+        if (rp.r > 28) {
+          ctx.strokeStyle = `rgba(${warmRgb[0]},${warmRgb[1]},${warmRgb[2]},${(alpha * 0.45).toFixed(4)})`;
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.arc(rp.x, rp.y, rp.r - 22, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // ── 4. Kinetic Micro-Sparks on Clicks / Rapid Sweeps ─────────────────
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const sp = sparks[i];
+        if (animate) {
+          sp.life += dt;
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vx *= Math.pow(0.28, dt);
+          sp.vy *= Math.pow(0.28, dt);
+        }
+        if (sp.life >= sp.maxLife) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        const fade = 1 - sp.life / sp.maxLife;
+        const a = (dark ? 0.72 : 0.52) * fade * fade;
+        ctx.fillStyle = `rgba(${warmRgb[0]},${warmRgb[1]},${warmRgb[2]},${a.toFixed(4)})`;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size * (0.4 + 0.6 * fade), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const applyParallax = () => {
+      if (reduceMotion.matches) return;
+      // Normalized offset from center of hero (-1..1)
+      let nx = 0;
+      let ny = 0;
+      if (activeLink) {
+        nx = parseFloat(activeLink.dataset.cx || "0") * 0.62;
+        ny = parseFloat(activeLink.dataset.cy || "0") * 0.62;
+      } else if (ptrActive > 0.02) {
+        nx = Math.max(-1, Math.min(1, (ptrX - wingX) / (cssW * 0.45)));
+        ny = Math.max(-1, Math.min(1, (ptrY - wingY) / (cssH * 0.45)));
+      }
+
+      const targetTiltX = ny * -8.5;
+      const targetTiltY = nx * 10.5;
+      const targetShiftX = nx * 9.5;
+      const targetShiftY = ny * 7.5;
+
+      tiltX += (targetTiltX - tiltX) * 0.1;
+      tiltY += (targetTiltY - tiltY) * 0.1;
+      shiftX += (targetShiftX - shiftX) * 0.1;
+      shiftY += (targetShiftY - shiftY) * 0.1;
+
+      markStage.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
+      markStage.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
+      markStage.style.setProperty("--shift-x", `${shiftX.toFixed(2)}px`);
+      markStage.style.setProperty("--shift-y", `${shiftY.toFixed(2)}px`);
+
+      if (spotlight) {
+        spotlight.style.setProperty("--spot-x", `${((ptrX / Math.max(1, cssW)) * 100).toFixed(2)}%`);
+        spotlight.style.setProperty("--spot-y", `${((ptrY / Math.max(1, cssH)) * 100).toFixed(2)}%`);
+        spotlight.style.setProperty("--spot-o", `${(ptrActive * (dark ? 0.95 : 0.72)).toFixed(3)}`);
+      }
+    };
+
+    const tick = (ts: number) => {
+      rafId = 0;
+      if (!visible || document.hidden || reduceMotion.matches) return;
+
+      const dt = lastTs ? Math.min((ts - lastTs) / 1000, 0.05) : 0.016;
+      lastTs = ts;
+      time += dt;
+
+      // Smooth pointer damping + velocity decay
+      const damp = 1 - Math.exp(-dt * 12);
+      ptrX += (targetPtrX - ptrX) * damp;
+      ptrY += (targetPtrY - ptrY) * damp;
+      ptrVx *= Math.pow(0.06, dt);
+      ptrVy *= Math.pow(0.06, dt);
+      ptrSpeed = Math.hypot(ptrVx, ptrVy);
+      ptrActive += (targetPtrActive - ptrActive) * (1 - Math.exp(-dt * 6));
+
+      // Smoothly relax launch/click surge back to 1.0 cruise
+      surge += (1.0 - surge) * (1 - Math.exp(-dt * 2.2));
+
+      applyParallax();
+      drawFrame(dt, true);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (reduceMotion.matches) {
+        surge = 1.0;
+        drawFrame(0.016, false);
+        return;
+      }
+      if (!rafId && visible && !document.hidden) {
+        lastTs = 0;
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const stop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    // Pointer events on the full hero
+    hero.addEventListener("pointermove", (e) => {
+      const hr = hero.getBoundingClientRect();
+      const x = e.clientX - hr.left;
+      const y = e.clientY - hr.top;
+      if (hasPointerMoved) {
+        const dx = x - lastRawPtrX;
+        const dy = y - lastRawPtrY;
+        // Inject real instantaneous mouse velocity
+        ptrVx = dx * 52;
+        ptrVy = dy * 52;
+        const spd = Math.hypot(ptrVx, ptrVy);
+        if (spd > 1500 && !reduceMotion.matches && Math.random() < 0.35) {
+          spawnSparks(x, y, 1, 0.55);
+        }
+      }
+      lastRawPtrX = x;
+      lastRawPtrY = y;
+      targetPtrX = x;
+      targetPtrY = y;
+      targetPtrActive = 1;
+      hasPointerMoved = true;
+    }, { passive: true });
+
+    hero.addEventListener("pointerleave", () => {
+      targetPtrActive = 0;
+    }, { passive: true });
+
+    hero.addEventListener("pointerdown", (e) => {
+      if (reduceMotion.matches) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest("a, button")) return;
+      const hr = hero.getBoundingClientRect();
+      const x = e.clientX - hr.left;
+      const y = e.clientY - hr.top;
+      ripples.push({
+        x,
+        y,
+        r: 8,
+        maxR: Math.max(cssW, cssH) * 0.62,
+        strength: 1.0,
+      });
+      if (ripples.length > 4) ripples.shift();
+      spawnSparks(x, y, 10, 1.0);
+      surge = Math.min(2.1, surge + 0.55);
+    }, { passive: true });
+
+    // Theme reactivity
+    const syncTheme = () => {
+      dark = isDark();
+      if (reduceMotion.matches || document.hidden || !rafId) {
+        drawFrame(0.016, false);
+      }
+    };
+    const mo = new MutationObserver(syncTheme);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    darkQuery.addEventListener?.("change", syncTheme);
+
+    // Resize, visibility, reduced motion
+    const ro = new ResizeObserver(() => {
+      measure();
+      if (reduceMotion.matches || document.hidden || !rafId) {
+        drawFrame(0.016, false);
+      }
+    });
+    ro.observe(hero);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = !entries[0] || entries[0].isIntersecting;
+        if (visible) start();
+        else stop();
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(hero);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    reduceMotion.addEventListener?.("change", () => {
+      if (reduceMotion.matches) {
+        stop();
+        drawFrame(0.016, false);
+      } else {
+        start();
+      }
+    });
+
+    // Initial pass
+    measure();
+    start();
+  })();
+</script>
+
+<style>
+  .home-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: clamp(780px, 100svh, 1140px);
+    /* The fixed masthead overlaps the first 63px. */
+    padding-block: calc(63px + clamp(2.5rem, 5.5vw, 5rem)) clamp(5.5rem, 9vw, 8.5rem);
+    background: var(--bg);
+    text-align: center;
+  }
+
+  /* ── Full-bleed aerodynamic backdrop layers ────────────────────────────── */
+  .home-hero__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Long, velvety edge feather sitting ABOVE both canvas & cursor spotlight
+     so there is never a hard seam where the hero meets the next section. */
+  .home-hero__vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    background:
+      radial-gradient(ellipse 70% 58% at 50% 44%, transparent 28%, var(--bg) 100%),
+      linear-gradient(
+        to bottom,
+        transparent 48%,
+        color-mix(in srgb, var(--bg) 32%, transparent) 66%,
+        color-mix(in srgb, var(--bg) 74%, transparent) 84%,
+        var(--bg) 100%
+      );
+  }
+
+  /* Cursor-reactive specular wash (always rendered beneath the vignette) */
+  .home-hero__spotlight {
+    --spot-x: 50%;
+    --spot-y: 42%;
+    --spot-o: 0;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: var(--spot-o);
+    transition: opacity 280ms var(--ease);
+    background: radial-gradient(
+      circle 360px at var(--spot-x) var(--spot-y),
+      rgba(255, 248, 236, 0.085),
+      transparent 72%
+    );
+  }
+  :global(:root[data-theme="light"]) .home-hero__spotlight {
+    background: radial-gradient(
+      circle 340px at var(--spot-x) var(--spot-y),
+      rgba(255, 255, 255, 0.65),
+      transparent 72%
+    );
+  }
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme="dark"])) .home-hero__spotlight {
+      background: radial-gradient(
+        circle 340px at var(--spot-x) var(--spot-y),
+        rgba(255, 255, 255, 0.65),
+        transparent 72%
+      );
+    }
+  }
+
+  .home-hero__wrap {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── Orbital Composition ───────────────────────────────────────────────── */
+  .home-hero__field {
+    --rx: 41%;
+    --ry: 42%;
+    --pull-x: clamp(10px, 1.2vw, 18px);
+    --pull-y: clamp(6px, 0.7vw, 10px);
+    position: relative;
+    width: min(100%, 58rem);
+    aspect-ratio: 58 / 33;
+    margin-inline: auto;
+    perspective: 960px;
+    isolation: isolate;
+  }
+
+  /* Whisper-thin orbital geometry rings */
+  .home-hero__orbit-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--ink);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transform: scale(0.92);
+    transition:
+      opacity 720ms var(--ease),
+      transform 900ms var(--ease);
+  }
+  .home-hero.is-ready .home-hero__orbit-svg {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Live curved signal arcs connecting tools → wing */
+  .home-hero__arcs {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .home-hero__arcs :global(.home-hero__arc-base) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1;
+    stroke-opacity: 0;
+    transition: stroke-opacity 240ms var(--ease);
+  }
+  .home-hero__arcs :global(.home-hero__arc-base.is-active) {
+    stroke-opacity: 0.34;
+  }
+  .home-hero__arcs :global(.home-hero__arc-pulse) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-opacity: 0;
+    stroke-dasharray: 26 250;
+    transition: stroke-opacity 200ms var(--ease);
+  }
+  .home-hero__arcs :global(.home-hero__arc-pulse.is-active) {
+    stroke-opacity: 0.95;
+    animation: hero-arc-pulse 0.92s cubic-bezier(0.25, 0.7, 0.35, 1) infinite;
+  }
+  @keyframes hero-arc-pulse {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -276; }
+  }
+
+  /* ── Wing Mark Centerpiece (GatiWing SVG stage) ────────────────────────── */
+  .home-hero__mark-stage {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --shift-x: 0px;
+    --shift-y: 0px;
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: calc(-50% + var(--shift-x)) calc(-50% + var(--shift-y));
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    z-index: 1;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    will-change: transform, translate;
+  }
+
+  .home-hero__mark-stage :global(.ui-wing) {
+    transform: scale(clamp(0.76, 1.0, 1.0));
+  }
+
+  /* ── Orbital Tool Nodes ────────────────────────────────────────────────── */
+  .home-hero__tools {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .home-hero__item {
+    position: absolute;
+    left: calc(50% + var(--cx) * var(--rx));
+    top: calc(50% + var(--cy) * var(--ry));
+    translate: -50% -50%;
+    opacity: 0;
+    transform: scale(0.9);
+    transition:
+      opacity 300ms var(--ease) calc(60ms + var(--idx) * 26ms),
+      transform 380ms cubic-bezier(0.16, 1, 0.3, 1) calc(60ms + var(--idx) * 26ms);
+  }
+  .home-hero.is-ready .home-hero__item {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .home-hero.is-ready .home-hero__field[data-active] .home-hero__item:not(.is-active) {
+    opacity: 0.42;
+    transition-delay: 0ms;
+    transition-duration: 180ms;
+  }
+  .home-hero.is-ready .home-hero__field[data-active] .home-hero__item.is-active {
+    opacity: 1;
+    transition-delay: 0ms;
+    transition-duration: 180ms;
+    z-index: 3;
+  }
+
+  .home-hero__tool {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 4.1rem;
+    padding: 0.5rem 0.72rem;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    translate: 0 0;
+    transition:
+      translate 260ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 160ms var(--ease),
+      background-color 180ms var(--ease),
+      border-color 180ms var(--ease),
+      box-shadow 220ms var(--ease);
+  }
+
+  .home-hero__item--planned .home-hero__tool {
+    color: var(--ink-3);
+  }
+
+  .home-hero__item.is-active .home-hero__tool,
+  .home-hero__tool:hover,
+  .home-hero__tool:focus-visible {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--surface) 72%, transparent);
+    border-color: var(--rule-strong);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-hover-sm);
+    translate: calc(var(--cx) * var(--pull-x) * -1) calc(var(--cy) * var(--pull-y) * -1);
+  }
+
+  .home-hero__icon {
+    display: grid;
+    place-items: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    transition:
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 160ms var(--ease);
+  }
+  .home-hero__icon :global(svg) {
+    width: 1.28rem;
+    height: 1.28rem;
+  }
+  .home-hero__item--planned .home-hero__icon { opacity: 0.72; }
+  .home-hero__item.is-active .home-hero__icon {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.08);
+  }
+
+  .home-hero__name {
+    font-size: 0.84rem;
+    font-weight: 540;
+    letter-spacing: 0.008em;
+  }
+  .home-hero__item--planned .home-hero__name {
+    font-weight: 490;
+  }
+
+  .home-hero__tool:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  /* ── Copy Stack ────────────────────────────────────────────────────────── */
+  .home-hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: clamp(-0.2rem, 0.2vw, 0.3rem);
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 360ms var(--ease) 100ms,
+      transform 460ms cubic-bezier(0.16, 1, 0.3, 1) 100ms;
+  }
+  .home-hero.is-ready .home-hero__copy {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .home-hero__title {
+    max-width: 24ch;
+    margin: 0 auto;
+    font-size: clamp(2rem, 3.8vw, 3.15rem);
+    font-weight: 620;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .home-hero__caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 1.75em;
+    max-width: 44rem;
+    margin: 0.65rem auto 0;
+    color: var(--ink-2);
+    font-size: clamp(0.92rem, 1.15vw, 1.02rem);
+    line-height: 1.5;
+  }
+  .home-hero__caption-text {
+    display: inline-block;
+    text-wrap: balance;
+    opacity: 0;
+    translate: 0 5px;
+    transition:
+      opacity 160ms var(--ease),
+      translate 160ms var(--ease);
+  }
+  .home-hero__caption-text.is-visible {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .home-hero__actions {
+    margin-top: 1.15rem;
+  }
+  .home-hero__cta {
+    box-shadow: var(--shadow-sm);
+  }
+  .home-hero__cta:focus-visible {
+    background: var(--ui-primary-hover);
+  }
+  .home-hero__cta:focus-visible :global(.ui-btn__arrow) {
+    opacity: 1;
+  }
+
+  .home-hero__release {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+    color: var(--ink-3);
+    font-size: 0.8125rem;
+    letter-spacing: 0.005em;
+  }
+  .home-hero__release-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 3px var(--success-soft);
+    animation: hero-dot-pulse 2.8s ease-in-out infinite;
+  }
+  @keyframes hero-dot-pulse {
+    0%, 100% { opacity: 0.75; transform: scale(0.92); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ── Responsive ────────────────────────────────────────────────────────── */
+  @media (max-width: 720px) {
+    .home-hero {
+      min-height: clamp(660px, 94svh, 880px);
+      padding-top: calc(63px + clamp(1.5rem, 4vw, 2.5rem));
+      padding-bottom: 4.5rem;
+    }
+    .home-hero__mark-stage :global(.ui-wing) {
+      transform: scale(0.68);
+    }
+    .home-hero__field {
+      --rx: 43%;
+      --ry: 42%;
+      --pull-x: 4px;
+      --pull-y: 2px;
+      width: min(100%, 28rem);
+      aspect-ratio: auto;
+      height: clamp(20.5rem, 90vw, 23.5rem);
+    }
+    .home-hero__tool {
+      min-width: 3rem;
+      gap: 0.22rem;
+      padding: 0.34rem 0.45rem;
+    }
+    .home-hero__icon {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+    .home-hero__icon :global(svg) {
+      width: 1.05rem;
+      height: 1.05rem;
+    }
+    .home-hero__name {
+      font-size: 0.74rem;
+      letter-spacing: 0.012em;
+    }
+    .home-hero__title {
+      font-size: clamp(1.85rem, 8.2vw, 2.3rem);
+    }
+    .home-hero__caption {
+      min-height: 2.8em;
+      max-width: 28ch;
+      margin-top: 0.5rem;
+      font-size: 0.88rem;
+    }
+    .home-hero__actions {
+      margin-top: 0.9rem;
+    }
+    .home-hero__release {
+      margin-top: 0.7rem;
+    }
+  }
+
+  @media (max-width: 340px) {
+    .home-hero__mark-stage :global(.ui-wing) { transform: scale(0.56); }
+  }
+
+  /* ── Reduced Motion ────────────────────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero__orbit-svg,
+    .home-hero__item,
+    .home-hero__copy {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .home-hero__release-dot,
+    .home-hero__arcs :global(.home-hero__arc-pulse.is-active) {
+      animation: none !important;
+    }
+    .home-hero__tool,
+    .home-hero__icon,
+    .home-hero__caption-text {
+      transition: none !important;
+    }
+    .home-hero__item.is-active .home-hero__tool {
+      translate: 0 0 !important;
+    }
+    .home-hero__caption-text {
+      translate: 0 0 !important;
+    }
+  }
+</style>

@@ -2811,6 +2811,19 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
   font-style: italic;
   color: color-mix(in srgb, var(--ink) 62%, var(--bg));
 }
+.integrations__more {
+  margin-top: 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.integrations__more a {
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.integrations__more a:hover {
+  color: var(--ink);
+}
 
 /* ---------- Sections ---------- */
 .section {
@@ -3163,10 +3176,6 @@ button.appdemo__ainew { cursor: pointer; font-family: inherit; }
 .how__head { margin: 0.7rem 0 1.3rem; }
 .how__title { font-size: clamp(1.55rem, 2.6vw, 2.2rem); }
 .how__sub { margin-top: 0.5rem; font-size: 1rem; line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
-@media (min-width: 900px) {
-  .how__title, .how__sub { white-space: nowrap; }
-  .how__sub { max-width: none; }
-}
 /* Frame: the hero app stage verbatim (radius/shadow from .hero--centered
    .stage, border/bg from .stage--appdemo). */
 .how__frame {

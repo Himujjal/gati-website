@@ -1228,7 +1228,7 @@
           if (urgent.length) h += head("Urgent") + "<ul>" + urgent.map(function (t) { return taskLine(t, t.subs ? ", " + esc(t.subs) + " subtasks" : ""); }).join("") + "</ul>";
           if (ongoing.length) h += head("In progress") + "<ul>" + ongoing.map(function (t) { return taskLine(t); }).join("") + "</ul>";
           if (subs.length) h += head("Waiting on HIMU-1") + "<ul>" + subs.map(function (t) { return taskLine(t); }).join("") + "</ul>";
-          h += "<p>Release day is <strong>Dec 19</strong>. " + esc(doneNote) + "</p>";
+          h += "<p>Launch day is <strong>Jan 1, 2027</strong>; the checklist milestone is Dec 19. " + esc(doneNote) + "</p>";
           return h;
         }
         if (/(chat|channel|message|catch me up|general|maya)/.test(s)) {
@@ -1236,12 +1236,12 @@
             + "<li><strong>Maya</strong> — the customer invoice (" + keySpan("HIMU-3") + ") is drafted and will go out once the pricing page review is done.</li>"
             + "<li><strong>You</strong> — confirmed " + keySpan("HIMU-8") + " is that review.</li>"
             + "<li><strong>Maya</strong> — pulling two quotes for the announcement post (" + keySpan("HIMU-7") + ").</li></ul>"
-            + "<p>Release day is <strong>Dec 19</strong> (" + keySpan("HIMU-1") + "). The next hard date is the invoice on <strong>Dec 17</strong>.</p>";
+            + "<p>Launch day is <strong>Jan 1, 2027</strong> (" + keySpan("HIMU-1") + ", due Dec 19). The next hard date is the invoice on <strong>Dec 17</strong>.</p>";
         }
         if (/(doc|outline|launch plan|announcement|write)/.test(s)) {
           return "<p>Here is a clean outline you can paste into a doc:</p><ol>"
-            + "<li><strong>What Gati is</strong> — one workspace instead of six tools, releasing January 1, 2027.</li>"
-            + "<li>" + keySpan("HIMU-1") + " <strong>Prepare launch checklist</strong> first — everything hangs off Dec 19.</li>"
+            + "<li><strong>What Gati is</strong> — one workspace for chat, tasks, files and docs, with an optional AI helper, releasing January 1, 2027.</li>"
+            + "<li>" + keySpan("HIMU-1") + " <strong>Prepare launch checklist</strong> first — everything hangs off the Dec 19 milestone (launch day is Jan 1, 2027).</li>"
             + "<li>" + keySpan("HIMU-7") + " <strong>Write announcement post</strong> (due Dec 18).</li>"
             + "<li>" + keySpan("HIMU-8") + " <strong>Review pricing page copy</strong> (Dec 16), then " + keySpan("HIMU-3") + " <strong>Send customer invoice</strong> (Dec 17).</li>"
             + "<li>" + keySpan("HIMU-2") + " <strong>Publish release notes draft</strong> to link at the end.</li></ol>"
@@ -1251,10 +1251,10 @@
           var soon = dueSorted(open).slice(0, 5);
           return "<p>For this week, work in due-date order:</p><ul>"
             + soon.map(function (t) { return taskLine(t); }).join("") + "</ul>"
-            + "<p>Clearing " + keySpan("HIMU-8") + " unblocks the invoice, and finishing " + keySpan("HIMU-1") + " keeps Dec 19 on track. " + esc(doneNote) + "</p>";
+            + "<p>Clearing " + keySpan("HIMU-8") + " unblocks the invoice, and finishing " + keySpan("HIMU-1") + " keeps prep on track for Dec 19. " + esc(doneNote) + "</p>";
         }
         var next = dueSorted(open).slice(0, 3);
-        return "<p>Based on your workspace: <strong>" + open.length + " tasks open</strong>, release day Dec 19, and #general has the latest on the invoice.</p>"
+        return "<p>Based on your workspace: <strong>" + open.length + " tasks open</strong>, launch day Jan 1, 2027 (checklist milestone Dec 19), and #general has the latest on the invoice.</p>"
           + head("Coming up first") + "<ul>" + next.map(function (t) { return taskLine(t); }).join("") + "</ul>"
           + "<p>Ask me about your projects, the latest in #general, or a launch outline.</p>";
       }
